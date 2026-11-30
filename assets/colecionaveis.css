@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("barlow-condensed-800.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+:root {
+  --lime: #c6fc48;
+  --display-font: "Barlow Condensed", "Arial Narrow", Archivo, sans-serif;
+  --enamel: linear-gradient(174deg, #f8ffd3 4%, #dbff70 24%, #a9ed22 44%, #659414 48%, #c2fc3d 72%, #ecff91 95%);
+}
+.top .chrome-brand, footer .chrome-brand {
+  flex-direction: column; align-items: flex-start; gap: 1px; width: fit-content;
+}
+.chrome-brand > span {
+  font: italic 800 10px/1 Archivo, sans-serif; text-transform: uppercase;
+  letter-spacing: .27em; padding-left: .55em; color: #e2e8df;
+}
+.top .chrome-brand img, footer .chrome-brand img {width: 112px; height: auto;}
+main :is(h1,h2), .card-copy h3, .demo-caption h3, dialog h2 {
+  font-family: var(--display-font); font-weight: 800; font-style: italic;
+}
+main h2:not(#display-title), .card-copy h3, .demo-caption h3 {letter-spacing: -.025em;}
+.hero h1 {font-size: clamp(72px, 7.8vw, 122px); letter-spacing: -.035em;}
+.hero-copy h1 em, .section-head h2 em, .guide h2 em, .lookbook h2 em,
+.character-gallery h2 em, .roster h2 em {
+  font-weight: 800; font-style: italic;
+  color: var(--lime);
+}
+@supports (background-clip: text) {
+  .hero-copy h1 em, .section-head h2 em, .guide h2 em, .lookbook h2 em,
+  .character-gallery h2 em, .roster h2 em {
+    background: var(--enamel); background-clip: text; color: transparent;
+    -webkit-text-stroke: .6px #dae8b6; padding-right: .08em;
+    filter: drop-shadow(1px 2px 0 #34402e) drop-shadow(0 1px 0 #8d998a);
+  }
+}
+.hero {border-color: #434644;}
+.category-select select {border-color: #565c4a; background: #242722;}
+.character-gallery {--copper: var(--lime); border-color: #414637; background: radial-gradient(ellipse at 96% 5%, #29331a, transparent 42%), #10110f;}
+.demo-family {color: #d9decf;}
+.display-board {--accent: var(--lime); border-color: #4c5341; background: radial-gradient(ellipse at 95% 0%, #252c1b, transparent 55%), #10110f;}
+.display-board #display-family {color: #d3dbbf;}
+.display-board .display-tag {color: #1c2410;}
+.display-board .display-film {border-color: #454a40;}
+.pixel-club-signature h2 {color: var(--lime);}
+.closing {background: linear-gradient(145deg, #d5ff71, #a4d738); color: #151a0e;}
+.closing h2 em {font-weight: 800;}
+
+/* Mostruário em quatro colunas, com um intervalo para a assinatura da coleção. */
+.drop-poster {
+  position: relative; isolation: isolate; overflow: hidden;
+  margin-top: clamp(18px, 2.4vw, 36px);
+  padding: clamp(20px, 4.2vw, 64px);
+  border: 1px solid #393a37; border-radius: 5px;
+  background: radial-gradient(ellipse at 8% 3%, #30322f 0%, transparent 25%),
+              radial-gradient(ellipse at 98% 84%, #2a2b2a 0%, transparent 22%), #151516;
+}
+.drop-poster::before {
+  content: ""; pointer-events: none; position: absolute; inset: 0; z-index: -1;
+  opacity: .4;
+  background: linear-gradient(112deg, transparent 5%, #ffffff0a 5.1%, transparent 5.4% 94%, #ffffff0d 94.1%, transparent 94.4%),
+              repeating-linear-gradient(109deg, transparent 0 53px, #ffffff04 54px, transparent 55px 117px);
+}
+.drop-header {display: flex; align-items: center; gap: 16px; margin-bottom: clamp(16px, 2vw, 28px);}
+.drop-header h2 {font-size: clamp(22px, 2.2vw, 34px); text-transform: uppercase;}
+.drop-header::after {content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, #868c80, #41433f);}
+.drop-header span, .roster-nav > span, .roster-id > span {
+  font: 600 10px/1.3 "Courier New", monospace; text-transform: uppercase; letter-spacing: .1em;
+}
+.drop-header span {order: 1; color: #c1c6ba;}
+.drop-grid {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(7px, 1.2vw, 19px);}
+.drop-cell {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  min-width: 0; aspect-ratio: 1.26; border-radius: 15px;
+  background: radial-gradient(ellipse at 50% 65%, #ffffff08, transparent 65%);
+  transition: background-color .18s;
+}
+.drop-cell::before {
+  content: ""; position: absolute; inset: 0; border: 1px solid #92988f; border-radius: inherit; pointer-events: none;
+  mask-image: linear-gradient(90deg, black 0 45%, transparent 45% 54%, black 54%),
+              linear-gradient(0deg, black 0 43%, transparent 43% 56%, black 56%);
+  mask-composite: intersect;
+}
+.drop-cell img {width: 71%; height: 71%; object-fit: contain; transform: translateY(-2%); filter: drop-shadow(1px 6px 5px #0008); transition: transform .2s;}
+.drop-cell span {
+  position: absolute; right: 6%; bottom: 3%; padding-inline: 4px;
+  color: #dbdfd7; background: #171817;
+  font: italic 650 clamp(10px, 1vw, 14px)/1.2 Archivo, sans-serif;
+}
+.drop-cell:is(:hover,:focus-visible) {background-color: #c6fc480c;}
+.drop-cell:is(:hover,:focus-visible)::before {border-color: var(--lime);}
+.drop-cell:is(:hover,:focus-visible) img {transform: translateY(-4%) rotate(-3deg) scale(1.05);}
+.drop-cell[hidden] {display: none;}
+.drop-editorial {
+  grid-column: span 2; min-width: 0; display: flex; flex-direction: column;
+  align-items: flex-start; justify-content: center; gap: clamp(8px, 1.3vw, 19px);
+  padding: 8px 5%;
+}
+.drop-editorial img {width: min(74%, 350px); height: auto;}
+.drop-editorial p {max-width: 37ch; color: #d0d2cb; font-size: clamp(13px, 1.2vw, 18px); line-height: 1.4;}
+.drop-editorial strong {color: var(--lime);}
+.drop-toggle {
+  display: block; margin: clamp(18px, 2.5vw, 35px) auto 0; padding: 10px 18px;
+  border: 1px solid #6d7662; border-radius: 4px; color: #e1e6d8; background: #141613;
+  font-size: 14px; font-weight: 650;
+}
+.drop-toggle:hover {border-color: var(--lime);}
+
+/* Ficha em duas áreas: retrato fixo e faixa navegável de personagens. */
+.roster {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  overflow: hidden; margin-top: clamp(24px, 3vw, 46px); background: #20194f;
+  border: 1px solid #514579; color: #fff;
+}
+.roster-portrait {
+  isolation: isolate; position: relative; min-height: clamp(400px, 35vw, 550px);
+  background: radial-gradient(ellipse at 37% 33%, #a6a4ff, transparent 65%),
+              linear-gradient(139deg, #6e6af4, #4f48bf 67%, #322985);
+}
+.roster-portrait::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, #161046ef 5%, #1a155d55 33%, transparent 53%);
+}
+#roster-image {
+  position: absolute; z-index: -2; top: 5%; left: 7%; width: 86%; height: 79%;
+  object-fit: contain; transform: rotate(-4deg); filter: drop-shadow(7px 14px 0 #26236433) drop-shadow(0 7px 14px #19144766);
+}
+.roster-id {position: absolute; bottom: 56px; left: 7%; right: 5%;}
+.roster-id > span {display: inline-block; margin-bottom: 7px; color: #e9f5de;}
+.roster-id h3 {
+  font: italic 800 clamp(39px, 5.1vw, 78px)/.9 var(--display-font);
+  text-transform: uppercase; letter-spacing: -.035em; max-width: 12ch; text-wrap: balance;
+}
+.roster-open {
+  position: absolute; bottom: 0; left: 0; right: 0; min-height: 44px; display: flex;
+  justify-content: space-between; align-items: center; padding: 9px 7%;
+  background: var(--lime); color: #16200a; font-weight: 750; font-size: 14px;
+}
+.roster-open:hover {background: #daff82;}
+.roster-open:focus-visible {outline-offset: -4px;}
+.roster-side {display: flex; flex-direction: column; min-width: 0; padding: clamp(18px, 2.8vw, 44px);}
+.roster-heading {flex: 1; padding-bottom: clamp(22px, 3vw, 46px);}
+.roster-heading h2 {max-width: 14ch; font-size: clamp(40px, 4.3vw, 66px); text-transform: uppercase; line-height: .92;}
+.roster-heading p {max-width: 48ch; margin-top: 13px; color: #e0dff0; line-height: 1.45; min-height: 3em;}
+.roster-nav {display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid #7165a0; padding-top: 9px;}
+.roster-nav > span {color: #ece9ff;}
+.roster-nav button {width: 36px; height: 34px; font-size: 21px; color: #f3f4ff; background: transparent;}
+.roster-nav button:hover {color: var(--lime);}
+.roster-rail {position: relative; display: flex; gap: 8px; padding: 4px 2px 8px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #938cc0 #20194f; scrollbar-width: thin;}
+.roster-card {
+  position: relative; display: flex; flex: 0 0 29%; min-width: 0; aspect-ratio: .75;
+  flex-direction: column; align-items: center; justify-content: end; gap: 7px;
+  padding: 10px 5px 8px; border: 2px solid transparent; background: #645caa; color: #fff;
+}
+.roster-card img {width: 84%; height: 72%; margin: auto; object-fit: contain; filter: saturate(.65); opacity: .82;}
+.roster-card span {font-size: clamp(10px, .92vw, 14px); line-height: 1.15; font-weight: 650;}
+.roster-card[aria-pressed="true"] {border-color: var(--lime); background: #493d80;}
+.roster-card[aria-pressed="true"] img {filter: none; opacity: 1;}
+.roster-card:focus-visible {outline-offset: -4px;}
+@media (max-width: 720px) {
+  .hero h1 {font-size: clamp(63px, 13vw, 86px);}
+  .top .chrome-brand img {width: 88px; height: auto;}
+  .drop-poster {padding: 16px 12px;}
+  .drop-cell {aspect-ratio: 1.05;}
+  .drop-header span {font-size: 9px;}
+  .drop-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  .drop-editorial {padding: 17px 7px; flex-direction: row; align-items: center; gap: 14px;}
+  .drop-editorial img {width: 40%;}
+  .roster {grid-template-columns: minmax(0, 1fr);}
+  .roster-portrait {min-height: clamp(295px, 70vw, 415px);}
+  #roster-image {width: 65%; height: 88%; left: auto; right: 2%; top: 2%;}
+  .roster-id {left: 5%; right: 45%;}
+  .roster-card {flex-basis: 30%; aspect-ratio: .87;}
+  .roster-heading {padding-bottom: 16px;}
+}
+@media (forced-colors: active) {
+  main :is(h1,h2) em {color: CanvasText !important; -webkit-text-stroke: 0 !important; filter: none !important;}
+  .drop-cell {border: 1px solid ButtonText;}
+  .roster-card[aria-pressed="true"] {border-color: Highlight;}
+}

@@ -1,0 +1,82 @@
+/* Acabamento (impeccable polish): deixa o resto da página no mesmo mundo arcade do hero e do expositor.
+   Carregado por último. Só ajusta superfícies, rótulos e padrões repetidos; não muda estrutura nem JS. */
+:root{
+  --void:#0c0a10;
+  --grid-line:#f7f6fa0d;
+  --arcade-grid:linear-gradient(var(--grid-line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/48px 48px;
+  --edge:#3b2a4f;
+}
+
+/* 1. Mesma superfície arcade nos blocos que ainda tinham fundos próprios */
+.drop-poster,.character-gallery,.roster{border:1px solid var(--edge);border-radius:var(--radius);overflow:hidden}
+.drop-poster{background:radial-gradient(circle at 92% 0%,#7b3cff33,transparent 40%),var(--arcade-grid),var(--void)}
+.character-gallery{background:radial-gradient(circle at 96% 5%,#beff4922,transparent 40%),var(--arcade-grid),var(--void)}
+.roster{background:radial-gradient(circle at 20% 10%,#a66bff55,transparent 45%),var(--arcade-grid),#1d1538}
+.drop-header::after{background:repeating-linear-gradient(90deg,var(--lime) 0 6px,transparent 6px 12px);height:2px;opacity:.55}
+
+/* 2. Rótulos de seção como sistema: chip pixel lima (o "nível" de cada fase da página) */
+.section-head .eyebrow,.info-head .eyebrow,.guide .eyebrow{
+  padding:7px 10px;background:var(--lime);color:#14180c;font:700 11px/1 var(--px-font);letter-spacing:.04em;
+  box-shadow:0 -3px 0 var(--lime),0 3px 0 var(--lime),-3px 0 0 var(--lime),3px 0 0 var(--lime);margin:3px}
+.section-head .eyebrow .pixel,.info-head .eyebrow .pixel,.guide .eyebrow .pixel{display:none}
+
+/* 3. "Como nasce": trilha de fases em vez de quatro cards iguais */
+.craft-steps{gap:0;position:relative}
+.craft-steps:before{content:"";position:absolute;left:24px;right:24px;top:47px;height:4px;
+  background:repeating-linear-gradient(90deg,var(--purple) 0 8px,transparent 8px 16px);opacity:.6}
+.craft-steps li{background:transparent;border:0;border-radius:0;padding:24px 22px 8px 0;min-height:0}
+.craft-steps li:after{content:"FASE 0" counter(passo);position:static;order:-1;color:var(--lime);font:700 12px/1 var(--px-font)}
+.craft-steps .badge{position:relative;width:52px;height:52px;border-radius:0;background:var(--void);
+  box-shadow:0 0 0 2px currentColor,4px 4px 0 2px #7b3cff}
+.craft-steps h3{margin-top:6px;font-size:clamp(22px,2vw,28px)}
+.craft-steps p{max-width:28ch}
+.specs div{border:2px solid #2c2734;border-radius:0;background:#141119}
+
+/* 4. Prova social: placar de fliperama em vez de três números de SaaS */
+.proof-stats{gap:0;padding:6px;background:var(--void);border:2px solid var(--edge);
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.proof-stats div,.proof-stats div:nth-child(2),.proof-stats div:nth-child(3){
+  border:0;border-radius:0;background:transparent;color:var(--ink);padding:14px 18px;gap:12px}
+.proof-stats div+div{border-left:2px dashed #2f2a38}
+.proof-stats b{font:700 clamp(28px,2.8vw,40px)/1 var(--px-font);color:var(--lime);letter-spacing:0}
+.proof-stats div:nth-child(2) b{color:var(--purple)}
+.proof-stats span{font:400 11px/1.35 var(--px-font);text-transform:uppercase;color:#cfc8da}
+.proof-stats .info-icon{display:none}
+
+/* 5. Depoimentos como caixas de diálogo de RPG */
+.review{border-radius:0;border:0;background:#141119;
+  box-shadow:0 0 0 2px var(--ink),0 0 0 5px var(--void),0 0 0 7px #4a3d5e}
+.review:after{content:"";position:absolute;right:18px;bottom:14px;width:10px;height:6px;background:var(--lime);
+  clip-path:polygon(0 0,100% 0,50% 100%);animation:px-blink 1s steps(1) infinite}
+.review .avatar{border-radius:0;background:var(--purple);color:#1a1422;font-family:var(--px-font)}
+.review h3{font-family:var(--px-font);font-size:18px;letter-spacing:0;text-transform:uppercase}
+.share{border-radius:0;border:2px dashed #4a3d5e;background:transparent}
+
+/* 6. Fechamento como tela de "continue?" */
+.closing{position:relative;isolation:isolate;background:var(--arcade-grid),linear-gradient(145deg,#d5ff71,#a4d738);
+  box-shadow:inset 0 0 0 4px #151a0e,inset 0 0 0 8px #d5ff71,inset 0 0 0 10px #151a0e}
+.closing h2{font-family:var(--px-font);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;font-size:clamp(30px,4vw,56px);line-height:1.05}
+.closing h2 em{font-style:normal;color:#3b1d6b}
+
+/* 7. Ficha de personagem: setas com área de toque de 44px e cara de botão */
+.roster-nav button{width:44px;height:44px;font:700 18px/1 var(--px-font);background:#ffffff10;
+  box-shadow:0 0 0 2px #7165a0;transition:background-color .12s steps(2)}
+.roster-nav button:hover{background:var(--lime);color:#14180c}
+
+/* 8. Rodapé alinhado ao sistema */
+footer{padding:34px 0 40px;border-top:2px dashed #2f2a38;margin-top:clamp(40px,5vw,70px)}
+footer>a:last-child{font:400 12px/1 var(--px-font);text-transform:uppercase}
+
+@media(max-width:900px){
+  .craft-steps:before{display:none}
+  .craft-steps li{padding:20px 0 8px;border-top:2px dashed #2f2a38}
+}
+@media(max-width:680px){
+  .top nav a{font-size:12px;padding:10px 6px 10px 14px}
+  .proof-stats{grid-template-columns:1fr}
+  .proof-stats div+div{border-left:0;border-top:2px dashed #2f2a38}
+  .drop-poster,.character-gallery,.roster{border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.review:after{animation:none}}
+/* Etiqueta branca do expositor: texto escuro (colecionaveis.css deixava claro) */
+.display-board .display-heading #display-family{color:#120f16}

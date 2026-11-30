@@ -1,0 +1,95 @@
+/* Botões e menu em estilo pixel (carregado por último, sobrepõe os estilos antigos dos botões). */
+:root{--px-font:Silkscreen,"Courier New",monospace}
+
+/* Botão pixel: cantos em degrau e sombra dura feitos com box-shadow (sem cortar a sombra). */
+.cta,.dark-button,.look-link,.drop-toggle,.favorites{
+  --bg:var(--lime);--fg:#14180c;--sh:#050506;--hi:#ffffff80;
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;margin:4px 8px 8px 4px;padding:10px 18px;
+  border:0;border-radius:0;background:var(--bg);color:var(--fg);
+  font:700 13px/1 var(--px-font);letter-spacing:.03em;text-transform:uppercase;
+  box-shadow:0 -4px 0 var(--bg),0 4px 0 var(--bg),-4px 0 0 var(--bg),4px 0 0 var(--bg),4px 8px 0 var(--sh),8px 4px 0 var(--sh);
+  transition:transform .12s steps(2),box-shadow .12s steps(2),background-color .12s steps(2);
+}
+/* Brilho de pixels que atravessa o botão no hover */
+.cta:before,.dark-button:before,.look-link:before,.drop-toggle:before,.favorites:before,.roster-open:before{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:-40px;width:24px;pointer-events:none;
+  background:linear-gradient(90deg,var(--hi,#ffffff80) 0 8px,transparent 8px 12px,var(--hi,#ffffff80) 12px 16px,transparent 16px 20px,var(--hi,#ffffff80) 20px 24px);
+  opacity:0;
+}
+.cta:hover,.dark-button:hover,.look-link:hover,.drop-toggle:hover,.favorites:hover{
+  transform:translate(-2px,-2px);
+  box-shadow:0 -4px 0 var(--bg),0 4px 0 var(--bg),-4px 0 0 var(--bg),4px 0 0 var(--bg),6px 10px 0 var(--sh),10px 6px 0 var(--sh);
+}
+.cta:hover:before,.dark-button:hover:before,.look-link:hover:before,.drop-toggle:hover:before,.favorites:hover:before,.roster-open:hover:before{
+  opacity:1;animation:px-shine .48s steps(8) forwards;
+}
+.cta:active,.dark-button:active,.look-link:active,.drop-toggle:active,.favorites:active{
+  transform:translate(4px,4px);
+  box-shadow:0 -4px 0 var(--bg),0 4px 0 var(--bg),-4px 0 0 var(--bg),4px 0 0 var(--bg),0 0 0 var(--sh),0 0 0 var(--sh);
+}
+.cta .icon,.dark-button .icon,.look-link .icon,.favorites .icon{transition:transform .12s steps(2)}
+.cta:hover .icon,.dark-button:hover .icon,.look-link:hover .icon{transform:translateX(4px)}
+@keyframes px-shine{to{left:calc(100% + 16px)}}
+
+/* Variações de cor */
+.cta:hover{--bg:#d3ff82;background:var(--bg)}
+.dark-button{--bg:#171519;--fg:#fbf8ff;--sh:#00000066;--hi:#beff4966}
+.dark-button:hover{--bg:#241f2b;background:var(--bg)}
+.look-link{--bg:#1f1726;--fg:#fbf8ff;--sh:var(--purple);--hi:#bf9bff55}
+.look-link:hover{--bg:#2a1f35;background:var(--bg)}
+.drop-toggle{--bg:#141613;--fg:#e1e6d8;--sh:var(--lime);--hi:#beff4955;display:flex;margin:clamp(18px,2.5vw,35px) auto 8px}
+.drop-toggle:hover{--bg:#1d2119;background:var(--bg)}
+.favorites{--bg:#1b1a20;--fg:var(--ink);--sh:var(--purple);--hi:#bf9bff55;min-height:40px;padding:8px 12px}
+.favorites:hover{--bg:#262430;background:var(--bg)}
+.favorites b{border-radius:0;background:var(--lime);color:#121212;font:700 12px/22px var(--px-font);box-shadow:0 -2px 0 var(--lime),0 2px 0 var(--lime)}
+.closing .dark-button{--sh:#2a1d40}
+.cta:focus-visible,.dark-button:focus-visible,.look-link:focus-visible,.drop-toggle:focus-visible,.favorites:focus-visible{outline:3px dashed #ffac48;outline-offset:8px}
+
+/* Barra "Ver chaveiro em 3D" da ficha de personagem */
+.roster-open{overflow:hidden;isolation:isolate;font:700 13px/1 var(--px-font);text-transform:uppercase;letter-spacing:.03em;--hi:#ffffff99}
+
+/* Menu */
+.top nav{gap:4px;padding:6px;background:var(--surface);
+  clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px))}
+.top nav a{position:relative;padding:9px 12px 9px 22px;color:#d0cdd3;font:400 12px/1 var(--px-font);text-transform:uppercase;letter-spacing:.04em;transition:color .1s steps(2),background-color .1s steps(2)}
+/* Seletor ▶ de menu de jogo, desenhado com pixels de 2px */
+.top nav a:before{content:"";position:absolute;left:9px;top:50%;width:2px;height:2px;margin-top:-4px;background:currentColor;
+  box-shadow:0 2px currentColor,0 4px currentColor,0 6px currentColor,2px 2px currentColor,2px 4px currentColor;opacity:0}
+.top nav a:hover,.top nav a[aria-current="true"]{color:var(--lime);background:#26242c}
+.top nav a:hover:before,.top nav a[aria-current="true"]:before{opacity:1}
+.top nav a[aria-current="true"]:before{animation:px-blink 1s steps(1) infinite}
+.top nav a:after{content:"";position:absolute;left:22px;right:12px;bottom:4px;height:2px;
+  background:repeating-linear-gradient(90deg,var(--lime) 0 4px,transparent 4px 8px);transform:scaleX(0);transform-origin:left;transition:transform .2s steps(5)}
+.top nav a:hover:after,.top nav a[aria-current="true"]:after{transform:scaleX(1)}
+@keyframes px-blink{50%{opacity:0}}
+
+/* Seletor de tamanho abaixo do 3D */
+.size-chip{--bg:#1d1714;--line-c:#734630;position:relative;display:grid;place-items:center;gap:4px;min-width:72px;padding:10px 12px;margin:2px;
+  border:0;background:var(--bg);color:#fff5e9;font:700 12px/1 var(--px-font);
+  box-shadow:0 -2px 0 var(--line-c),0 2px 0 var(--line-c),-2px 0 0 var(--line-c),2px 0 0 var(--line-c);
+  transition:transform .1s steps(2),background-color .1s steps(2)}
+.size-chip b{font:700 22px/1 var(--px-font)}
+.size-chip span{color:#dfba9f}
+.size-chip:hover{transform:translateY(-2px);--line-c:#ff9259}
+.size-chip[aria-checked="true"]{--bg:#ff9259;--line-c:#ff9259;color:#240e02;transform:translateY(-2px);box-shadow:0 -2px 0 var(--line-c),0 2px 0 var(--line-c),-2px 0 0 var(--line-c),2px 0 0 var(--line-c),4px 6px 0 #4a2210}
+.size-chip[aria-checked="true"] span{color:#3a1a08}
+#display-order{--bg:#ff9259;--fg:#240e02;--sh:#4a2210}
+#display-order:hover{--bg:#ffab80}
+
+/* Estouro de pixels no clique */
+.px-burst{position:absolute;z-index:50;width:0;height:0;pointer-events:none}
+.px-burst i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;animation:px-burst .5s steps(6) forwards}
+@keyframes px-burst{to{transform:translate(var(--x),var(--y));opacity:0}}
+
+@media(max-width:680px){
+  .top nav{display:flex;justify-content:space-between;gap:2px;padding:4px}
+  .top nav a{padding:8px 6px 8px 14px;font-size:10px}
+  .top nav a:before{left:4px}.top nav a:after{left:14px;right:6px}
+  .cta,.dark-button,.look-link,.drop-toggle{font-size:12px;padding:9px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cta:hover:before,.dark-button:hover:before,.look-link:hover:before,.drop-toggle:hover:before,.favorites:hover:before,.roster-open:hover:before{animation:none;opacity:0}
+  .top nav a[aria-current="true"]:before{animation:none}
+}

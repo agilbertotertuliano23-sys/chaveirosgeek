@@ -1,0 +1,136 @@
+/* Hero e seções divertidas: fundo com grade, brilho roxo, pixels piscando e assets recortados do Flow */
+.hero-fun,.fun-band{
+  --grid:#ffffff0d;
+  position:relative;isolation:isolate;overflow:hidden;border:1px solid #3b2a4f;border-radius:var(--radius);
+  background:
+    radial-gradient(circle at 78% 30%,#7b3cff55,transparent 42%),
+    radial-gradient(circle at 12% 95%,#bf9bff33,transparent 40%),
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/48px 48px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/48px 48px,
+    #0c0a10;
+}
+
+/* Pixels soltos piscando */
+.fun-pixels{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.fun-pixels i{position:absolute;left:var(--x);top:var(--y);width:12px;height:12px;background:#fbf8ff;animation:px-twinkle 2.4s steps(2) infinite;animation-delay:var(--d)}
+.fun-pixels i.lime{background:var(--lime);width:8px;height:8px}
+.fun-pixels i:nth-child(3n){width:18px;height:18px;opacity:.8}
+@keyframes px-twinkle{50%{opacity:.15;transform:translateY(-6px)}}
+
+/* Hero */
+.hero-fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;min-height:clamp(520px,44vw,660px)}
+.hero-fun:before{display:none}
+.hero-fun .hero-copy{position:relative;width:auto;padding:clamp(30px,4.5vw,72px)}
+.fun-go{display:inline-block;margin-bottom:18px;font:700 clamp(40px,4.6vw,72px)/1 var(--px-font);color:#fbf8ff;text-shadow:4px 4px 0 #7b3cff}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:24px}
+.hero-fun .hero-copy .cta{margin-top:4px}
+/* Palco do hero: etiqueta em cima; controle e cartões de personagem lado a lado */
+.hero-stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:center;gap:14px clamp(12px,2vw,28px);height:100%;padding:clamp(20px,3vw,44px) clamp(20px,3vw,44px) clamp(20px,3vw,44px) 0}
+.fun-welcome{grid-column:1/-1;justify-self:end;position:relative;z-index:2;margin:0;padding:12px 16px;border:2px solid #fbf8ff;color:#fbf8ff;font:400 12px/1.4 var(--px-font);text-transform:uppercase;background:#0c0a10cc;box-shadow:6px 6px 0 #7b3cff}
+.fun-welcome b{font-size:clamp(18px,1.8vw,26px);color:var(--lime);font-weight:700}
+.hero-controller{grid-column:1;justify-self:center;width:min(100%,560px);height:auto;filter:drop-shadow(0 24px 30px #00000080);animation:fun-bob 4s ease-in-out infinite}
+.hero-items{position:absolute;z-index:-1;left:2%;bottom:4%;width:min(26%,180px);height:auto;opacity:.9;animation:fun-bob 5s ease-in-out infinite reverse}
+.hero-cards{grid-column:2;display:flex;flex-direction:column;gap:14px;align-items:center}
+.hero-card{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(92px,9vw,132px);padding:10px 10px 12px;border-radius:16px;background:#fbf8ff;color:#151319;transform:rotate(var(--r));box-shadow:5px 6px 0 #7b3cff;transition:transform .15s steps(3)}
+.hero-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#efeaf7}
+.hero-card span{font:700 12px/1 var(--px-font);text-transform:uppercase}
+.hero-card:hover{transform:rotate(0) translateY(-8px) scale(1.04)}
+.hero-card:focus-visible{outline:3px dashed #ffac48;outline-offset:6px}
+@keyframes fun-bob{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+
+/* Escolha seu player: 1 card grande em cima e 2 embaixo, com o asset saindo do card */
+.player-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,22px);padding-top:clamp(40px,5vw,80px)}
+.player-card{--grid:#ffffff10;position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(260px,24vw,340px);
+  padding:clamp(20px,2.6vw,36px);border-radius:var(--radius);color:var(--ink);overflow:visible;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 40px,var(--card-bg);
+  box-shadow:inset 0 0 0 1px #ffffff1a;transition:transform .16s steps(3)}
+.player-card:hover{transform:translateY(-6px)}
+.player-card:focus-visible{outline:3px dashed #ffac48;outline-offset:6px}
+.player-big{--card-bg:radial-gradient(circle at 80% 20%,#a66bff,transparent 55%),#3b1d6b;grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(320px,30vw,420px)}
+.player-console{--card-bg:radial-gradient(circle at 70% 0%,#d3ff82,transparent 60%),#a7e03a;color:#141a08}
+.player-pad{--card-bg:radial-gradient(circle at 30% 0%,#3a2f4c,transparent 60%),#1b1a20}
+.player-copy{position:relative;z-index:1;display:grid;gap:10px;max-width:34ch}
+.player-copy .eyebrow{color:var(--lime)}
+.player-console .player-copy .eyebrow{color:#2b3a0c}
+.player-copy h3{font-size:clamp(30px,3vw,46px);letter-spacing:-.04em}
+.player-big .player-copy{grid-column:2}
+.player-big h3{font-size:clamp(40px,4.4vw,68px)}
+.player-text{color:#e6dcf7}
+.player-go{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:700 12px/1 var(--px-font);text-transform:uppercase}
+.player-card:hover .player-go .icon{transform:translateX(4px)}
+.player-go .icon{transition:transform .12s steps(2)}
+/* Assets vazados: saem por cima da borda do card */
+.player-asset{position:absolute;z-index:0;height:auto;pointer-events:none;filter:drop-shadow(0 24px 24px #00000070)}
+.player-big .player-asset{left:6%;bottom:6%;width:min(40%,400px)}
+.player-console .player-asset{right:-4%;top:-10%;width:min(68%,380px);animation:fun-bob 4.6s ease-in-out infinite}
+.player-pad .player-asset{right:-6%;top:-8%;width:min(72%,400px);animation:fun-bob 4s ease-in-out infinite reverse}
+
+.tree-img{transform-origin:50% 92%;animation:fun-sway 5s ease-in-out infinite}
+@keyframes fun-sway{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.6deg)}}
+.bead-drop{position:absolute;z-index:0;top:42%;left:var(--x);width:12px;height:12px;border-radius:50%;background:var(--lime);box-shadow:inset 0 0 0 3px #0c0a10aa;opacity:0;animation:bead-fall 4.4s steps(14) infinite;animation-delay:var(--d)}
+.bead-drop.lilac{background:var(--purple)}
+@keyframes bead-fall{0%{opacity:0;transform:translateY(0)}10%{opacity:1}80%{opacity:1;transform:translateY(150px)}88%{transform:translateY(138px)}100%{opacity:0;transform:translateY(150px)}}
+
+/* Troféu na tabela e bonecos no fechamento */
+.price-board{position:relative}
+.price-trophy{position:absolute;top:-28px;right:clamp(14px,3vw,38px);width:clamp(70px,7vw,104px);height:auto;transform:rotate(8deg);filter:drop-shadow(4px 6px 0 #0c0a10);animation:fun-bob 4.2s ease-in-out infinite}
+.closing-figures{display:block;width:min(70%,340px);height:auto;margin:-10px auto 6px;filter:drop-shadow(4px 6px 0 #22192c)}
+
+@media(max-width:900px){
+  .hero-fun{grid-template-columns:1fr}
+  .hero-stage{padding:8px 20px 24px}
+  .player-big{grid-template-columns:1fr;padding-top:clamp(220px,46vw,340px)}
+  .player-big .player-copy{grid-column:1}
+  .player-big .player-asset{left:50%;bottom:auto;top:-8%;width:min(56%,320px);margin-left:max(-28%,-160px)}
+}
+@media(max-width:680px){
+  .hero-fun{padding-bottom:0;border-radius:18px}
+  .hero-fun .hero-copy{padding:26px 20px 0}
+  .fun-go{font-size:44px;margin-bottom:10px}
+  .hero-stage{gap:10px 12px}
+  .fun-welcome{font-size:10px;padding:8px 10px}.fun-welcome b{font-size:16px}
+  .hero-items{width:30%}
+  .hero-cards{gap:10px}
+  .hero-card{width:clamp(78px,24vw,104px);padding:6px 6px 8px;border-radius:12px}.hero-card span{font-size:10px}
+  .price-trophy{top:-18px;width:62px}
+  /* árvore em cima, os dois vídeos lado a lado embaixo */
+  .player-grid{grid-template-columns:1fr 1fr;gap:12px;padding-top:48px}
+  .player-console,.player-pad{min-height:0;padding:clamp(92px,28vw,130px) 14px 16px;border-radius:16px}
+  .player-console .player-asset,.player-pad .player-asset{top:-6%;right:auto;left:50%;width:94%;margin-left:-47%}
+  .player-console h3,.player-pad h3{font-size:20px}
+  .player-console .eyebrow,.player-pad .eyebrow{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fun-pixels i,.hero-controller,.hero-items,.tree-img,.bead-drop,.player-asset,.price-trophy{animation:none}
+  .bead-drop{display:none}
+}
+
+/* Ajuste do hero (30/11): GO! em linha própria, etiqueta acima do controle, coluna de cartões centralizada, sem itens soltos */
+.fun-go{display:block;width:fit-content}
+.hero-items{display:none}
+.hero-stage{grid-template-columns:minmax(0,1fr) clamp(104px,9vw,128px);align-content:center}
+.fun-welcome{justify-self:start;margin-left:6%}
+.hero-cards{align-self:center;gap:12px}
+.hero-card{width:100%;padding:8px 8px 10px}
+.hero-card:nth-child(2){margin-right:-14px}
+@media(max-width:680px){
+  .hero-stage{grid-template-columns:minmax(0,1fr) clamp(78px,24vw,100px)}
+  .fun-welcome{margin-left:0}
+  .hero-card:nth-child(2){margin-right:0}
+}
+
+/* Hero no celular: controle grande em cima, cartões em fileira logo abaixo, botões com largura cheia */
+@media(max-width:680px){
+  .hero-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;justify-items:center;padding:10px 16px 22px;gap:6px}
+  .fun-welcome{justify-self:center}
+  .hero-controller{grid-column:1;width:min(96%,380px);margin:4px 0 -6px}
+  .hero-cards{grid-column:1;flex-direction:row;justify-content:center;gap:10px;width:100%}
+  .hero-card{width:30%;max-width:112px}
+  .hero-card:nth-child(2){transform:rotate(var(--r)) translateY(10px)}
+  .hero-actions{flex-direction:column;align-items:stretch}
+  .hero-actions .cta,.hero-actions .dark-button{margin:4px 8px 6px 4px}
+}
+@media(max-width:680px){
+  .player-console,.player-pad{padding-top:clamp(128px,42vw,170px)}
+  .player-console .player-asset,.player-pad .player-asset{top:-4%;width:90%;margin-left:-45%}
+}

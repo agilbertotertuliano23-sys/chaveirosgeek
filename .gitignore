@@ -1,0 +1,26 @@
+# Arquivos de trabalho (ficam só no PC, não vão para o site)
+videos-flow/
+reference.png
+
+# Substituídos por WebP sem perda (idênticos pixel a pixel)
+assets/personagens/*.png
+assets/categorias/*.png
+assets/modelos/*.png
+assets/pixel-club/*.png
+
+# Sem uso na página atual
+assets/interludios/
+assets/3d/vistas/
+assets/3d/colecao-3d.jpg
+assets/arcade-duo.webp
+assets/divertido/controle.webp
+assets/divertido/portatil.webp
+
+# Só serve para abrir a página como arquivo local (file://); no site nunca carrega
+assets/3d/offline.js
+
+# Sistema
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
