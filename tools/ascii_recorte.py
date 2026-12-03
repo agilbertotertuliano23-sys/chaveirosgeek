@@ -61,12 +61,29 @@ def fundo_hollow(c):  # roxo quase preto em volta da ilha
     return c.max(axis=2) < 44
 
 
-def fundo_aranha(c):  # rajadas vermelhas/rosas/brancas + chão cinza
+# caixas (x0, y0, x1, y1 no quadro recortado 656x560) dos 5 homens-aranha: a cena quase não se mexe
+ARANHAS = [(200, 0, 320, 160),    # o do topo do vagão
+           # o Miles não precisa: o vermelho dele é escuro (~18,0,1) e a regra do vermelho só pega r > 110
+           (495, 384, 578, 560),  # o da direita, no chão
+           (235, 250, 475, 560),  # o do meio
+           (70, 325, 305, 560)]   # o da esquerda
+
+
+def fundo_aranha(c):  # rajadas rosa/vermelhas/brancas + chão cinza
+    # raios do fundo: rosa e vermelho-framboesa (mediana 231,24,66, azul >= ~58); uniformes: vermelho puro (220,0,28).
+    # A regra antiga (r-g > 40 em todo lugar) apagava os uniformes junto com os raios e levava o Miles e o aranha
+    # da direita. Agora: fora das caixas dos personagens, qualquer vermelho é fundo; dentro delas, só o rosa.
     r, g, b = c[..., 0], c[..., 1], c[..., 2]
-    vermelho = (r > 90) & (r - g > 40) & (r - b > 15)
+    # azul/vermelho: raios ~.27-.38, uniformes ~.13-.22
+    rosa = (r > 110) & (r - g > 55) & (b > r * .25) & (b > g + 12)
+    vermelho = (r > 60) & (r - g > 40) & (r - b > 20)  # fora das caixas: também os raios vermelho-escuros
+    dentro = np.zeros(c.shape[:2], bool)
+    for x0, y0, x1, y1 in ARANHAS:
+        dentro[y0:y1, x0:x1] = True
     claro = (r > 185) & (g > 140) & (b > 140) & (r >= g - 6)
-    cinza = (c.max(axis=2) - c.min(axis=2) < 26) & (r > 60)
-    return vermelho | claro | cinza
+    # chão cinza neutro (azul ~ vermelho); o azul acinzentado do uniforme (b bem acima de r) fica
+    cinza = (c.max(axis=2) - c.min(axis=2) < 20) & (r > 45) & (b - r < 12)  # inclui as sombras do chão
+    return rosa | (vermelho & ~dentro) | claro | cinza
 
 
 # nome: gravação, início (s), duração máx (s), recorte "w:h:x:y" ou None, colunas, regra do fundo,
@@ -81,7 +98,9 @@ VIDEOS = {
     "hollow": dict(arq="Gravação de Tela 2026-12-03 135438.mp4", ss=0.5, dur=10.0, crop=None,
                    cols=104, fundo=fundo_hollow, apagar=[], escuro=46),  # arcos escuros fechados = fundo
     "aranha": dict(arq="Gravação de Tela 2026-12-03 110230.mp4", ss=4.5, dur=5.8, crop="656:560:0:0",
-                   cols=104, fundo=fundo_aranha, apagar=[], abertura=2),  # depois de 10,5 s a gravação fica preta
+                   cols=104, fundo=fundo_aranha, apagar=[(582, 470, 656, 560)], abertura=2,  # sombra do chão à direita
+                   # cena cheia de detalhe (5 personagens + vagão): 1,5x mais linhas e compressão mais leve
+                   alto=504, crf_webm=34, crf_mp4=23),  # depois de 10,5 s a gravação fica preta
 }
 COBERTURA = 0.38   # fração mínima de figura numa célula para ela aparecer
 MANCHA = 0.04      # mancha solta (em células) menor que isso x a maior some
@@ -164,7 +183,7 @@ def ascii_quadro(rgb, cfg, cols, rows, glyphs, tone):
 def grade(cfg):
     """linhas pela altura alvo (ALTO), colunas pela proporção do recorte"""
     w, h = tamanho(cfg)
-    rows = max(2, round(ALTO / av.CH / 2) * 2)
+    rows = max(2, round(cfg.get("alto", ALTO) / av.CH / 2) * 2)
     cols = max(2, round(rows * av.CH * w / h / av.CW / 2) * 2)
     return cols, rows
 
@@ -218,11 +237,11 @@ def gera(nome):
     tone = av.Tone(0)
     webm = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
                              "-r", "30", "-i", "-", "-c:v", "libvpx-vp9", "-pix_fmt", "yuva420p", "-b:v", "0",
-                             "-crf", "40", "-row-mt", "1", "-auto-alt-ref", "0", "-an",
+                             "-crf", str(cfg.get("crf_webm", 40)), "-row-mt", "1", "-auto-alt-ref", "0", "-an",
                              str(SAIDA / f"quebra-{nome}.webm")], stdin=subprocess.PIPE)
     mp4 = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", "30", "-i", "-", "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
-                            "-c:v", "libx264", "-preset", "slow", "-crf", "26", "-colorspace", "bt709",
+                            "-c:v", "libx264", "-preset", "slow", "-crf", str(cfg.get("crf_mp4", 26)), "-colorspace", "bt709",
                             "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
                             "-movflags", "+faststart", "-an", str(SAIDA / f"quebra-{nome}.mp4")], stdin=subprocess.PIPE)
     k = 0

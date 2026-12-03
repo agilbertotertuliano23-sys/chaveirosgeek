@@ -2,10 +2,11 @@
    dois espaços de card viram um bloco com uma animação em ASCII de traço fino e fundo recortado; os outros cards
    da linha continuam ao lado. Vídeos gerados por tools/ascii_recorte.py.
    - sorteio: a cada categoria escolhida as animações saem em ordem sorteada;
-   - regra (pedido do usuário): o vídeo só entra depois de 2 linhas cheias + 2 chaveiros (colunas - 2), ocupando os
-     2 espaços que sobram na 3ª linha; o ciclo se repete (máx. 5, espalhados pelos ciclos possíveis);
-   - nunca na última linha: depois do bloco tem de vir pelo menos uma linha inteira de cards, para não cair em cima
-     do vídeo do Mario (canto inferior direito do #colecao) nem ficar sozinho no fim; categoria curta fica sem vídeo;
+   - arranjo (o de antes da regra "2 linhas + 2", que o usuário pediu de volta): 1 bloco a cada 3 linhas de cards
+     (máx. 5), espalhados por igual, lado alternado: esquerda (2 primeiros espaços), direita (2 últimos), ...;
+     igual no celular e no computador (as duas grades têm 4 colunas);
+   - nunca na última linha: depois do bloco vem pelo menos uma linha inteira de cards (não cai em cima do vídeo
+     do Mario, no canto inferior direito do #colecao); categoria com menos de 2 linhas fica sem vídeo;
    - refeito quando o filtro troca os cards (colecionaveis.js faz grid.replaceChildren) ou a grade muda de colunas;
    - entrada em mosaico de pixel (blocos grandes -> nítido), na ida e na volta: ao sair da tela o mosaico volta;
    - WebM com alfa (Chrome, Firefox, Edge); no Safari, MP4 de fundo #0d0f1b com mix-blend lighten (como o Mario);
@@ -21,7 +22,7 @@
     { nome: "coragem", w: 408, h: 336 },
     { nome: "kiki", w: 584, h: 336 },
     { nome: "hollow", w: 336, h: 336 },
-    { nome: "aranha", w: 392, h: 336 },
+    { nome: "aranha", w: 592, h: 504, v: "?v=nitido1" }, // cena detalhada: 1,5x a grade das outras
   ];
 
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39,7 +40,7 @@
     video.muted = true; video.loop = true; video.playsInline = true;
     video.preload = "none";
     video.width = a.w; video.height = a.h;
-    const urlPoster = "assets/ascii/quebra-" + a.nome + ".webp" + V; // entra perto da tela (carrega)
+    const urlPoster = "assets/ascii/quebra-" + a.nome + ".webp" + (a.v || V); // entra perto da tela (carrega)
     const canvas = document.createElement("canvas");
     canvas.className = "quebra-mosaico";
     canvas.width = a.w; canvas.height = a.h;
@@ -72,21 +73,22 @@
     // categoria nova (outros cards) -> novo sorteio; só mudar de colunas mantém a ordem
     const nova = cards.map((c) => c.dataset.product).join("|");
     if (nova !== assinatura) { assinatura = nova; ordem = sorteia(faixas); }
-    const ciclo = 2 * cols + (cols - vao); // cards antes de cada bloco: 2 linhas cheias + o que sobra ao lado dele
-    let ciclos = 0; // ciclos possíveis: depois do bloco ainda vem pelo menos uma linha inteira
-    while (cards.length - (ciclos + 1) * ciclo >= cols) ciclos++;
-    const n = Math.min(faixas.length, ciclos);
+    const linhas = Math.ceil(cards.length / cols);
+    const n = linhas < 2 ? 0 : Math.min(faixas.length, Math.max(1, Math.floor(linhas / 3)));
     const alvos = [];
     for (let k = 0; k < n; k++) {
-      alvos.push(Math.round((k + 1) * ciclos / n) * ciclo); // espalhados pelos ciclos possíveis (todos, se couberem)
-      ordem[k].el.dataset.lado = "dir";
+      const lado = k % 2 ? "dir" : "esq";
+      const linha = Math.max(1, Math.min(linhas - 1, Math.round(linhas * (k + 1) / (n + 1))));
+      const off = lado === "dir" ? cols - vao : 0; // esquerda: começo da linha; direita: os 2 últimos espaços
+      alvos.push({ celula: linha * cols + off, off });
+      ordem[k].el.dataset.lado = lado;
       ordem[k].el.style.gridColumn = "span " + vao;
     }
-    // anda pela grade: o bloco entra no 1º lugar, a partir do alvo, em que ocupa os 2 espaços do fim da linha e
-    // ainda sobra pelo menos uma linha inteira de cards depois dele
+    // anda pela grade: o bloco entra no 1º lugar, a partir da linha-alvo, no lado dele, e só se ainda sobrar
+    // pelo menos uma linha inteira de cards depois
     let celula = 0, k = 0;
     cards.forEach((card, i) => {
-      if (k < n && i >= alvos[k] && celula % cols === cols - vao && cards.length - i >= cols) {
+      if (k < n && celula >= alvos[k].celula && celula % cols === alvos[k].off && cards.length - i >= cols) {
         card.before(ordem[k].el);
         celula += vao;
         k++;
@@ -127,7 +129,7 @@
   const carrega = (f) => {
     poePoster(f);
     if (f.video.getAttribute("src")) return;
-    f.video.src = "assets/ascii/quebra-" + f.a.nome + (alfa ? ".webm" : ".mp4") + V;
+    f.video.src = "assets/ascii/quebra-" + f.a.nome + (alfa ? ".webm" : ".mp4") + (f.a.v || V);
   };
 
   // entra: o passo sobe até o último (nítido) e o vídeo aparece; sai: o passo volta a 0 (blocos grandes, apagado)

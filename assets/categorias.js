@@ -180,7 +180,8 @@
       fromCarousel = false;
     }
   });
-  document.querySelector("#mostruario").after(carousel.el, banner);
+  // o quadro de descrição da categoria (banner) saiu da página a pedido do usuário (03/12): só o carrossel entra
+  document.querySelector("#mostruario").after(carousel.el);
   updateBanner(select.selectedIndex);
 
   select.addEventListener("change", () => {
