@@ -41,6 +41,26 @@ AddType font/woff2 .woff2
   ExpiresByType model/gltf-binary "access plus 1 month"
 </IfModule>
 
+# --- Cache-Control (muito acesso): o navegador e a CDN não voltam ao servidor pelo que já têm ---
+# CSS/JS/fontes: a página pede sempre com ?v=..., então a cópia guardada nunca precisa ser conferida (immutable).
+# Mídia: 30 dias; depois disso serve a cópia e confere em segundo plano. HTML: sempre confere (versão nova no ar).
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|mp4|webm|glb)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+  </FilesMatch>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# --- Compressão melhor quando o servidor tem Brotli (LiteSpeed/Apache) ---
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css application/javascript text/javascript application/json image/svg+xml model/gltf-binary
+</IfModule>
+
 # --- Cabeçalhos de segurança e de não uso por IA ---
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"

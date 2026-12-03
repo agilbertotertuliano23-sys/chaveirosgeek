@@ -743,7 +743,8 @@ void main() {
   const resize = () => {
     view.width = Math.max(1, canvas.clientWidth);
     view.height = Math.max(1, canvas.clientHeight);
-    view.ratio = Math.min(window.devicePixelRatio || 1, 2);
+    // celular: 1x (a tela de 3x do iPhone triplicava os pixels do shader a cada quadro; o desenho é de blocos)
+    view.ratio = Math.min(window.devicePixelRatio || 1, innerWidth <= 760 ? 1 : 2);
     view.columns = Math.min(1, view.width / view.height / 1.5);
     canvas.width = Math.max(1, Math.round(view.width * view.ratio));
     canvas.height = Math.max(1, Math.round(view.height * view.ratio));

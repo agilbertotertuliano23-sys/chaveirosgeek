@@ -17,7 +17,13 @@
   secao.classList.add("is-rolagem");
   let fase = null, perto = false, pedido = 0;
 
-  const carrega = (v) => { if (!v.getAttribute("src")) { v.src = v.dataset.src; v.load(); } };
+  // celular: versão de 480 px (~0,1 MB em vez de ~1 MB cada)
+  const celular = matchMedia("(max-width: 760px)").matches;
+  const carrega = (v) => {
+    if (v.getAttribute("src")) return;
+    v.src = celular ? v.dataset.src.replace(/\.mp4(\?|$)/, "-celular.mp4$1") : v.dataset.src;
+    v.load();
+  };
 
   const toca = () => {
     videos.forEach((v, i) => {

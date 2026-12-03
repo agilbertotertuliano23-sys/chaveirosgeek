@@ -1,8 +1,12 @@
 /* Fundo transparente no Safari/iPhone. O Safari não mostra a transparência de WebM VP9; ali cada vídeo recortado
    usa um MP4 comum "-ios.mp4" (tools/gera_ios.py) com o quadro empilhado: em cima a cor, embaixo a transparência
-   em cinza. Este script junta as duas metades num <canvas> WebGL posto exatamente por cima do <video> (mesma caixa,
+   em cinza. Este script junta as duas metades e pinta o resultado num <canvas> 2D posto exatamente por cima do
+   <video> (mesma caixa,
    object-fit/object-position, opacidade e visibilidade dele, conferidas a cada quadro); o <video> continua tocando
    no lugar, só apagado com filter: opacity(0) para não aparecer.
+   UM contexto WebGL só, fora da página, para todos os vídeos: o iOS aguenta poucos contextos ao mesmo tempo (com
+   um por vídeo, mais o terminal e o 3D, passava do limite: trava e o iOS descarta contextos). Cada quadro é
+   desenhado nele e copiado para o canvas 2D do vídeo na mesma hora.
    API: AlfaSafari.precisa (true no Safari ou sem WebM), AlfaSafari.url(urlDoWebm), AlfaSafari.liga(video).
    Teste em outro navegador: ?alfa-ios na URL força o caminho do Safari. */
 (() => {
@@ -23,8 +27,12 @@
   const ligados = [];
   let rodando = false;
 
-  function prepara(cv) {
-    const gl = cv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
+  let GL = null, glCv = null;
+  function prepara() {
+    if (GL || glCv) return GL;
+    glCv = document.createElement("canvas");
+    glCv.width = glCv.height = 1;
+    const gl = glCv.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false });
     if (!gl) return null;
     const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram();
@@ -44,6 +52,9 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     gl.clearColor(0, 0, 0, 0);
+    gl.enable(gl.SCISSOR_TEST);
+    glCv.addEventListener("webglcontextlost", (ev) => ev.preventDefault());
+    GL = gl;
     return gl;
   }
 
@@ -53,7 +64,8 @@
 
   function caixa(e) {
     const { v, cv } = e;
-    const dpr = Math.min(2, devicePixelRatio || 1);
+    // celular: até 1,5x (a cena é de pixel/ASCII; 3x do iPhone só custaria GPU)
+    const dpr = Math.min(innerWidth <= 760 ? 1.5 : 2, devicePixelRatio || 1);
     cv.style.left = v.offsetLeft + "px";
     cv.style.top = v.offsetTop + "px";
     cv.style.width = v.offsetWidth + "px";
@@ -64,7 +76,8 @@
   }
 
   function quadro(e) {
-    const { v, cv, gl } = e;
+    const { v, cv, ctx } = e;
+    const gl = GL;
     const st = getComputedStyle(v);
     // o canvas faz o papel do vídeo: mesma opacidade, visibilidade, transformação e camada
     cv.style.opacity = st.opacity;
@@ -89,6 +102,14 @@
     const dw = vw * sx, dh = vh * sy;
     const [px, py = "50%"] = st.objectPosition.split(" ");
     const x = posicao(px, bw - dw, e.dpr), y = posicao(py, bh - dh, e.dpr);
+    if (gl.isContextLost()) return;
+    // o canvas compartilhado cresce até o maior vídeo; cada um usa o canto de baixo (origem do WebGL)
+    if (glCv.width < bw || glCv.height < bh) {
+      glCv.width = Math.max(glCv.width, bw);
+      glCv.height = Math.max(glCv.height, bh);
+    }
+    const GH = glCv.height;
+    gl.scissor(0, 0, bw, bh);
     gl.viewport(0, 0, bw, bh);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.viewport(Math.round(x), Math.round(bh - y - dh), Math.round(dw), Math.round(dh));
@@ -96,6 +117,8 @@
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
     } catch (err) { return; }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    ctx.clearRect(0, 0, bw, bh);
+    ctx.drawImage(glCv, 0, GH - bh, bw, bh, 0, 0, bw, bh); // na mesma hora: o buffer do WebGL não é preservado
     if (!e.pronto) {
       e.pronto = true;
       // o vídeo some só depois do 1º quadro (até lá: pôster). filter, não clip-path nem opacity: com clip-path o
@@ -131,11 +154,11 @@
     const cv = document.createElement("canvas");
     cv.className = "alfa-safari";
     cv.setAttribute("aria-hidden", "true");
-    const gl = prepara(cv);
-    if (!gl) return false;
+    if (!prepara()) return false;
+    const ctx = cv.getContext("2d");
     cv.style.cssText = "position:absolute;margin:0;padding:0;border:0;pointer-events:none;max-width:none;max-height:none";
     v.after(cv);
-    const e = { v, cv, gl, tempo: -1, n: 0, visivel: !io, pronto: false, dpr: 1 };
+    const e = { v, cv, ctx, tempo: -1, n: 0, visivel: !io, pronto: false, dpr: 1 };
     v._alfaSafari = e;
     ligados.push(e);
     caixa(e);
@@ -157,8 +180,8 @@
 
   window.AlfaSafari = {
     precisa: (safari || semWebm || forca) && temGL,
-    // assets/x/nome.webm?v=1 -> assets/x/nome-ios.mp4?v=ios1
-    url: (u) => u.replace(/\.webm(\?[^#]*)?$/, "-ios.mp4?v=ios1"),
+    // assets/x/nome.webm?v=2 -> assets/x/nome-ios.mp4?v=2-ios (a versão do WebM vale para o MP4: cache de 30 dias)
+    url: (u) => u.replace(/\.webm(\?[^#]*)?$/, (m, q) => "-ios.mp4" + (q ? q + "-ios" : "?v=ios1")),
     liga,
   };
 })();

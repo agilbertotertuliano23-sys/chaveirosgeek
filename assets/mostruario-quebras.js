@@ -2,9 +2,10 @@
    dois espaços de card viram um bloco com uma animação em ASCII de traço fino e fundo recortado; os outros cards
    da linha continuam ao lado. Vídeos gerados por tools/ascii_recorte.py.
    - sorteio: a cada categoria escolhida as animações saem em ordem sorteada;
-   - arranjo (o de antes da regra "2 linhas + 2", que o usuário pediu de volta): 1 bloco a cada 3 linhas de cards
-     (máx. 5), espalhados por igual, lado alternado: esquerda (2 primeiros espaços), direita (2 últimos), ...;
-     igual no celular e no computador (as duas grades têm 4 colunas);
+   - computador (4 colunas): 1 bloco de 2 espaços a cada ~3 linhas de cards (máx. 5), espalhados por igual, lado
+     alternado: esquerda (2 primeiros espaços), direita (2 últimos), ...;
+   - celular (2 colunas, pedido do usuário): a cada 3 linhas de chaveiros, uma linha com o vídeo num espaço e um
+     chaveiro ao lado, lado alternado; quando passa de 5 blocos as animações se repetem (cópias, mesmo arquivo);
    - nunca na última linha: depois do bloco vem pelo menos uma linha inteira de cards (não cai em cima do vídeo
      do Mario, no canto inferior direito do #colecao); categoria com menos de 2 linhas fica sem vídeo;
    - refeito quando o filtro troca os cards (colecionaveis.js faz grid.replaceChildren) ou a grade muda de colunas;
@@ -36,7 +37,7 @@
   const mini = document.createElement("canvas");
   const mctx = mini.getContext("2d");
 
-  const faixas = ANIM.map((a) => {
+  const criaFaixa = (a) => {
     const el = document.createElement("div");
     el.className = "quebra";
     el.setAttribute("aria-hidden", "true");
@@ -51,11 +52,18 @@
     el.append(video, canvas);
     const poster = new Image();
     return { a, urlPoster, el, video, canvas, ctx: canvas.getContext("2d"), poster, estado: "fora", anim: 0, passo: 0 };
-  });
+  };
+  const faixas = ANIM.map(criaFaixa);
+  // cópias de uma animação (celular, mais de 5 blocos); "registra" liga cada cópia nova aos observadores
+  const copias = {};
+  let registra = () => {};
 
   if (!alfa && !viaIos) grid.classList.add("quebras-sem-alfa");
   const poePoster = (f) => { if (!f.poster.src) { f.poster.src = f.urlPoster; f.video.poster = f.urlPoster; } };
-  if (reduz) faixas.forEach((f) => { f.el.classList.add("is-dentro"); poePoster(f); });
+  if (reduz) {
+    faixas.forEach((f) => { f.el.classList.add("is-dentro"); poePoster(f); });
+    registra = (f) => { f.el.classList.add("is-dentro"); poePoster(f); };
+  }
 
   /* ---------- posição na grade ---------- */
   let ocupado = false, ultimasColunas = 0;
@@ -66,6 +74,14 @@
     return a;
   };
   let ordem = sorteia(faixas), assinatura = "";
+  // k-ésimo bloco: a animação ordem[k % 5]; da 2ª volta em diante, uma cópia dela
+  const pega = (k) => {
+    const base = ordem[k % ordem.length], j = Math.floor(k / ordem.length);
+    if (!j) return base;
+    const lista = copias[base.a.nome] || (copias[base.a.nome] = []);
+    while (lista.length < j) { const f = criaFaixa(base.a); lista.push(f); faixas.push(f); registra(f); }
+    return lista[j - 1];
+  };
 
   const observa = new MutationObserver(() => { if (!ocupado) requestAnimationFrame(posiciona); });
   function posiciona() {
@@ -73,12 +89,14 @@
     faixas.forEach((f) => f.el.remove());
     const cards = [...grid.querySelectorAll(".specimen:not([hidden])")];
     const cols = ultimasColunas = colunas();
-    const vao = Math.min(2, cols); // o bloco ocupa 2 espaços de card (1 coluna só: a linha toda)
+    const estreito = cols <= 2;
+    const vao = estreito ? 1 : Math.min(2, cols); // computador: 2 espaços de card; celular: 1 (chaveiro ao lado)
     // categoria nova (outros cards) -> novo sorteio; só mudar de colunas mantém a ordem
     const nova = cards.map((c) => c.dataset.product).join("|");
-    if (nova !== assinatura) { assinatura = nova; ordem = sorteia(faixas); }
+    if (nova !== assinatura) { assinatura = nova; ordem = sorteia(ordem); }
+    if (estreito) { celular(cards, cols, vao); } else {
     const linhas = Math.ceil(cards.length / cols);
-    const n = linhas < 2 ? 0 : Math.min(faixas.length, Math.max(1, Math.floor(linhas / 3)));
+    const n = linhas < 2 ? 0 : Math.min(ANIM.length, Math.max(1, Math.floor(linhas / 3)));
     const alvos = [];
     for (let k = 0; k < n; k++) {
       const lado = k % 2 ? "dir" : "esq";
@@ -99,9 +117,31 @@
       }
       celula++;
     });
+    }
     ajustaAltura();
     observa.takeRecords();
     ocupado = false;
+  }
+  // celular: 3 linhas de chaveiros, depois uma linha [vídeo | chaveiro] ou [chaveiro | vídeo], alternando;
+  // só entra se ainda houver o chaveiro do lado e uma linha inteira depois (nunca no fim, sobre o Mario)
+  function celular(cards, cols, vao) {
+    let celula = 0, k = 0, linhas = 0, pendente = null;
+    cards.forEach((card, i) => {
+      const linhaAntes = Math.floor(celula / cols);
+      const col = celula % cols;
+      if (pendente && col === cols - vao) {
+        card.before(pendente.el); celula += vao; pendente = null;
+      } else if (!pendente && col === 0 && linhas >= 3 && cards.length - i >= (cols - vao) + cols) {
+        const f = pega(k), lado = k % 2 ? "dir" : "esq";
+        k++;
+        f.el.dataset.lado = lado;
+        f.el.style.gridColumn = "span " + vao;
+        linhas = -1; // a linha do vídeo não conta
+        if (lado === "esq") { card.before(f.el); celula += vao; } else pendente = f;
+      }
+      celula++;
+      linhas += Math.floor(celula / cols) - linhaAntes; // linhas fechadas nesta volta (o vídeo pode fechar uma)
+    });
   }
   // o bloco fica da altura de um card (linha sozinha, no fim de uma categoria curta, também)
   function ajustaAltura() {
@@ -195,6 +235,7 @@
     });
   }, { threshold: [0, 0.45] });
   faixas.forEach((f) => io.observe(f.el));
+  registra = (f) => { io.observe(f.el); perto.observe(f.el); };
 
   // perto da tela: já baixa o vídeo, para o mosaico ter quadros em movimento
   const perto = new IntersectionObserver((entradas) => {

@@ -34,7 +34,7 @@ def gera(arq):
     filtro = (f"[0:v]scale={w}:-2:flags=lanczos,format=rgba,split[c][m];"
               "[m]alphaextract,format=rgb24[a];[c]format=rgb24[cc];[cc][a]vstack,format=yuv420p[v]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-c:v", "libvpx-vp9", "-i", str(arq), "-filter_complex", filtro,
-                    "-map", "[v]", "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "23",
+                    "-map", "[v]", "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", "26" if "celular" in arq.stem else "23",
                     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                     "-movflags", "+faststart", "-an", str(saida)], check=True)
     print(f"{saida.relative_to(RAIZ)}  {w}px  {saida.stat().st_size // 1024} KB")

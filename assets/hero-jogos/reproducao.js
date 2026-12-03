@@ -25,3 +25,17 @@ if (!heroMotion.matches && !navigator.connection?.saveData) {
 heroMotion.addEventListener("change", event => {
   if (event.matches) heroGameplay.pause();
 });
+// fora da tela o vídeo do topo pausa (no celular ele seguia decodificando a página inteira) e volta ao reaparecer,
+// a não ser que a pessoa o tenha pausado pelos controles
+if ("IntersectionObserver" in window) {
+  let pausaNossa = false, pausadoPelaPessoa = false;
+  heroGameplay.addEventListener("pause", () => { if (!pausaNossa) pausadoPelaPessoa = true; pausaNossa = false; });
+  heroGameplay.addEventListener("play", () => { pausadoPelaPessoa = false; });
+  new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) {
+      if (!heroGameplay.paused) { pausaNossa = true; heroGameplay.pause(); }
+    } else if (!pausadoPelaPessoa && !heroMotion.matches && !navigator.connection?.saveData && heroGameplay.paused) {
+      heroGameplay.play().catch(() => {});
+    }
+  }).observe(heroGameplay);
+}

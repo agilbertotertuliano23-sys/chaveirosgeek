@@ -12,7 +12,7 @@
 
   const CW = 5, CH = 9, COLS = 580, ROWS = 48;
   const LETRAS = ".:-=+*xoe#%&@";
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(window.devicePixelRatio || 1, innerWidth <= 760 ? 1.5 : 2); // celular: menos pixels por quadro
 
   const tela = document.createElement("canvas");
   tela.className = "rodape-toque";

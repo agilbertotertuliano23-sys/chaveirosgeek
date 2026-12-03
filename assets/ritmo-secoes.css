@@ -408,13 +408,13 @@
   .size-spec .size-chart-specs strong { font-size: 16px; }
 }
 
-/* ---------- Celular: cards em 2x2, mostruário com 4 por linha ---------- */
+/* ---------- Celular: cards em 2x2, mostruário com 2 por linha ---------- */
 @media (max-width: 560px) {
-  /* Mostruário: 4 colunas */
-  #colecao .specimens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 6px; margin-top: 14px; }
-  #colecao .specimen { border-radius: 12px; }
+  /* Mostruário: 2 colunas (a cada 3 linhas, uma linha com vídeo + chaveiro: assets/mostruario-quebras.js) */
+  #colecao .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; margin-top: 14px; }
+  #colecao .specimen { border-radius: 14px; }
   #colecao .specimen img { inset: 6% 8% auto; width: 84%; height: 80%; }
-  #colecao .specimen span { max-width: 100%; padding: 0 3px; font-size: 9px; line-height: 1.1; }
+  #colecao .specimen span { max-width: 100%; padding: 0 6px; font-size: 12px; line-height: 1.15; }
 
   /* Ateliê: 4 etapas em 2x2 */
   #como-e-feito .atelier-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 10px; }
