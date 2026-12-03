@@ -15,6 +15,12 @@ assets/3d/colecao-3d.jpg
 assets/arcade-duo.webp
 assets/divertido/controle.webp
 assets/divertido/portatil.webp
+# vídeos do bloco "Do pixel ao caractere" (tirado da página em 03/12) e textura antiga
+assets/ascii/plataforma.*
+assets/ascii/campo.*
+assets/ascii/cachoeira.*
+assets/ascii/metro.*
+assets/ascii/fundo-ascii-sonic.png
 
 # Só serve para abrir a página como arquivo local (file://); no site nunca carrega
 assets/3d/offline.js

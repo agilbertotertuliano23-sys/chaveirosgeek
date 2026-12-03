@@ -29,6 +29,14 @@ const keychainViewer = (() => {
   let manipulated = false;
   let frame = null;
   const originalOrbit = viewer.getAttribute("camera-orbit");
+  // a biblioteca 3D (914 KB) e o modelo só baixam quando o expositor chega perto da tela (antes baixavam na abertura)
+  const perto = new Promise((resolve) => {
+    if (!("IntersectionObserver" in window)) return resolve();
+    const io = new IntersectionObserver((entradas) => {
+      if (entradas.some((e) => e.isIntersecting)) { io.disconnect(); resolve(); }
+    }, { rootMargin: "900px 0px" });
+    io.observe(stage);
+  });
 
   let distanceCache = null;
 
@@ -95,6 +103,8 @@ const keychainViewer = (() => {
     poster.alt = product.alt;
     viewer.alt = product.name + " em 3D";
     try {
+      await perto;
+      if (request !== version) return;
       await loadViewerScript("assets/vendor/model-viewer-classic.min.js");
       if (request !== version) return;
       let src = product.model;

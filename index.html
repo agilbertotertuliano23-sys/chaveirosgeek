@@ -13,30 +13,43 @@
   <link rel="stylesheet" href="assets/cenas.css?v=6">
   <link rel="stylesheet" href="assets/categorias.css?v=icones2">
   <link rel="stylesheet" href="assets/videos-colecao.css?v=universos10">
-  <link rel="stylesheet" href="assets/prateleira.css?v=2">
+  <link rel="stylesheet" href="assets/prateleira.css?v=3">
   <link rel="stylesheet" href="assets/cenas-produto.css?v=recortes">
-  <link rel="stylesheet" href="assets/efeitos-pixel.css?v=2">
-  <link rel="stylesheet" href="assets/atelier-dinamico.css?v=cards1">
+  <link rel="stylesheet" href="assets/efeitos-pixel.css?v=4">
+  <link rel="stylesheet" href="assets/atelier-dinamico.css?v=ilha2">
   <link rel="stylesheet" href="assets/palco-personagens.css?v=meebits1">
-  <link rel="stylesheet" href="assets/sessoes.css?v=arena2">
-  <link rel="stylesheet" href="assets/expositor-ficha.css?v=ficha2">
-  <link rel="stylesheet" href="assets/ritmo-secoes.css?v=10">
+  <link rel="stylesheet" href="assets/sessoes.css?v=semhalo1">
+  <link rel="stylesheet" href="assets/expositor-ficha.css?v=sobre4">
+  <link rel="stylesheet" href="assets/ritmo-secoes.css?v=17">
+  <link rel="stylesheet" href="assets/ascii.css?v=1">
+  <link rel="stylesheet" href="assets/mostruario-ascii.css?v=6">
+  <link rel="stylesheet" href="assets/mostruario-quebras.css?v=3">
+  <link rel="stylesheet" href="assets/processo.css?v=13">
+  <link rel="stylesheet" href="assets/rodape-ascii.css?v=4">
+  <link rel="stylesheet" href="assets/botoes.css?v=1">
   <script src="assets/selecao/catalogo.js?v=icones1" defer></script>
   <script src="assets/mostruario-camadas.js?v=simples1" defer></script>
-  <script src="assets/visor-3d.js?v=viewdisplay1" defer></script>
+  <script src="assets/visor-3d.js?v=leve1" defer></script>
   <script src="assets/expositor.js?v=viewdisplay1" defer></script>
   <script src="assets/app.js?v=viewdisplay2" defer></script>
-  <script src="assets/colecionaveis.js?v=meebits1" defer></script>
+  <script src="assets/colecionaveis.js?v=leve2" defer></script>
   <script src="assets/capas-pixel.js?v=dl1" defer></script>
   <script src="assets/brilho-pixel.js?v=icones2" defer></script>
-  <script src="assets/carrossel.js?v=icones2" defer></script>
-  <script src="assets/categorias.js?v=icones2" defer></script>
+  <script src="assets/carrossel.js?v=leve2" defer></script>
+  <script src="assets/categorias.js?v=leve2" defer></script>
   <script src="assets/info.js?v=1201" defer></script>
   <script src="assets/expositor-preco.js?v=prancha2" defer></script>
-  <script src="assets/efeitos-pixel.js?v=cards1" defer></script>
-  <script src="assets/hero-jogos/reproducao.js?v=palco1" defer></script>
-  <script src="assets/sessoes.js?v=tabela1" defer></script>
-  <script src="assets/expositor-ficha.js?v=ficha1" defer></script>
+  <script src="assets/efeitos-pixel.js?v=cards2" defer></script>
+  <script src="assets/hero-jogos/reproducao.js?v=leve1" defer></script>
+  <script src="assets/posteres.js?v=1" defer></script>
+  <script src="assets/sessoes.js?v=leve1" defer></script>
+  <script src="assets/ascii.js?v=1" defer></script>
+  <script src="assets/mostruario-quebras.js?v=leve1" defer></script>
+  <script src="assets/mostruario-terminal.js?v=leve1" defer></script>
+  <script src="assets/processo.js?v=3" defer></script>
+  <script src="assets/rodape-toque.js?v=1" defer></script>
+  <script src="assets/expositor-ficha.js?v=sobre1" defer></script>
+  <script src="assets/botoes.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#colecao">Pular para a coleção</a>
@@ -70,7 +83,7 @@
     </header>
     <main id="inicio">
       <section class="cinema-hero" id="fichas" aria-label="Dez universos de jogos">
-        <video id="hero-gameplay" src="assets/hero-jogos/dez-universos.mp4?v=palco1" poster="assets/hero-jogos/dez-universos.webp?v=palco1" width="854" height="480" muted loop playsinline controls preload="none" aria-label="Montagem de 24 segundos com dez universos de jogos, de FEZ a LEGO Batman"></video>
+        <video id="hero-gameplay" src="assets/hero-jogos/dez-universos.mp4?v=leve1" poster="assets/hero-jogos/dez-universos.webp?v=palco1" width="854" height="480" muted loop playsinline controls preload="none" aria-label="Montagem de 24 segundos com dez universos de jogos, de FEZ a LEGO Batman"></video>
         <div class="cinema-links"><div><output id="cinema-game" aria-live="off">FEZ</output><a href="#elenco">Escolher personagem ↓</a></div><a href="assets/hero-jogos/creditos.html">Créditos do vídeo</a></div>
       </section>
       <section class="atelier-world inset" id="como-e-feito" aria-labelledby="craft-title">
@@ -89,16 +102,13 @@
         <div class="atelier-inner">
           <div class="atelier-top">
             <div class="atelier-island-col">
-              <video class="atelier-island-art" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/ilha-poster.webp" data-src="assets/sessoes/ilha.webm" width="960" height="996" aria-label="Ilha de blocos suspensa nas nuvens, com casa de telhado azul, jardim e cachoeira turquesa caindo."></video>
-              <div class="atelier-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <video class="atelier-island-art" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/ilha-poster.webp?v=rosa1" data-src="assets/sessoes/ilha.webm?v=rosa1" data-src-celular="assets/sessoes/ilha-celular.webm?v=leve1" width="960" height="996" aria-label="Ilha de blocos suspensa nas nuvens, com casa de telhado azul, jardim e cachoeira turquesa caindo."></video>
             </div>
             <div class="atelier-steps-col">
               <div class="atelier-welcome">
-                <span class="atelier-welcome-kicker">Ateliê Chaveiros Geek</span>
                 <h2 id="craft-title">Como nasce um <em>chaveiro.</em></h2>
               </div>
               <div class="atelier-desc">
-                <svg class="atelier-desc-mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 26V8h18M94 8h18v18M112 94v18H94M26 112H8V94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="42" r="18"/><circle cx="42" cy="62" r="18"/><circle cx="78" cy="62" r="18"/><circle cx="60" cy="80" r="18"/><circle cx="60" cy="61" r="3.5" class="dot"/></svg>
                 <p class="atelier-desc-lead">Cada Chaveiro Geek nasce de um desenho em pixel e vira peça de verdade conta por conta: montado à mão sobre a base de pinos, fundido com calor e finalizado com corrente e argola de metal, pronto para ir no bolso, na mochila ou na chave de casa.</p>
                 <p class="atelier-desc-fine">Pixel art feita à mão com contas de fusão. Personagens da coleção ou sob encomenda, nos tamanhos pequeno, médio e grande. Cada peça é única: pequenas variações de cor e brilho fazem parte do processo artesanal.</p>
                 <div class="atelier-desc-crew">
@@ -114,25 +124,25 @@
           <ol class="atelier-cards">
                 <li class="atelier-card">
                   <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/desenho-poster.webp" data-src="assets/sessoes/desenho.webm" aria-hidden="true"></video>
-                  <span class="atelier-card-num">Etapa 01</span>
+                  <span class="atelier-card-num" aria-hidden="true">1</span>
                   <h3>Desenho em pixel</h3>
                   <p>Planejado quadradinho por quadradinho, com a paleta de cores certa.</p>
                 </li>
                 <li class="atelier-card">
                   <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/montagem-poster.webp" data-src="assets/sessoes/montagem.webm" aria-hidden="true"></video>
-                  <span class="atelier-card-num">Etapa 02</span>
+                  <span class="atelier-card-num" aria-hidden="true">2</span>
                   <h3>Montagem</h3>
                   <p>As contas são encaixadas uma a uma na base, seguindo o desenho.</p>
                 </li>
                 <li class="atelier-card">
                   <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/fusao-poster.webp" data-src="assets/sessoes/fusao.webm" aria-hidden="true"></video>
-                  <span class="atelier-card-num">Etapa 03</span>
+                  <span class="atelier-card-num" aria-hidden="true">3</span>
                   <h3>Fusão</h3>
                   <p>Com calor, as contas se unem e viram uma peça só, firme e leve.</p>
                 </li>
                 <li class="atelier-card">
                   <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/acabamento-poster.webp" data-src="assets/sessoes/acabamento.webm" aria-hidden="true"></video>
-                  <span class="atelier-card-num">Etapa 04</span>
+                  <span class="atelier-card-num" aria-hidden="true">4</span>
                   <h3>Acabamento</h3>
                   <p>A peça ganha a corrente e a argola de metal, pronta pro bolso.</p>
                 </li>
@@ -141,7 +151,7 @@
           <div class="size-spec">
             <div class="size-chart" role="group" aria-label="Tamanho e preço dos chaveiros">
               <div class="size-chart-head">
-                <span class="size-chart-unit">Unidade: variável</span>
+                <h3 class="size-chart-title">Tamanho e <em>preço.</em></h3>
                 <span class="size-chart-hint" aria-hidden="true">↻ arraste para girar</span>
               </div>
               <div class="size-chart-plot">
@@ -157,9 +167,9 @@
                 <li><b class="size-chart-letter">M</b><span class="size-chart-name">Médio</span><strong>R$ 15,00</strong></li>
                 <li><b class="size-chart-letter">G</b><span class="size-chart-name">Grande</span><strong>R$ 22,00</strong></li>
               </ul>
+              <p class="size-chart-unit">Unidade: variável</p>
             </div>
             <div class="size-desc">
-              <h3>Tamanho e <em>preço.</em></h3>
               <p class="atelier-desc-lead">O tamanho acompanha a quantidade de contas: quanto mais detalhe e cor o personagem tem, maior a peça. Gire os modelos ao lado para ver cada um de frente, inclinado e de lado.</p>
               <ul class="size-desc-list">
                 <li><b>P</b><span>Ícones simples, de poucas cores, como o coração.</span><strong>R$ 7,00</strong></li>
@@ -178,7 +188,7 @@
         <div class="character-spread">
           <figure class="character-print">
             <div class="character-portrait">
-              <img id="roster-image" src="assets/palco/destaque/raposa.webp" alt="Raposa laranja de gorro azul e jaqueta escura." width="760" height="960" decoding="async">
+              <img id="roster-image" src="assets/palco/destaque/raposa.webp" loading="lazy" alt="Raposa laranja de gorro azul e jaqueta escura." width="760" height="960" decoding="async">
               <div class="print-hud" aria-hidden="true">
                 <div class="print-brand">
                   <div class="print-loading"><span>CARREGANDO...</span></div>
@@ -289,24 +299,39 @@
         </div>
         <div class="shelf-brand">
           <div class="shelf-word"><b>Chaveiros</b><img src="assets/geek-cromado.webp" alt="Geek" width="1000" height="248" loading="lazy" decoding="async"></div>
-          <div class="shelf-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 16V6M30 34h40a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10Z"/><rect class="eye" x="34" y="48" width="8" height="18" rx="4"/><rect class="eye" x="58" y="48" width="8" height="18" rx="4"/></svg></div>
         </div>
-        <p class="shelf-foot"><span>Feito à mão</span><span aria-hidden="true">×</span><span>Conta por conta</span></p>
-        <div class="atelier-reels is-prateleira" role="group" aria-label="Processo de criação em vídeo">
-          <div class="atelier-reel" style="--reel-accent:#c0ef51">
-            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-01-montagem.webp" data-src="assets/processo-branco/processo-01-montagem.mp4" aria-label="Montagem conta por conta"></video>
+      </section>
+      <div class="faixa-terminal">
+      <section class="processo-tela" id="processo" aria-labelledby="processo-title">
+        <div class="processo-palco">
+          <header class="processo-topo">
+            <div class="processo-marca">
+              <h2 class="processo-titulo" id="processo-title">Conta por conta, <em>do pixel ao bolso.</em></h2>
+            </div>
+          </header>
+          <div class="processo-videos">
+            <figure class="processo-video" data-i="0">
+              <div class="processo-card"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/processo-branco/processo-01-montagem.webp" data-src="assets/processo-branco/processo-01-montagem.mp4" width="960" height="600" aria-label="Montagem conta por conta"></video></div>
+              <figcaption><b aria-hidden="true">01</b><span><strong>Montagem</strong><small>Conta por conta, sobre a base de pinos, seguindo o desenho em pixel.</small></span></figcaption>
+            </figure>
+            <figure class="processo-video" data-i="1">
+              <div class="processo-card"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/processo-branco/processo-02-fusao.webp" data-src="assets/processo-branco/processo-02-fusao.mp4" width="960" height="600" aria-label="Fusão e acabamento das contas"></video></div>
+              <figcaption><b aria-hidden="true">02</b><span><strong>Fusão</strong><small>O calor une as contas numa peça só, firme e sem perder o desenho.</small></span></figcaption>
+            </figure>
+            <figure class="processo-video" data-i="2">
+              <div class="processo-card"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/processo-branco/processo-03-argola.webp" data-src="assets/processo-branco/processo-03-argola.mp4" width="960" height="600" aria-label="Encaixe da corrente e argola metálica"></video></div>
+              <figcaption><b aria-hidden="true">03</b><span><strong>Argola</strong><small>Corrente e argola de metal: o chaveiro sai pronto pro bolso.</small></span></figcaption>
+            </figure>
           </div>
-          <div class="atelier-reel is-featured" style="--reel-accent:#7b3cff">
-            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-02-fusao.webp" data-src="assets/processo-branco/processo-02-fusao.mp4" aria-label="Fusão e acabamento das contas"></video>
-          </div>
-          <div class="atelier-reel" style="--reel-accent:#ff9767">
-            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-03-argola.webp" data-src="assets/processo-branco/processo-03-argola.mp4" aria-label="Encaixe da corrente e argola metálica"></video>
-          </div>
+          <footer class="processo-base">
+            <ol class="processo-trilha" aria-hidden="true"><li><i></i><span>Montagem</span></li><li><i></i><span>Fusão</span></li><li><i></i><span>Argola</span></li><li><i></i><span>Coleção</span></li></ol>
+            <a class="processo-ir" href="#colecao">Ver o Mostruário <span aria-hidden="true">→</span></a>
+          </footer>
         </div>
       </section>
       <section class="catalog inset" id="colecao" aria-labelledby="drop-title">
+        <div class="mostruario-bg" aria-hidden="true"><video data-ascii="assets/ascii/mostruario.mp4?v=terminal1" data-ascii-alfa="assets/ascii/mostruario-alfa.webm?v=terminal1" data-poster-alfa="assets/ascii/mostruario-alfa.webp?v=terminal1" data-poster="assets/ascii/mostruario.webp?v=terminal1" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="456" height="462" tabindex="-1"></video></div>
         <div class="catalog-head" id="mostruario"><div><h2 id="drop-title">Mostruário<span>.</span></h2></div>
-        <img class="catalog-duo" src="assets/recortes/dupla-ghost-byte-cherry-combo-600.png" srcset="assets/recortes/dupla-ghost-byte-cherry-combo-600.png 600w, assets/recortes/dupla-ghost-byte-cherry-combo.png 1448w" sizes="(max-width: 600px) 34vw, 320px" width="1448" height="1086" alt="Chaveiros Ghost Byte e Cherry Combo sobrepostos, com argolas prateadas." loading="lazy" decoding="async">
         <label id="personagens" for="category-select">Categoria<select id="category-select">
           <option value="originais">Originais</option>
           <optgroup label="Tópicos"><option value="paisagem">Paisagem</option><option value="itens">Itens</option><option value="diversidade">Diversidade</option></optgroup>
@@ -354,6 +379,7 @@
         </div>
         <div class="catalog-foot"><span id="catalog-count" aria-live="polite"></span></div>
       </section>
+      </div>
       <section class="display-board inset is-ficha" id="expositor" aria-labelledby="display-title" tabindex="-1">
         <div class="display-layout">
           <div class="display-tags">
@@ -365,19 +391,16 @@
               <div class="ficha-panel" aria-hidden="true"></div>
               <span class="ficha-vtag" id="ficha-vtag" aria-hidden="true">Animais</span>
               <span class="ficha-code" id="ficha-code" aria-hidden="true">Nº 01</span>
-              <div class="ficha-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>2026</b></div>
+              <div class="ficha-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
               <div class="display-pedestal" aria-hidden="true"></div>
-              <img id="display-poster" src="assets/personagens/raposa.webp" alt="" width="440" height="958">
+              <img id="display-poster" src="assets/personagens/raposa.webp" loading="lazy" decoding="async" alt="" width="440" height="958">
               <model-viewer id="keychain-viewer" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0.22" camera-orbit="14deg 83deg 104%" rotation-per-second="12deg" auto-rotate-delay="500" alt="Raposa de gorro em 3D"></model-viewer>
-              <p class="ficha-fine" id="display-desc">O gorro azul cai sobre as orelhas, e a ponta branca da cauda aparece ao lado da jaqueta. As contas laranja dão à raposa sua silhueta de fliperama.</p>
             </div>
             <div class="display-info">
               <div class="display-stamp" aria-hidden="true"><span>20</span><span>26</span></div>
               <div class="display-ribbon">
                 <span class="display-rule" aria-hidden="true"></span>
                 <div class="ficha-lockup">Chaveiros <em>Geek</em> <p id="display-family">Animais</p></div>
-                <span class="ficha-caption">Contas de fusão · © 2026 · Feito à mão</span>
-                <span class="ficha-pills" aria-hidden="true"><i></i><i></i><i></i></span>
                 <button class="display-detail-btn" id="open-detail" type="button">Detalhes e favoritos ↗</button>
               </div>
             </div>
@@ -410,7 +433,22 @@
               <figcaption>Base</figcaption>
             </figure>
           </div>
-          <p class="ficha-views-fine">Cada chaveiro é montado conta por conta sobre a base de pinos, fundido com calor e finalizado com argola de metal. Gire o modelo em 3D ou toque numa vista para ver de perto.</p>
+          <div class="ficha-sobre">
+            <div class="ficha-sobre-marca">
+              <p><b id="ficha-sobre-nome">Raposa de gorro</b><span id="ficha-sobre-meta">Nº 01 · Animais · Contas de fusão</span></p>
+              <span class="ficha-sobre-barras" aria-hidden="true"></span>
+              <span class="ficha-sobre-pilula" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <p class="ficha-sobre-texto"><span id="display-desc">O gorro azul cai sobre as orelhas, e a ponta branca da cauda aparece ao lado da jaqueta. As contas laranja dão à raposa sua silhueta de fliperama.</span> Cada chaveiro é montado conta por conta sobre a base de pinos, fundido com calor e finalizado com argola de metal. Gire o modelo em 3D ou toque numa vista para ver de perto.</p>
+            <div class="ficha-precos">
+              <p class="ficha-precos-titulo"><b>Valores</b><span>Tamanho escolhido no pedido</span></p>
+              <ul>
+                <li><b>P</b><span>Pequeno</span><strong>R$ 7,00</strong></li>
+                <li><b>M</b><span>Médio</span><strong>R$ 15,00</strong></li>
+                <li><b>G</b><span>Grande</span><strong>R$ 22,00</strong></li>
+              </ul>
+            </div>
+          </div>
           </div>
           <button class="display-emblem" type="button" aria-label="Abrir detalhes do chaveiro selecionado">
             <svg viewBox="0 0 40 40" aria-hidden="true">
@@ -434,7 +472,7 @@
 
           <div class="arena-select">
             <div class="arena-stage">
-              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/chaveiros-poster.webp" data-src="assets/sessoes/chaveiros.webm" width="720" height="834" aria-label="Argola com quatro chaveiros de contas balançando"></video>
+              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/sessoes/chaveiros-poster.webp" data-src="assets/sessoes/chaveiros.webm" width="720" height="834" aria-label="Argola com quatro chaveiros de contas balançando"></video>
             </div>
             <div>
               <div class="arena-select-head">
@@ -456,38 +494,6 @@
 
           <p class="arena-coins" aria-hidden="true"><i></i><i></i><i></i><b></b></p>
 
-          <div class="arena-levels">
-            <img class="arena-peek is-left" src="assets/sessoes/p-gato.webp" alt="" width="249" height="360" loading="lazy" decoding="async">
-            <img class="arena-peek is-right" src="assets/sessoes/p-agua-viva.webp" alt="" width="360" height="297" loading="lazy" decoding="async">
-            <div class="arena-levels-head">
-              <div>
-                <h2>Suba de <em>nível</em>.</h2>
-              </div>
-            </div>
-            <ol class="arena-level-list">
-              <li class="arena-level is-on">
-                <span class="arena-level-lv">Lv 1</span>
-                <img src="assets/sessoes/p-boxe.webp" alt="" width="360" height="333" loading="lazy" decoding="async">
-                <h3>Um personagem</h3>
-                <p>Um modelo da coleção, no tamanho P, M ou G. O jeito mais rápido de começar.</p>
-                <span class="arena-level-check" aria-hidden="true">✓</span>
-              </li>
-              <li class="arena-level">
-                <span class="arena-level-lv">Lv 2</span>
-                <img src="assets/sessoes/p-puff.webp" alt="" width="360" height="296" loading="lazy" decoding="async">
-                <h3>Argola combo</h3>
-                <p>Vários personagens na mesma argola, para montar o seu próprio time.</p>
-              </li>
-              <li class="arena-level">
-                <span class="arena-level-lv">Lv 3</span>
-                <img src="assets/sessoes/p-heroi.webp" alt="" width="347" height="360" loading="lazy" decoding="async">
-                <h3>Sob encomenda</h3>
-                <p>Mande a imagem de qualquer personagem: a gente redesenha em pixel e monta só para você.</p>
-              </li>
-            </ol>
-            <div class="arena-level-cta"><a class="arena-btn" href="#precos">Ver tamanhos <span aria-hidden="true">→</span></a></div>
-          </div>
-
           <div class="arena-join">
             <div class="arena-join-copy">
               <strong>Entre no jogo!</strong>
@@ -498,7 +504,7 @@
               </div>
             </div>
             <div class="arena-console">
-              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/console-poster.webp" data-src="assets/sessoes/console.webm" width="900" height="898" aria-label="Console portátil aberto ao meio com fases de plataforma e moedas girando entre as metades"></video>
+              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/sessoes/console-poster.webp" data-src="assets/sessoes/console.webm" width="900" height="898" aria-label="Console portátil aberto ao meio com fases de plataforma e moedas girando entre as metades"></video>
             </div>
           </div>
 
@@ -548,7 +554,7 @@
         </div>
       </section>
     </main>
-    <footer class="bottom inset"><a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a><a href="#inicio">Voltar ao topo ↑</a></footer>
+    <footer class="bottom inset rodape-fase"><div class="rodape-cena" aria-hidden="true"><video data-ascii="assets/ascii/rodape.mp4?v=campo2" data-poster="assets/ascii/rodape.webp?v=campo2" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="2900" height="432" tabindex="-1"></video></div><a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a><a href="#inicio">Voltar ao topo ↑</a></footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="detail-name">
     <button class="dismiss" aria-label="Fechar detalhes"><svg class="icon"><use href="#close"/></svg></button>

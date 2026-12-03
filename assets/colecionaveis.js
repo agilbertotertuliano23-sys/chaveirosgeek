@@ -108,7 +108,7 @@
     button.setAttribute("aria-label", product.name);
     const img = new Image();
     img.alt = "";
-    img.loading = index < 4 ? "eager" : "lazy";
+    img.loading = "lazy"; // a seção fica longe do topo: carrega ao se aproximar
     img.src = "assets/palco/card/" + id + ".webp";
     const idTag = document.createElement("span");
     idTag.className = "roster-card-id";

@@ -1,0 +1,94 @@
+/* Bloco "ascii_player" em #universos-jogo: 4 cenas de jogo em arte ASCII colorida,
+   cada uma numa janela de terminal (barra com 3 pontos + nome do arquivo). Fundo preto = fundo do vídeo. */
+.arena-ascii { display: grid; gap: clamp(18px, 2.4vw, 30px); }
+
+.arena-ascii-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 28px;
+}
+#universos-jogo .arena-ascii-head h2 {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+  font: 800 clamp(32px, 4vw, 58px)/.92 var(--display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.arena-ascii-head p {
+  max-width: 40ch;
+  margin: 0;
+  color: rgb(255 255 255 / .66);
+  font: 400 13px/1.6 Archivo, sans-serif;
+}
+
+.ascii-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.4vw, 18px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ascii-win {
+  margin: 0;
+  border: 1px solid rgb(255 255 255 / .14);
+  border-radius: 10px;
+  background: #000;
+  overflow: hidden;
+}
+.ascii-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-bottom: 1px solid rgb(255 255 255 / .1);
+  background: #121214;
+  font: 700 10.5px/1 var(--mono);
+  color: rgb(255 255 255 / .62);
+  white-space: nowrap;
+}
+.ascii-bar i { width: 8px; height: 8px; border-radius: 50%; background: #3a3a40; flex: none; }
+.ascii-bar i:first-child { background: #ff5f57; }
+.ascii-bar i:nth-child(2) { background: #febc2e; }
+.ascii-bar i:nth-child(3) { background: #28c840; margin-right: 4px; }
+.ascii-bar span { overflow: hidden; text-overflow: ellipsis; }
+
+/* moldura igual para as quatro; o vídeo cabe inteiro (as sobras ficam pretas, como o fundo do ASCII) */
+.ascii-screen { position: relative; aspect-ratio: 4 / 5; background: #000; }
+.ascii-screen video,
+.ascii-screen img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ascii-win figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px 8px;
+  border-top: 1px solid rgb(255 255 255 / .08);
+  font: 700 10px/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / .5);
+}
+.ascii-win figcaption b { color: var(--acid); font-weight: 700; }
+
+@media (max-width: 960px) {
+  .ascii-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ascii-grid { gap: 8px; }
+  .ascii-bar { padding: 6px 8px; font-size: 9px; }
+  .ascii-bar i { width: 6px; height: 6px; }
+  .ascii-win figcaption { padding: 6px 8px; font-size: 8.5px; }
+}

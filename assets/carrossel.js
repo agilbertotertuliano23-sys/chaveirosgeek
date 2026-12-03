@@ -34,7 +34,7 @@ window.criarCarrossel = ({itens, inicial = 0, aoEscolher}) => {
       iconImg.className = "orb-icon";
       iconImg.src = item.icone;
       iconImg.alt = "";
-      iconImg.loading = "eager";
+      iconImg.loading = "lazy"; // vira "eager" quando o carrossel chega perto (ver fim)
       iconImg.decoding = "async";
       iconImg.draggable = false;
       visual.append(iconImg);
@@ -50,7 +50,7 @@ window.criarCarrossel = ({itens, inicial = 0, aoEscolher}) => {
       logo.className = "orb-logo";
       logo.src = item.logo;
       logo.alt = item.nome;
-      logo.loading = "eager";
+      logo.loading = "lazy";
       logo.decoding = "async";
       logo.draggable = false;
       button.append(visual, logo);
@@ -183,5 +183,15 @@ window.criarCarrossel = ({itens, inicial = 0, aoEscolher}) => {
   choose(inicial);
   requestAnimationFrame(layout);
   window.animarCapasPixel(track, buttons, itens);
+  // imagens do carrossel: lazy na abertura (fica longe do topo); perto da tela viram eager de uma vez,
+  // para nenhuma bolinha aparecer vazia ao girar (as de lado estão fora da tela por transform)
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entradas) => {
+      if (!entradas.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      el.querySelectorAll("img[loading='lazy']").forEach((img) => { img.loading = "eager"; });
+    }, {rootMargin: "1200px 0px"});
+    io.observe(el);
+  }
   return {el, ir};
 };

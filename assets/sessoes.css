@@ -63,16 +63,6 @@
   justify-self: center;
   width: min(100%, 460px);
 }
-.arena-stage::before {
-  /* brilho de palco atrás da argola */
-  content: "";
-  position: absolute;
-  inset: 18% 4% 0;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(123 60 255 / .55), rgb(123 60 255 / 0));
-  filter: blur(10px);
-  z-index: -1;
-}
 .arena-stage::after {
   /* sombra no chão */
   content: "";
@@ -376,15 +366,6 @@
   position: relative;
   justify-self: center;
   width: min(100%, 600px);
-}
-.arena-console::before {
-  content: "";
-  position: absolute;
-  inset: 10% 12% 6%;
-  border-radius: 40%;
-  background: radial-gradient(closest-side, rgb(90 140 255 / .4), rgb(123 60 255 / 0));
-  filter: blur(14px);
-  z-index: -1;
 }
 
 /* ---------- Responsivo ---------- */

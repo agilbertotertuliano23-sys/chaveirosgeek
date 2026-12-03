@@ -1,0 +1,33 @@
+/* Quebras do Mostruário (assets/mostruario-quebras.js): na linha da grade, um bloco do tamanho de 2 cards com uma
+   animação ASCII de traço fino e fundo recortado, no lugar onde o pôster de referência põe o texto. Sem moldura
+   nem legenda: só a cena, centrada no bloco, sobre o fundo do terminal. Entra em mosaico de pixel. */
+.quebra {
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+.quebra > video,
+.quebra > canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* lado do bloco: a cena encosta no lado dos cards vizinhos e deixa o respiro do outro lado */
+.quebra[data-lado="esq"] > * { object-position: 60% 50%; }
+.quebra[data-lado="dir"] > * { object-position: 40% 50%; }
+
+.quebra > video { opacity: 0; }
+.quebra.is-dentro > video { opacity: 1; }
+.quebra-mosaico { opacity: 0; image-rendering: pixelated; }
+.quebra.is-dentro .quebra-mosaico { visibility: hidden; }
+/* Safari: MP4 de fundo escuro, misturado como o Mario */
+.quebras-sem-alfa .quebra { mix-blend-mode: lighten; }
+
+/* A grade tinha perspective: 1100px (efeitos-pixel.css), com origem no centro da grade inteira: o nome de cada
+   card (translateZ 42px) escorregava para fora conforme a linha ficava longe do centro, e com os blocos a grade
+   ficou mais alta (nomes caindo em cima deles). A inclinação do hover continua: o card usa perspective(860px)
+   no próprio transform. */
+#drop-grid { perspective: none; }

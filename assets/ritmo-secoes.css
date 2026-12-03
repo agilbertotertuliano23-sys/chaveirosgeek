@@ -68,19 +68,13 @@
 
 /* ---------- Ateliê (cinza-claro) ---------- */
 #como-e-feito.atelier-world { background: var(--r-gray); color: var(--r-ink); }
-#como-e-feito .atelier-island-col::before { opacity: .45; }
-#como-e-feito .atelier-dots span { background: rgb(0 0 0 / .18); }
-#como-e-feito .atelier-dots span:nth-child(2) { background: var(--r-ink); }
-#como-e-feito .atelier-dots span:nth-child(3) { background: #8c4dff; }
 #como-e-feito .atelier-welcome {
   border: 0;
-  border-left: 3px solid var(--r-ink);
   background: none;
   backdrop-filter: none;
-  padding: 4px 0 4px 18px;
+  padding: 0;
 }
 #como-e-feito .atelier-welcome::after { display: none; }
-#como-e-feito .atelier-welcome-kicker { color: var(--r-muted); }
 #como-e-feito :is(.atelier-welcome h2, .atelier-join) {
   background: none;
   -webkit-background-clip: border-box;
@@ -162,18 +156,7 @@
   display: grid;
   gap: 14px;
   max-width: 560px;
-  padding-top: clamp(40px, 5vw, 70px);
 }
-.atelier-desc-mark {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: clamp(58px, 6vw, 78px);
-  height: auto;
-  color: var(--r-ink);
-}
-.atelier-desc-mark circle { fill: none; stroke: currentColor; stroke-width: 2.2; }
-.atelier-desc-mark circle.dot { fill: currentColor; stroke: none; }
 .atelier-desc-lead {
   margin: 0;
   color: var(--r-ink);
@@ -249,7 +232,6 @@
   .atelier-desc { max-width: none; }
 }
 @media (max-width: 560px) {
-  .atelier-desc-mark { width: 52px; }
   .atelier-desc-strip .is-fine { display: none; }
   #como-e-feito .atelier-cards { row-gap: 52px; }
 }
@@ -350,26 +332,52 @@
   .size-chart-name { display: none; }
 }
 
-/* régua à esquerda + descrição à direita */
+/* tabela em plano maior, na largura toda, com o título em cima à esquerda (cabeçalho da tabela) e a legenda
+   "Unidade: variável" no fim, à direita; textos embaixo (.size-desc vira "display: contents") */
 .size-spec {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "tabela tabela"
+    "texto  lista"
+    "fino   botao";
+  column-gap: clamp(28px, 5vw, 80px);
+  row-gap: 14px;
+  align-items: start;
   margin-top: clamp(48px, 5vw, 80px);
 }
-.size-spec .size-chart { max-width: none; margin: 0; }
-.size-desc { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
-.size-desc h3 {
+.size-spec .size-chart {
+  --plot-h: clamp(320px, 36vw, 520px);
+  --axis-w: clamp(34px, 3.4vw, 48px);
+  grid-area: tabela;
+  max-width: none;
+  width: 100%;
+  margin: 0 0 clamp(16px, 3vw, 42px);
+}
+.size-spec .size-chart-unit { font-size: 15px; }
+.size-spec .size-chart-hint { font-size: 11px; }
+.size-spec .size-chart-axis li { font-size: 12.5px; }
+.size-spec .size-chart-specs { margin-top: 18px; }
+.size-spec .size-chart-specs li { gap: 10px; }
+.size-spec .size-chart-letter { width: 30px; height: 30px; font-size: 15px; }
+.size-spec .size-chart-name { font-size: 16px; }
+.size-spec .size-chart-specs strong { font-size: 20px; }
+.size-desc { display: contents; }
+.size-desc .atelier-desc-lead { grid-area: texto; margin: 0; }
+.size-desc .atelier-desc-fine { grid-area: fino; margin: 0; }
+.size-desc-list { grid-area: lista; }
+.size-desc .atelier-more { grid-area: botao; justify-self: start; }
+.size-spec .size-chart-head { align-items: flex-end; margin-bottom: clamp(16px, 2vw, 26px); }
+.size-chart-title {
   margin: 0;
-  padding-left: 18px;
-  border-left: 3px solid var(--r-ink);
-  font: 800 clamp(28px, 3.2vw, 46px)/.94 var(--display);
+  font: 800 clamp(30px, 3.8vw, 60px)/.94 var(--display);
   letter-spacing: -.02em;
   text-transform: uppercase;
+  color: var(--r-ink);
 }
-.size-desc h3 em { color: var(--r-acid-dark); font-style: normal; }
-.size-desc-list { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--r-line); }
+.size-chart-title em { color: var(--r-acid-dark); font-style: normal; }
+.size-spec .size-chart-unit { display: block; margin: 14px 0 0; text-align: right; }
+.size-desc-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--r-line); }
 .size-desc-list li {
   display: grid;
   grid-template-columns: 26px 1fr auto;
@@ -390,10 +398,14 @@
 }
 .size-desc-list span { color: var(--r-muted); font-size: 14px; line-height: 1.4; }
 .size-desc-list strong { font: 800 16px/1 Archivo, sans-serif; color: var(--r-ink); white-space: nowrap; }
-.size-desc .atelier-more { align-self: flex-start; margin-top: 4px; }
+.size-desc .atelier-more { margin-top: 4px; }
 @media (max-width: 900px) {
-  .size-spec { grid-template-columns: 1fr; }
-  .size-desc { max-width: none; }
+  .size-spec { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tabela" "texto" "lista" "fino" "botao"; }
+}
+@media (max-width: 560px) {
+  .size-spec .size-chart { --plot-h: 250px; --axis-w: 26px; }
+  .size-spec .size-chart-letter { width: 24px; height: 24px; font-size: 12px; }
+  .size-spec .size-chart-specs strong { font-size: 16px; }
 }
 
 /* ---------- Celular: cards em 2x2, mostruário com 4 por linha ---------- */

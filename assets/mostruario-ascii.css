@@ -1,0 +1,104 @@
+/* Mostruário (#colecao) no clima do vídeo ASCII do Mario:
+   - fundo azul-marinho quase preto, a mesma cor do fundo do vídeo (#0d0f1b);
+   - textura de caracteres ' ` , . em lilás apagado, na MESMA grade do vídeo (células 6x11, ancorada no canto direito/topo);
+   - vídeo no canto superior direito, em tamanho real (660 px), dissolvendo para a esquerda e para baixo.
+   Carregado depois de ritmo-secoes.css: desfaz o tema branco só desta seção. Desfazer = tirar o <link>. */
+
+#colecao {
+  --mx-bg: #0d0f1b;
+  --paper: #f3f1ff;
+  --rule: rgb(255 255 255 / .16);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--mx-bg);
+  color: #f3f1ff;
+}
+
+/* textura ASCII: forte perto do vídeo (canto inferior direito), apagando para a esquerda e para cima.
+   Ancorada embaixo à direita, como o vídeo: a grade 6x11 das duas coincide. */
+#colecao::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: url("ascii/fundo-ascii.png") right bottom / 396px 440px repeat;
+  /* força total num raio de ~680 px do canto: cobre todo o contorno do vídeo (456x462), onde o céu da cena
+     virou esta mesma textura; depois apaga aos poucos */
+  -webkit-mask-image: radial-gradient(1100px 1100px at 100% 100%, #000 62%, rgb(0 0 0 / .32) 90%, rgb(0 0 0 / .18) 100%);
+          mask-image: radial-gradient(1100px 1100px at 100% 100%, #000 62%, rgb(0 0 0 / .32) 90%, rgb(0 0 0 / .18) 100%);
+}
+
+/* vídeo no fim da seção, canto inferior direito, cena inteira (sem máscara nas bordas).
+   456x462 = tamanho real do arquivo. O céu da cena foi trocado, no próprio vídeo, por esta mesma textura
+   (mesma cor de base, mesmas letras, mesma posição na grade 6x11 ancorada embaixo à direita): a borda some
+   por continuidade. Loop sem emenda: a volta ao início cai num corte de câmera da animação. */
+.mostruario-bg {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: -1;
+  width: 456px;
+  aspect-ratio: 456 / 462;
+  pointer-events: none;
+}
+.mostruario-bg video,
+.mostruario-bg img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* cabeçalho (a dupla de chaveiros recortada continua no canto de cima; o vídeo fica no fim da seção) */
+#colecao .catalog-head h2 { color: #fff; text-shadow: 0 2px 18px var(--mx-bg); }
+#colecao h2 span { color: var(--acid); }
+#colecao .catalog-head :is(.kicker, label) { color: rgb(243 241 255 / .66); }
+#colecao .catalog-head select {
+  background: rgb(13 15 27 / .82);
+  color: #f3f1ff;
+  border-bottom-color: rgb(243 241 255 / .55);
+}
+
+/* cards: placa escura translúcida para ler por cima do vídeo e da textura */
+#colecao .specimen { background: rgb(13 15 27 / .72); }
+#colecao .specimen::before { border-color: rgb(181 167 240 / .42); }
+#colecao .specimen span { background: var(--mx-bg); color: #f3f1ff; }
+#colecao .specimen:is(:hover, :focus-visible, .is-tilting) {
+  box-shadow: 0 18px 32px rgb(0 0 0 / .5), 0 0 24px -8px var(--item-glow);
+}
+
+/* rodapé, bolinhas de categoria e banner de volta ao escuro */
+#colecao .catalog-foot { color: rgb(243 241 255 / .6); }
+#colecao .catalog-foot button { color: var(--acid); }
+#colecao .orb { color: #f3f1ff; }
+#colecao .orbit-step { border-color: #f3f1ff; }
+#colecao .cat-banner {
+  border-color: rgb(181 167 240 / .28);
+  background: rgb(13 15 27 / .78);
+}
+#colecao :is(.cat-banner-legend, .cat-banner-tag) { color: #f3f1ff; }
+
+/* telas menores: o vídeo encolhe (a grade da textura deixa de casar, mas o tom continua o mesmo) */
+@media (max-width: 760px) {
+  .mostruario-bg { width: 60vw; }
+}
+
+/* ---- Faulty Terminal (assets/mostruario-terminal.js) ----
+   Camada atrás de tudo na seção; o canvas fica preso na tela (sticky, 1 tela de altura) enquanto a seção rola.
+   Quando o terminal liga (.tem-terminal), sai a textura de caracteres antiga. O vídeo do Mario (céu liso)
+   entra por "lighten": o céu escuro deixa ver os blocos do terminal; o Mario, mais claro, fica por cima. */
+.mostruario-terminal {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+.mostruario-terminal canvas {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+}
+#colecao.tem-terminal::before { display: none; }
+#colecao .mostruario-bg { mix-blend-mode: lighten; }
+/* com o vídeo de céu transparente (WebM com alfa) não precisa de mistura: a cena fica com as cores originais */
+#colecao.video-alfa .mostruario-bg { mix-blend-mode: normal; }

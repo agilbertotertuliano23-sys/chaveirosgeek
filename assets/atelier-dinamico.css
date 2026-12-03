@@ -80,18 +80,6 @@
   justify-content: center;
   position: relative;
 }
-.atelier-island-col::before {
-  content: "";
-  position: absolute;
-  width: 78%;
-  height: 62%;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 42% 45%, rgb(138 92 255 / .36), rgb(192 239 81 / .14) 55%, transparent 74%);
-  filter: blur(36px);
-  pointer-events: none;
-  z-index: 0;
-}
 .atelier-island-art {
   position: relative;
   z-index: 1;
@@ -100,37 +88,12 @@
   max-width: 620px;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 28px 46px rgb(0 0 0 / .72));
   animation: at-island-hover 6.2s ease-in-out infinite alternate;
 }
 @keyframes at-island-hover {
   from { transform: translateY(0px); }
   to { transform: translateY(-14px); }
 }
-.atelier-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 14px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgb(255 255 255 / .24);
-  background: rgb(255 255 255 / .04);
-}
-.atelier-dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgb(255 255 255 / .32);
-}
-.atelier-dots span:nth-child(2) {
-  background: var(--acid);
-  box-shadow: 0 0 10px var(--acid);
-}
-.atelier-dots span:nth-child(3) {
-  background: #8c4dff;
-}
-
 /* Coluna direita: Caixa de boas-vindas + 4 cartões brancos com ícones 3D saltando */
 .atelier-steps-col {
   display: flex;
@@ -157,14 +120,6 @@
   height: 18px;
   background: #ffffff;
   clip-path: polygon(0 0, 100% 62%, 44% 70%, 24% 100%);
-}
-.atelier-welcome-kicker {
-  display: block;
-  font: 700 12px/1.2 var(--mono);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #e9e4ff;
-  margin-bottom: 6px;
 }
 .atelier-welcome h2 {
   margin: 0;
@@ -255,16 +210,21 @@ html.js-anim .atelier-cards.is-in .atelier-card {
   transform: translateX(-50%) translateY(-8px) translateZ(46px) scale(1.08);
   filter: drop-shadow(0 20px 22px rgb(24 10 52 / .55));
 }
+/* número da etapa: bolinha presa na borda de cima do card, à esquerda (o ícone sai pelo centro) */
 .atelier-card-num {
-  display: inline-block;
-  padding: 2px 8px;
-  margin-bottom: 6px;
-  border-radius: 999px;
-  background: #ece6ff;
-  color: #5b2fc2;
-  font: 800 10px/1.3 var(--mono);
-  letter-spacing: .1em;
-  text-transform: uppercase;
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #5b2fc2;
+  color: #fff;
+  font: 800 15px/1 var(--mono);
+  box-shadow: 0 0 0 3px #fff, 0 6px 14px rgb(91 47 194 / .35);
+  transform: translateZ(40px);
 }
 .atelier-card h3 {
   margin: 0 0 6px;

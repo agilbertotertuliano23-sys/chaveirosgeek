@@ -9,11 +9,12 @@
   const safari = /Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua);
   const semWebm = !document.createElement("video").canPlayType('video/webm; codecs="vp9"');
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const estreito = matchMedia("(max-width: 760px)").matches; // celular: data-src-celular (ilha de 540 px)
 
   if (safari || semWebm || calmo) {
     videos.forEach((v) => {
       const img = document.createElement("img");
-      img.src = v.poster;
+      img.src = v.dataset.poster || v.poster;
       img.alt = v.getAttribute("aria-label") || "";
       img.className = v.className;
       img.decoding = "async";
@@ -26,7 +27,7 @@
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) {
-        if (!v.src) v.src = v.dataset.src;
+        if (!v.src) v.src = (estreito && v.dataset.srcCelular) || v.dataset.src;
         v.play().catch(() => {});
       } else {
         v.pause();

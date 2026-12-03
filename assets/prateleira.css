@@ -13,3 +13,16 @@
 .shelf-mark .eye {fill: currentColor; stroke: none}
 .shelf-foot {display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(20px, 3vw, 40px); font: 700 clamp(10px, 1.1vw, 13px)/1 var(--mono); text-transform: uppercase; letter-spacing: .16em; color: #bdbdb6}
 @media (prefers-reduced-motion: reduce) {.shelf-item {transition: none}}
+
+/* "Chaveiros Geek" no formato do logo da hero (.chrome-brand): "CHAVEIROS" pequeno, itálico, espaçado, em cima
+   do "Geek" cromado — mesma proporção (texto ≈ 9% da largura da imagem), em tamanho de título e centrado */
+.shelf-brand {justify-content: center}
+.shelf-word {flex-direction: column; align-items: flex-start; gap: clamp(1px, .35vw, 6px)}
+.shelf-word b {
+  font: italic 800 clamp(20px, 4.1vw, 66px)/1 Archivo, Arial, sans-serif;
+  letter-spacing: .27em;
+  padding-left: .55em;
+  text-transform: uppercase;
+}
+.shelf-word img {width: clamp(230px, 46vw, 740px)}
+

@@ -1,0 +1,43 @@
+/* Rodapé = o campo do Finn e do Jake em ASCII (traço fino: Consolas regular, célula 5x9; cena aproximada na faixa dos personagens, contorno realçado).
+   - vídeo 2900x432 colado embaixo e centralizado em pixel inteiro: no meio, a cena animada (Finn, Jake, BMO,
+     a árvore); dos dois lados, o próprio gramado da cena desenhado até as bordas (blocos da cena encaixados
+     por corte de menor diferença, sombras de copa em cima, gramado com flores embaixo, animados junto);
+   - fundo verde-sombra #182418 = cor do topo do vídeo, para telas mais largas que 2900 px;
+   - marca e "Voltar ao topo" em placas escuras por cima do campo.
+   Gerado por tools/cena_rodape.py. Desfazer = tirar o <link> e o <div class="rodape-cena">. */
+
+.bottom.rodape-fase {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 432px;
+  align-items: flex-start;
+  padding-top: clamp(22px, 3vw, 44px);
+  background: #182418;
+  color: #f4f8e8;
+}
+
+.rodape-cena {
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - 1450px); /* metade de 2900: a cena fica no centro da tela */
+  z-index: -1;
+  width: 2900px;
+  height: 432px;
+  pointer-events: none;
+}
+.rodape-cena video,
+.rodape-cena img { display: block; width: 100%; height: 100%; }
+
+.bottom.rodape-fase > a {
+  padding: 6px 12px;
+  background: rgb(14 19 8 / .78);
+}
+
+/* camada do efeito de toque (assets/rodape-toque.js): mesma posição e grade do vídeo */
+.rodape-cena .rodape-toque {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

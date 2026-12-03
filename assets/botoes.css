@@ -1,0 +1,214 @@
+/* Botões de texto (assets/botoes.js marca com .bt): modelo dos botões do portfólio, com a marca dos chaveiros.
+   Do portfólio: base escura, bloco lima com seta à esquerda; no hover o bloco estica até a ponta direita e encolhe
+   lá, e o texto troca de lado e rola. O que é deste site:
+   - a seta é de 9 CONTAS DE FUSÃO com furo; no hover elas derretem (furo fecha, canto vira quadrado, crescem até
+     encostar) e viram uma seta sólida, coluna a coluna, como o ferro passando;
+   - o bloco anda em DEGRAUS de pixel (steps), não liso; o texto rola como placar de fliperama;
+   - a base tem a textura de PINOS da placa de contas; ao clicar, o botão afunda como botão de fliperama.
+   Seletor com peso de ID (:is(#bt-peso, .bt)): as regras antigas dos botões estão espalhadas (pixel-ui.css,
+   efeitos-pixel.css, ritmo-secoes.css com #precos .cta, processo.css com .processo-ir span...) e precisam perder. */
+
+.bt.bt:is(#bt-peso, .bt) {
+  --bh: 52px;
+  --iw: calc(var(--bh) * 1.22);
+  --pad: 4px;
+  --t: .36s;
+  --base: #19191b;
+  --bloco: #c0ef51;
+  --degraus: steps(7, end);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  width: auto;
+  max-width: 100%;
+  height: var(--bh);
+  min-height: 0;
+  margin-inline: 0;
+  padding: 0 22px 0 calc(var(--iw) + var(--pad) + 16px);
+  border: 1px solid rgb(255 255 255 / .09);
+  border-radius: 14px;
+  /* pinos da placa de contas */
+  background:
+    radial-gradient(circle, rgb(255 255 255 / .075) 0 1.1px, transparent 1.7px) 3px 3px / 9px 9px,
+    var(--base);
+  color: #fff;
+  font: 700 15px/1 Archivo, Arial, sans-serif;
+  font-stretch: 100%;
+  letter-spacing: .01em;
+  text-transform: none;
+  text-decoration: none;
+  text-shadow: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 #050506, 0 16px 28px -16px rgb(0 0 0 / .85), inset 0 1px 0 rgb(255 255 255 / .08);
+  transform: none;
+  filter: none;
+  clip-path: none;
+  cursor: pointer;
+  outline: none;
+  transition: transform .1s steps(2), box-shadow .1s steps(2), border-color .3s;
+}
+.bt.bt:is(#bt-peso, .bt)::before,
+.bt.bt:is(#bt-peso, .bt)::after { content: none; }
+
+.bt.bt:is(#bt-peso, .bt):hover {
+  background-color: var(--base);
+  color: #fff;
+  border-color: rgb(192 239 81 / .4);
+  box-shadow: 0 4px 0 #050506, 0 18px 34px -14px rgb(192 239 81 / .38), inset 0 1px 0 rgb(255 255 255 / .1);
+  transform: none;
+}
+/* clique: afunda como botão de fliperama */
+.bt.bt:is(#bt-peso, .bt):active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #050506, 0 8px 18px -12px rgb(192 239 81 / .4), inset 0 1px 0 rgb(255 255 255 / .06);
+}
+.bt.bt:is(#bt-peso, .bt):focus-visible {
+  box-shadow: 0 0 0 3px #0a0a0b, 0 0 0 5px var(--bloco);
+}
+
+/* ---- bloco lima com a seta de contas ---- */
+.bt:is(#bt-peso, .bt) .bt-ico {
+  position: absolute;
+  z-index: 2;
+  top: var(--pad);
+  bottom: var(--pad);
+  left: var(--pad);
+  right: calc(100% - var(--iw) - var(--pad));
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, rgb(255 255 255 / .28) 0 1px, transparent 1.6px) 2px 2px / 7px 7px,
+    linear-gradient(180deg, #e2ff86 0%, #c0ef51 50%, #9fd12e 100%);
+  box-shadow: inset 0 0 0 2px var(--base), inset 0 3px 0 rgb(255 255 255 / .5), inset 0 -4px 0 rgb(70 100 0 / .35);
+  transform: none;
+  /* saída: volta pela esquerda, depois encolhe (em degraus) */
+  transition: left var(--t) var(--degraus), right var(--t) var(--degraus) calc(var(--t) * .8);
+}
+.bt:is(#bt-peso, .bt):is(:hover, :focus-visible) .bt-ico {
+  left: calc(100% - var(--iw) - var(--pad));
+  right: var(--pad);
+  transform: none;
+  /* entrada: estica até a direita, depois encolhe lá */
+  transition: right var(--t) var(--degraus), left var(--t) var(--degraus) calc(var(--t) * .8);
+}
+.bt:is(#bt-peso, .bt) .bt-ico svg {
+  width: 22px;
+  height: 22px;
+  overflow: visible;
+  transform: none;
+}
+/* conta de fusão: anel com furo (contorno), piscando em onda da esquerda para a direita */
+.bt:is(#bt-peso, .bt) .bt-conta {
+  rx: 1.6px;
+  fill: transparent;
+  stroke: var(--base);
+  stroke-width: 1.15px;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bt-onda 1.5s steps(3) infinite;
+  animation-delay: calc(var(--c) * .15s);
+  transition: rx .18s steps(3), fill .18s steps(2), stroke-width .18s steps(2), transform .18s steps(3);
+  transition-delay: calc((4 - var(--c)) * 30ms);
+}
+@keyframes bt-onda { 0%, 100% { opacity: .35; } 45% { opacity: 1; } }
+/* hover: as contas derretem e se fundem numa seta sólida, coluna a coluna (o ferro passando) */
+.bt:is(#bt-peso, .bt):is(:hover, :focus-visible) .bt-conta {
+  rx: .3px;
+  fill: var(--base);
+  stroke-width: 0;
+  transform: scale(1.26);
+  opacity: 1;
+  animation: none;
+  transition-delay: calc(var(--c) * 45ms + var(--t) * .5);
+}
+/* brilho de calor que atravessa o bloco em degraus */
+.bt:is(#bt-peso, .bt) .bt-ico::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 36%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent);
+  transform: skewX(-20deg);
+  transition: left .7s steps(8);
+}
+.bt:is(#bt-peso, .bt):is(:hover, :focus-visible) .bt-ico::after { left: 130%; }
+
+/* ---- texto: troca de lado enquanto o bloco o cobre, e rola como placar ---- */
+.bt:is(#bt-peso, .bt) .bt-txt {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  white-space: nowrap;
+  transform: none;
+  transition: transform .01s linear calc(var(--t) * .9);
+}
+.bt:is(#bt-peso, .bt):is(:hover, :focus-visible) .bt-txt {
+  transform: translateX(calc(-1 * (var(--iw) + var(--pad) - 6px)));
+}
+.bt:is(#bt-peso, .bt) .bt-roll {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  height: 1.2em;
+  line-height: 1.2;
+  vertical-align: middle;
+  transform: none;
+}
+.bt:is(#bt-peso, .bt) .bt-roll > span {
+  display: block;
+  transform: none;
+  transition: transform .3s steps(4);
+}
+.bt:is(#bt-peso, .bt) .bt-roll > span + span {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  color: var(--bloco);
+}
+.bt:is(#bt-peso, .bt):is(:hover, :focus-visible) .bt-roll > span { transform: translateY(-100%); }
+
+/* ---- variações ---- */
+.bt.bt:is(#bt-peso, .bt).bt--ghost,
+.bt.bt:is(#bt-peso, .bt).bt--ghost:hover {
+  background:
+    radial-gradient(circle, rgb(255 255 255 / .1) 0 1.1px, transparent 1.7px) 3px 3px / 9px 9px,
+    rgb(255 255 255 / .04);
+  border-color: rgb(255 255 255 / .38);
+  box-shadow: 0 4px 0 rgb(0 0 0 / .55);
+}
+.bt.bt:is(#bt-peso, .bt).bt--ghost:hover { border-color: rgb(192 239 81 / .6); }
+.bt:is(#bt-peso, .bt).bt--ghost .bt-ico {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--bloco);
+}
+.bt:is(#bt-peso, .bt).bt--ghost .bt-conta { stroke: var(--bloco); }
+.bt:is(#bt-peso, .bt).bt--ghost:is(:hover, :focus-visible) .bt-ico {
+  background: linear-gradient(180deg, #e2ff86 0%, #c0ef51 50%, #9fd12e 100%);
+  box-shadow: inset 0 0 0 2px #0a0a0b, inset 0 3px 0 rgb(255 255 255 / .5);
+}
+.bt:is(#bt-peso, .bt).bt--ghost:is(:hover, :focus-visible) .bt-conta { stroke: var(--base); }
+
+.bt.bt:is(#bt-peso, .bt).bt--compacto {
+  --bh: 44px;
+  font-size: 13.5px;
+  padding-right: 18px;
+  border-radius: 12px;
+}
+.bt:is(#bt-peso, .bt).bt--compacto .bt-ico { border-radius: 9px; }
+.bt:is(#bt-peso, .bt).bt--compacto .bt-ico svg { width: 19px; height: 19px; }
+
+@media (max-width: 420px) {
+  .bt.bt:is(#bt-peso, .bt) { --bh: 48px; font-size: 14px; padding-right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bt:is(#bt-peso, .bt) :is(.bt-ico, .bt-txt, .bt-roll > span, .bt-conta) { transition: none; }
+  .bt:is(#bt-peso, .bt) .bt-conta { animation: none; opacity: 1; }
+  .bt:is(#bt-peso, .bt) .bt-ico::after { display: none; }
+}

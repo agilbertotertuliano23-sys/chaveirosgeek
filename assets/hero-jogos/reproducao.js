@@ -17,6 +17,8 @@ function updateHeroShot() {
 }
 heroGameplay.addEventListener("timeupdate", updateHeroShot);
 heroGameplay.addEventListener("seeked", updateHeroShot);
+// celular: versão de 640x360 (1,3 MB em vez de 2,7 MB); troca antes de tocar (preload="none" não baixou nada)
+if (matchMedia("(max-width: 760px)").matches) heroGameplay.src = "assets/hero-jogos/dez-universos-celular.mp4?v=leve1";
 if (!heroMotion.matches && !navigator.connection?.saveData) {
   heroGameplay.play().catch(() => { /* Os controles permitem iniciar a reprodução. */ });
 }
