@@ -53,7 +53,49 @@
     ["aventureiro", ["#266fc4", "#d94a38", "#b95628", "#22242d"]]
   ]);
 
-  const ids = [...bios.keys()];
+  // os 10 clássicos + os personagens gerados do catálogo (assets/selecao/catalogo.js); as imagens de cada um saem de
+  // tools/render_palco_lado.py --catalogo. Objetos que não são personagem ficam de fora.
+  const NAO_PERSONAGEM = new Set(["Taça da Copa", "Coroa pixel", "Game Boy Clássico", "Presente Retrô", "Morango Pixel",
+    "Árvore Pixel", "Nuvem Fofa", "Arco-Íris Pixel", "Planeta Saturno", "Chapéu Estelar"]);
+  const gerados = (window.SELECAO_CHAVEIROS || [])
+    .filter(item => !NAO_PERSONAGEM.has(item.nome))
+    .map(item => item.modelo.slice("assets/".length, -4).replaceAll("/", "-"))
+    .filter(id => products.has(id));
+  const ids = [...bios.keys(), ...gerados];
+  const statPersonagens = document.querySelector(".intro-stats span");
+  if (statPersonagens) statPersonagens.textContent = ids.length + " PERSONAGENS";
+  const totalEl = document.querySelector("#roster-total");
+  if (totalEl) totalEl.textContent = "/ " + String(ids.length).padStart(4, "0");
+
+  // cores do personagem lidas da própria imagem do card (os gerados não têm paleta escrita à mão)
+  function paletaDaImagem(img) {
+    try {
+      const cv = document.createElement("canvas");
+      cv.width = 28; cv.height = 40;
+      const c = cv.getContext("2d", {willReadFrequently: true});
+      c.drawImage(img, 0, 0, cv.width, cv.height);
+      const px = c.getImageData(0, 0, cv.width, cv.height).data;
+      const conta = new Map();
+      for (let i = 0; i < px.length; i += 4) {
+        if (px[i + 3] < 200) continue;
+        const r = px[i], g = px[i + 1], b = px[i + 2];
+        if (Math.max(r, g, b) - Math.min(r, g, b) < 14 && r > 170) continue; // argola prateada
+        const k = (r >> 5) << 6 | (g >> 5) << 3 | (b >> 5);
+        const e = conta.get(k) || {n: 0, r: 0, g: 0, b: 0};
+        e.n++; e.r += r; e.g += g; e.b += b;
+        conta.set(k, e);
+      }
+      const cores = [];
+      for (const e of [...conta.values()].sort((a, b) => b.n - a.n)) {
+        const cor = [e.r / e.n, e.g / e.n, e.b / e.n].map(Math.round);
+        if (cores.every(o => Math.hypot(o[0] - cor[0], o[1] - cor[1], o[2] - cor[2]) > 70)) cores.push(cor);
+        if (cores.length === 4) break;
+      }
+      return cores.length ? cores.map(c => "rgb(" + c.join(" ") + ")") : null;
+    } catch (err) {
+      return null;
+    }
+  }
   const rail = document.querySelector(".roster-rail");
   const portraitImage = document.querySelector("#roster-image");
   const name = document.querySelector("#roster-name");
@@ -124,6 +166,24 @@
     return button;
   });
 
+  // a imagem grande sempre carrega ao escolher (o card pode estar fora da tela, ainda sem carregar)
+  portraitImage.addEventListener("load", () => {
+    const id = ids[current];
+    if (palettes.has(id) || !portraitImage.currentSrc.includes("/" + id + ".webp")) return;
+    const cores = paletaDaImagem(portraitImage);
+    if (cores) { palettes.set(id, cores); pintaPaleta(id); }
+  });
+
+  function pintaPaleta(id) {
+    if (!swatchesEl) return;
+    const colors = palettes.get(id) || ["#ffffff", "#72ffe0", "#7c6bf8", "#161248"];
+    swatchesEl.replaceChildren(...colors.map(color => {
+      const swatch = document.createElement("span");
+      swatch.style.background = color;
+      return swatch;
+    }));
+  }
+
   function choose(index, reveal = false) {
     current = (index + ids.length) % ids.length;
     const id = ids[current];
@@ -146,7 +206,7 @@
     if (traitsEl) {
       const traitItems = [
         familyLabel.toUpperCase(),
-        id.toUpperCase(),
+        (bios.has(id) ? id : product.name).toUpperCase(),
         "CONTAS 3D",
         "CAMADA ÚNICA",
         "ARGOLA INOX",
@@ -159,14 +219,7 @@
       }));
     }
 
-    if (swatchesEl) {
-      const colors = palettes.get(id) || ["#ffffff", "#72ffe0", "#7c6bf8", "#161248"];
-      swatchesEl.replaceChildren(...colors.map(color => {
-        const swatch = document.createElement("span");
-        swatch.style.background = color;
-        return swatch;
-      }));
-    }
+    pintaPaleta(id);
 
     if (downloadLink) {
       downloadLink.href = product.model;

@@ -1,5 +1,13 @@
-"""Render dramatic 3/4 side-angle 3D perspective studio portraits for the #elenco showcase."""
+"""Render dramatic 3/4 side-angle 3D perspective studio portraits for the #elenco showcase.
 
+Uso: python tools/render_palco_lado.py                 (os 10 clássicos de assets/3d)
+     python tools/render_palco_lado.py --catalogo      (os chaveiros gerados de assets/selecao/catalogo.js)
+     python tools/render_palco_lado.py --catalogo chucky goku   (só os do catálogo cujo id contém um dos termos)
+O id do catálogo é o caminho do .glb sem "assets/" e sem ".glb", com "/" -> "-" (o mesmo de mostruario-camadas.js).
+"""
+
+import json
+import sys
 from pathlib import Path
 import moderngl
 import numpy as np
@@ -50,7 +58,23 @@ def rot3d(yaw, pitch=0.0, roll=0.0):
     return rz @ rx @ ry
 
 
+def catalogo(termos=()):
+    texto = (ROOT / "assets/selecao/catalogo.js").read_text(encoding="utf-8")
+    itens = json.loads(texto[texto.index("["):texto.rindex("]") + 1])
+    saida = []
+    for it in itens:
+        cid = it["modelo"][len("assets/"):-len(".glb")].replace("/", "-")
+        if termos and not any(t in cid for t in termos):
+            continue
+        saida.append((cid, ROOT / it["modelo"]))
+    return saida
+
+
 def main():
+    if "--catalogo" in sys.argv:
+        alvos = catalogo([a for a in sys.argv[1:] if a != "--catalogo"])
+    else:
+        alvos = [(key, DIR / f"{key}.glb") for key in IDS]
     OUT_HERO.mkdir(parents=True, exist_ok=True)
     OUT_CARD.mkdir(parents=True, exist_ok=True)
 
@@ -66,8 +90,8 @@ def main():
     fbo_hero = ctx.simple_framebuffer(hero_rsize, components=4)
     fbo_card = ctx.simple_framebuffer(card_rsize, components=4)
 
-    for key in IDS:
-        scene = KeychainScene(DIR / f"{key}.glb", ctx, prog)
+    for key, glb in alvos:
+        scene = KeychainScene(glb, ctx, prog)
         try:
             # 1. Hero 3/4 side-angle dramatic close-up (turned facing right, showing side bead depth)
             fbo_hero.use()
@@ -112,7 +136,7 @@ def main():
     fbo_card.release()
     prog.release()
     ctx.release()
-    print("Done rendering all 10 perspective side-angle portraits!")
+    print(f"Done rendering {len(alvos)} perspective side-angle portraits!")
 
 
 if __name__ == "__main__":
