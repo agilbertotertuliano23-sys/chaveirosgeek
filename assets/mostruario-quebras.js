@@ -9,7 +9,9 @@
      do Mario, no canto inferior direito do #colecao); categoria com menos de 2 linhas fica sem vídeo;
    - refeito quando o filtro troca os cards (colecionaveis.js faz grid.replaceChildren) ou a grade muda de colunas;
    - entrada em mosaico de pixel (blocos grandes -> nítido), na ida e na volta: ao sair da tela o mosaico volta;
-   - WebM com alfa (Chrome, Firefox, Edge); no Safari, MP4 de fundo #0d0f1b com mix-blend lighten (como o Mario);
+   - WebM com alfa (Chrome, Firefox, Edge); no Safari/iPhone, MP4 "-ios" com a transparência empilhada, montada
+     por assets/alfa-safari.js (o mix-blend lighten de antes não vale no iOS: aparecia o quadrado); o mosaico
+     usa o pôster;
    - movimento reduzido: só o pôster parado. Estilos em assets/mostruario-quebras.css. */
 (() => {
   const grid = document.getElementById("drop-grid");
@@ -28,7 +30,9 @@
   const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ua = navigator.userAgent;
   const safari = /Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua);
-  const alfa = !safari && !!document.createElement("video").canPlayType('video/webm; codecs="vp9"');
+  const AS = window.AlfaSafari;
+  const viaIos = !!(AS && AS.precisa);
+  const alfa = !viaIos && !safari && !!document.createElement("video").canPlayType('video/webm; codecs="vp9"');
   const mini = document.createElement("canvas");
   const mctx = mini.getContext("2d");
 
@@ -49,7 +53,7 @@
     return { a, urlPoster, el, video, canvas, ctx: canvas.getContext("2d"), poster, estado: "fora", anim: 0, passo: 0 };
   });
 
-  if (!alfa) grid.classList.add("quebras-sem-alfa");
+  if (!alfa && !viaIos) grid.classList.add("quebras-sem-alfa");
   const poePoster = (f) => { if (!f.poster.src) { f.poster.src = f.urlPoster; f.video.poster = f.urlPoster; } };
   if (reduz) faixas.forEach((f) => { f.el.classList.add("is-dentro"); poePoster(f); });
 
@@ -111,7 +115,9 @@
   if (reduz) { posiciona(); return; }
 
   /* ---------- mosaico de pixel ---------- */
-  const fonte = (f) => (f.video.readyState >= 2 ? f.video : f.poster.complete && f.poster.naturalWidth ? f.poster : null);
+  const temPoster = (f) => f.poster.complete && f.poster.naturalWidth;
+  // no iPhone o vídeo é o empilhado (cor + transparência): o mosaico usa o pôster, que já é recortado
+  const fonte = (f) => (!viaIos && f.video.readyState >= 2 ? f.video : temPoster(f) ? f.poster : null);
 
   const desenha = (f, bloco) => {
     const { ctx, canvas } = f;
@@ -129,7 +135,9 @@
   const carrega = (f) => {
     poePoster(f);
     if (f.video.getAttribute("src")) return;
-    f.video.src = "assets/ascii/quebra-" + f.a.nome + (alfa ? ".webm" : ".mp4") + (f.a.v || V);
+    const base = "assets/ascii/quebra-" + f.a.nome;
+    if (viaIos) { f.video.src = AS.url(base + ".webm"); AS.liga(f.video); return; }
+    f.video.src = base + (alfa ? ".webm" : ".mp4") + (f.a.v || V);
   };
 
   // entra: o passo sobe até o último (nítido) e o vídeo aparece; sai: o passo volta a 0 (blocos grandes, apagado)

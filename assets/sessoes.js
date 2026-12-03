@@ -1,6 +1,7 @@
 /* Vídeos recortados (WebM com alfa) de #universos-jogo e do Ateliê (ilha + ícones das etapas):
    carrega e toca só quando aparecem na tela.
-   Sem suporte a WebM com alfa (Safari) ou com movimento reduzido: fica o pôster. */
+   Safari/iPhone (sem alfa em WebM): MP4 "-ios" com a transparência empilhada, montada por assets/alfa-safari.js.
+   Movimento reduzido (ou Safari sem WebGL): fica o pôster. */
 (() => {
   const videos = [...document.querySelectorAll("#universos-jogo video[data-src], video[data-alfa][data-src]")];
   if (!videos.length) return;
@@ -11,7 +12,9 @@
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const estreito = matchMedia("(max-width: 760px)").matches; // celular: data-src-celular (ilha de 540 px)
 
-  if (safari || semWebm || calmo) {
+  const AS = window.AlfaSafari;
+  const viaIos = !!(AS && AS.precisa); // Safari, sem WebM, ou ?alfa-ios (teste)
+  if (calmo || ((safari || semWebm) && !viaIos)) {
     videos.forEach((v) => {
       const img = document.createElement("img");
       img.src = v.dataset.poster || v.poster;
@@ -27,7 +30,11 @@
   const io = new IntersectionObserver((entradas) => {
     entradas.forEach(({ target: v, isIntersecting }) => {
       if (isIntersecting) {
-        if (!v.src) v.src = (estreito && v.dataset.srcCelular) || v.dataset.src;
+        if (!v.src) {
+          const url = (estreito && v.dataset.srcCelular) || v.dataset.src;
+          v.src = viaIos ? AS.url(url) : url;
+          if (viaIos) AS.liga(v);
+        }
         v.play().catch(() => {});
       } else {
         v.pause();

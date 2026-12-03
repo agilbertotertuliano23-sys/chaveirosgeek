@@ -554,7 +554,8 @@ void main() {
   const mario = secao.querySelector(".mostruario-bg video[data-ascii-alfa]");
   const ua = navigator.userAgent;
   const safari = /Safari\//.test(ua) && !/Chrome\/|Chromium\/|Edg\//.test(ua);
-  if (mario && !safari && mario.canPlayType('video/webm; codecs="vp9"')) {
+  const viaIos = !!(window.AlfaSafari && window.AlfaSafari.precisa); // Safari, sem WebM ou ?alfa-ios (teste)
+  if (mario && !viaIos && !safari && mario.canPlayType('video/webm; codecs="vp9"')) {
     mario.dataset.ascii = mario.dataset.asciiAlfa; // ascii.js lê data-ascii quando a seção aparece
     mario.dataset.poster = mario.dataset.posterAlfa; // posteres.js põe quando chega perto
     if (mario.getAttribute("poster")) mario.poster = mario.dataset.posterAlfa;
@@ -562,6 +563,14 @@ void main() {
       mario.src = mario.dataset.ascii;
       mario.play().catch(() => {});
     }
+    secao.classList.add("video-alfa");
+  } else if (mario && viaIos) {
+    // Safari/iPhone: o mix-blend lighten não vale sobre o vídeo; MP4 com a transparência empilhada + canvas WebGL
+    mario.dataset.ascii = window.AlfaSafari.url(mario.dataset.asciiAlfa);
+    mario.dataset.poster = mario.dataset.posterAlfa;
+    if (mario.getAttribute("poster")) mario.poster = mario.dataset.posterAlfa;
+    if (mario.getAttribute("src")) { mario.src = mario.dataset.ascii; mario.play().catch(() => {}); }
+    window.AlfaSafari.liga(mario);
     secao.classList.add("video-alfa");
   }
 
