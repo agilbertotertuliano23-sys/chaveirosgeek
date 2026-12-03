@@ -1,0 +1,56 @@
+.cover {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 77% 30%, #7b3cff55, transparent 45%),
+    linear-gradient(#ffffff0d 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, #ffffff0d 1px, transparent 1px) 0 0 / 48px 48px,
+    #0c0a10;
+}
+.cover h1 {font-size: clamp(72px, 9.6vw, 164px)}
+.cover h1 em {color: var(--violet)}
+.cover-copy .kicker::before {border-color: var(--acid)}
+.cover-copy .cta {background: var(--acid); color: var(--ink)}
+.cover-copy .cta span {color: inherit}
+.cover-copy .cta:hover {background: var(--paper); color: var(--ink)}
+.cover-stage {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(120px, 28%);
+  align-items: center; gap: clamp(12px, 2vw, 28px); min-width: 0;
+}
+.hero-gameplay {width: 100%; min-width: 0; margin: 0}
+.hero-gameplay video {display: block; width: 100%; height: auto; aspect-ratio: 854 / 480; background: #09080d; border-radius: 10px}
+.hero-gameplay figcaption {margin-top: 7px; text-align: right; color: var(--paper); font-size: 13px}
+.hero-gameplay a {text-decoration: underline; text-underline-offset: 3px}
+.cover-stage .cover-piece {align-self: center; padding: 12px; border-radius: 16px; background: var(--paper); color: var(--ink); box-shadow: 5px 6px 0 #7b3cff}
+.cover-stage .spot {min-height: clamp(88px, 9vw, 160px)}
+.cover-stage .cover-piece figcaption {align-items: flex-start; flex-direction: column; padding: 12px 0 0}
+.cover-stage .cover-piece strong {font-size: clamp(18px, 1.7vw, 25px)}
+.cover .casting {margin-top: 22px; border-color: #ffffff44}
+.cover .roster-card[aria-pressed="true"] {border-color: var(--acid)}
+.cover .casting-nav button:hover {background: var(--violet); color: var(--ink)}
+.player-films {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 2vw, 30px); padding-block: clamp(24px, 4vw, 60px)}
+.player-film {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 12px; padding: clamp(12px, 2.3vw, 34px); border-radius: 20px;
+  background: radial-gradient(ellipse at 65% 10%, #ddff9e, transparent 70%), #a7e03a; color: var(--ink);
+}
+.player-film:nth-child(2) {background: radial-gradient(ellipse at 35% 10%, #574465, transparent 70%), #211c29; color: var(--paper)}
+.player-film::before {content: ""; display: block; width: 90%; height: clamp(110px, 19vw, 275px)}
+.player-film > span {align-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 4px; font: 800 clamp(18px, 2.3vw, 38px)/1 var(--display); text-transform: uppercase}
+.craft-films {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px}
+.craft-films figure:first-child {grid-column: 1 / -1}
+.craft-films figure::before {content: ""; display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--ink)}
+@media (max-width: 850px) {
+  .cover {grid-template-columns: 1fr 1fr}
+  .cover-stage {grid-template-columns: 1fr; gap: 6px}
+  .cover-stage .cover-piece {display: grid; grid-template-columns: 66px 1fr; gap: 10px; align-items: center; padding: 8px; width: min(100%, 270px); justify-self: center}
+  .cover-stage .spot {min-height: 70px}
+  .cover-stage .cover-piece figcaption {padding: 0; gap: 2px}
+}
+@media (max-width: 560px) {
+  .cover {grid-template-columns: 1fr}
+  .cover h1 {font-size: clamp(75px, 19.5vw, 110px)}
+  .hero-gameplay {margin-top: 12px}
+  .player-film {border-radius: 12px}
+  .craft-films {grid-template-columns: minmax(0, 1fr)}
+}

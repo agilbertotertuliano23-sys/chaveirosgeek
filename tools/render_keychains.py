@@ -94,6 +94,8 @@ def unpack(path,ctx):
         attr = prim["attributes"]
         ext = node.get("extensions",{}).get("EXT_mesh_gpu_instancing")
         offsets = read(ext["attributes"]["TRANSLATION"]) if ext else np.zeros((1,3),"f4")
+        if "translation" in node:
+            offsets = offsets + np.asarray(node["translation"], dtype="f4")
         groups.append((read(attr["POSITION"]),read(attr["NORMAL"]),read(attr["TEXCOORD_0"]),read(prim["indices"]),offsets,mat))
     return groups,textures
 

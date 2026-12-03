@@ -1,0 +1,41 @@
+.catalog-head:has(.catalog-duo) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: center;
+  gap: 14px 5%;
+}
+.catalog-duo {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  justify-self: center;
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+}
+.catalog-head:has(.catalog-duo) label {width: fit-content; max-width: 100%}
+.craft-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 64px);
+}
+.craft-intro h2 {max-width: 12ch}
+.craft-intro p {max-width: 40ch; margin-top: 1rem}
+.product-still {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+.product-still img {display: block; width: 100%; height: auto}
+.product-still span {
+  padding-block: 4px;
+  border-bottom: 1px solid currentColor;
+  font: 700 13px/1.4 Archivo, sans-serif;
+}
+.guide .product-still {margin-top: clamp(16px, 2vw, 30px); max-width: 32rem}
+@media (max-width: 600px) {
+  .catalog-head:has(.catalog-duo) {grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr)}
+  .catalog-head:has(.catalog-duo) h2 {font-size: clamp(32px, 8.6vw, 52px)}
+  .catalog-head:has(.catalog-duo) select {min-width: 0}
+  .craft-intro {grid-template-columns: 1fr}
+}

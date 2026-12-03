@@ -1,13 +1,12 @@
 "use strict";
 
-// Descrição e preço abaixo do chaveiro em 3D.
+// Tamanho e preço na ficha do modelo selecionado na prancha.
 (() => {
   // Tamanho que já vem marcado para cada modelo. Quem não está aqui abre em "Médio".
   // Ex.: coracao: "Pequeno", guitarra: "Grande"
   const DEFAULT_SIZE = {};
 
   const board = document.querySelector("#expositor");
-  const desc = document.querySelector("#display-desc");
   const chips = [...document.querySelectorAll(".size-chip")];
   const sizeLabel = document.querySelector("#display-size");
   const priceLabel = document.querySelector("#display-price");
@@ -15,12 +14,6 @@
   if (!board || !chips.length) return;
 
   let current = null;
-
-  function describe(product) {
-    if (typeof descriptions !== "undefined" && descriptions[product.id]) return descriptions[product.id];
-    if (window.keychainBios?.has(product.id)) return window.keychainBios.get(product.id);
-    return product.alt + ", montado conta por conta em contas de fusão, com argola de metal.";
-  }
 
   function choose(chip) {
     for (const item of chips) item.setAttribute("aria-checked", String(item === chip));
@@ -38,7 +31,6 @@
 
   function show(product) {
     current = product;
-    desc.textContent = describe(product);
     order.setAttribute("aria-label", "Encomendar " + product.name);
     const size = DEFAULT_SIZE[product.id] || "Médio";
     choose(chips.find(chip => chip.dataset.size === size) || chips[1]);
@@ -56,6 +48,9 @@
     });
   });
 
+  order.addEventListener("click", () => {
+    if (order.getAttribute("href") === "#precos") order.closest("dialog").close();
+  });
   board.addEventListener("produto", event => show(event.detail));
   if (board.product) show(board.product);
 })();

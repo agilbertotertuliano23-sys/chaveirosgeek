@@ -90,12 +90,12 @@ class GLB:
                          struct.pack("<I4s", len(self.bin), b"BIN\0") + self.bin)
 
 
-def bead_geometry(glb):
+def bead_geometry(glb, *, whole=False):
     # Lathed through-hole with radiused rims. Slight contact between adjacent beads.
     profile = np.array([(.508,0),(.508,.31),(.493,.39),(.45,.425),
                         (.207,.425),(.162,.392),(.143,.32),(.143,0),(.143,-.32),
                         (.162,-.392),(.207,-.425),(.45,-.425),(.493,-.39),(.508,-.31)])
-    sides = 18
+    sides = 12 if whole else 18
     phase = 2*np.pi*np.arange(sides+1)/sides
     unit = np.c_[np.cos(phase), np.sin(phase)]
     pos, normals, uvs = [], [], []
@@ -122,20 +122,30 @@ def bead_geometry(glb):
         for j in range(sides):
             a=i*(sides+1)+j; d=a+sides+1
             halves[int(i>=7)].extend(((a,a+1,d+1),(a,d+1,d)))
+    if whole:
+        return glb.geometry(pos, normals, uvs, halves[0] + halves[1])
     upper=glb.geometry(pos,normals,uvs,halves[0])
     lower=dict(upper,indices=glb.array(np.ravel(halves[1]),True))
     return upper,lower
 
 
-def wire(glb, name, center, radius_x, radius_y, thickness, angle, metal, split=False):
+def wire(glb, name, center, radius_x, radius_y, thickness, angle, metal, split=False, straight=0):
     # Dimensions in bead pitches. For the split ring, sweep a two-turn helix
     # with capped ends; neighbouring oval links alternate planes.
     steps = 144 if split else 40
     t = np.linspace(-np.pi/2, -np.pi/2 + 2*np.pi*(1.89 if split else 1),
                     steps, endpoint=split)
+    if straight:
+        # Two half-ellipses joined by straight rails. The bottom rail threads
+        # the aligned bores of all four beads without cutting into the plastic.
+        t = np.r_[np.linspace(-np.pi/2, np.pi/2, steps//2),
+                  np.linspace(np.pi/2, 3*np.pi/2, steps//2)]
     lift = thickness*2.12/(2*np.pi) if split else 0
     depth = lift*(t-t.mean())
     centerline = np.c_[radius_x*np.cos(t), radius_y*np.sin(t), depth]
+    if straight:
+        centerline[:steps//2, 0] += straight
+        centerline[steps//2:, 0] -= straight
     tangent = np.c_[-radius_x*np.sin(t), radius_y*np.cos(t), np.full_like(t,lift)]
     tangent /= np.linalg.norm(tangent,axis=1)[:,None]
     radial = np.c_[np.cos(t)/radius_x, np.sin(t)/radius_y, np.zeros_like(t)]

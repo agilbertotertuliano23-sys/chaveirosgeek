@@ -24,3 +24,6 @@ __pycache__/
 *.pyc
 Thumbs.db
 desktop.ini
+
+# Kit de referências (artes de marcas de terceiros + ícones): só no PC, nunca no site
+kit-referencias/

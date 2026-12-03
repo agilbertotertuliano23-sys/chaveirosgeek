@@ -1,0 +1,421 @@
+/* Ritmo das seções (referência ORIEstar): fundos lisos alternando preto / cinza-claro / branco,
+   mesmo respiro vertical em todas, sem brilhos, grades, pixels soltos nem faixas entre seções.
+   PRETO: hero, #elenco, #expositor, #universos-jogo, rodapé
+   CINZA-CLARO: #prateleira, #como-e-feito, #guia
+   BRANCO: #colecao (mostruário), #precos
+   Carregado por último em index.html; desfazer = tirar o <link>. */
+
+:root {
+  --r-black: #050505;
+  --r-gray: #f2f2f2;
+  --r-white: #ffffff;
+  --r-ink: #111111;
+  --r-muted: #555555;
+  --r-line: #d6d6d6;
+  --r-pad: clamp(64px, 7.5vw, 120px);
+  --r-acid-dark: #4f7a00; /* lima legível sobre claro */
+}
+
+/* ---------- estrutura comum ---------- */
+#elenco, #prateleira, #colecao, #expositor, #como-e-feito, #universos-jogo, #precos, #guia {
+  padding-block: var(--r-pad);
+}
+.px-seam, .px-bits, .atelier-decor { display: none !important; }
+.atelier-world + .lookbook, .atelier-world + .px-seam + .lookbook { background: var(--r-black); }
+
+/* ---------- PRETO ---------- */
+#elenco, #expositor, #universos-jogo, .bottom { background: var(--r-black); color: #fff; }
+#elenco .character-spread { box-shadow: none; }
+.bottom { border-top: 0; }
+
+/* ---------- CLARO: base de texto ---------- */
+#prateleira, #como-e-feito, #guia { background: var(--r-gray); color: var(--r-ink); }
+#colecao, #precos { background: var(--r-white); color: var(--r-ink); }
+:is(#prateleira, #como-e-feito, #guia, #colecao, #precos) {
+  --rule: var(--r-line);
+  --paper: var(--r-ink);
+}
+:is(#prateleira, #como-e-feito, #guia, #colecao, #precos) :is(h2, h3) em,
+#colecao h2 span { color: var(--r-acid-dark); }
+
+/* ---------- Prateleira (cinza-claro) ---------- */
+#prateleira .shelf-row { border-bottom-color: var(--r-ink); }
+#prateleira .shelf-foot { color: var(--r-muted); }
+#prateleira .shelf-word img { filter: drop-shadow(0 6px 14px rgb(0 0 0 / .22)); }
+
+/* ---------- Mostruário (branco) ---------- */
+#colecao .catalog-head .kicker { color: var(--r-muted); }
+#colecao .catalog-head label { color: var(--r-muted); }
+#colecao .catalog-head select { background: var(--r-white); color: var(--r-ink); border-bottom-color: var(--r-ink); }
+#colecao .specimen::before { border-color: rgb(0 0 0 / .28); }
+#colecao .specimen span { background: var(--r-white); color: var(--r-ink); }
+#colecao .specimen:is(:hover, :focus-visible, .is-tilting) {
+  box-shadow: 0 18px 32px rgb(0 0 0 / .14), 0 0 24px -8px var(--item-glow);
+}
+#colecao .specimen:is(:hover, :focus-visible, .is-tilting) span { text-shadow: none; }
+#colecao .catalog-foot { color: var(--r-muted); }
+#colecao .catalog-foot button { color: var(--r-acid-dark); }
+#colecao .orb { color: var(--r-ink); }
+#colecao .orbit-step { border-color: var(--r-ink); }
+#colecao .cat-banner {
+  border-color: var(--r-line);
+  background: var(--r-gray);
+  box-shadow: none;
+}
+#colecao .cat-banner-legend { color: var(--r-ink); }
+#colecao .cat-banner-tag { color: var(--r-ink); }
+#colecao .cat-banner-logo { filter: drop-shadow(0 3px 8px rgb(0 0 0 / .22)); }
+
+/* ---------- Ateliê (cinza-claro) ---------- */
+#como-e-feito.atelier-world { background: var(--r-gray); color: var(--r-ink); }
+#como-e-feito .atelier-island-col::before { opacity: .45; }
+#como-e-feito .atelier-dots span { background: rgb(0 0 0 / .18); }
+#como-e-feito .atelier-dots span:nth-child(2) { background: var(--r-ink); }
+#como-e-feito .atelier-dots span:nth-child(3) { background: #8c4dff; }
+#como-e-feito .atelier-welcome {
+  border: 0;
+  border-left: 3px solid var(--r-ink);
+  background: none;
+  backdrop-filter: none;
+  padding: 4px 0 4px 18px;
+}
+#como-e-feito .atelier-welcome::after { display: none; }
+#como-e-feito .atelier-welcome-kicker { color: var(--r-muted); }
+#como-e-feito :is(.atelier-welcome h2, .atelier-join) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--r-ink);
+}
+#como-e-feito .atelier-welcome h2 em { color: var(--r-acid-dark); }
+#como-e-feito .atelier-card { box-shadow: 0 10px 26px rgb(0 0 0 / .08); }
+#como-e-feito .atelier-reel { box-shadow: 0 12px 28px rgb(0 0 0 / .1); }
+#como-e-feito .atelier-year { color: var(--r-ink); }
+#como-e-feito .atelier-bridge-copy p { color: var(--r-muted); }
+#como-e-feito .atelier-kit-link:hover { background: var(--r-ink); color: #fff; }
+#como-e-feito .atelier-kit-stage::before { opacity: .35; }
+#como-e-feito .atelier-kit-img { filter: drop-shadow(0 24px 30px rgb(0 0 0 / .28)); }
+
+/* ---------- Escolha seu player (preto), layout original; só a tipografia segue a ref ORIEstar ---------- */
+#universos-jogo.arena { background: var(--r-black); }
+/* títulos: sans pesada, caixa alta, cor chapada (sem degradê, sem fonte pixel, sem brilho) */
+#universos-jogo :is(.arena-select-head h2, .arena-join-copy strong) {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+  font: 800 clamp(36px, 4.6vw, 66px)/.92 var(--display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+#universos-jogo .arena-levels-head h2 {
+  font: 800 clamp(30px, 3.6vw, 48px)/.94 var(--display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  color: var(--r-ink);
+}
+#universos-jogo .arena-levels-head h2 em { color: var(--r-ink); text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .12em; }
+/* rótulos: mono miúdo em cinza */
+#universos-jogo .arena-kicker {
+  color: rgb(255 255 255 / .58);
+  font: 700 11px/1.3 var(--mono);
+  letter-spacing: .14em;
+}
+#universos-jogo .arena-levels-head .arena-kicker { color: var(--r-muted); }
+/* texto: parágrafo de destaque em negrito + texto miúdo, como a ref */
+#universos-jogo .arena-select-head p {
+  max-width: 34ch;
+  color: rgb(255 255 255 / .66);
+  font: 400 13px/1.6 Archivo, sans-serif;
+}
+#universos-jogo .arena-join-copy p {
+  max-width: 38ch;
+  color: #fff;
+  font: 700 clamp(15px, 1.35vw, 19px)/1.55 Archivo, sans-serif;
+}
+#universos-jogo .arena-card strong { font: 800 clamp(14px, 1.25vw, 17px)/1.1 Archivo, sans-serif; letter-spacing: -.02em; }
+#universos-jogo .arena-card span { font: 400 12px/1.4 Archivo, sans-serif; color: var(--r-muted); }
+#universos-jogo .arena-level h3 { font: 800 clamp(16px, 1.5vw, 20px)/1.1 Archivo, sans-serif; letter-spacing: -.02em; }
+#universos-jogo .arena-level p { font: 400 13px/1.5 Archivo, sans-serif; color: var(--r-muted); }
+#universos-jogo .arena-stage-tag { font-family: Archivo, sans-serif; font-weight: 700; letter-spacing: .02em; }
+
+/* ---------- Preços (branco) ---------- */
+#precos .info-head > p { color: var(--r-muted); }
+#precos .order li span span { color: var(--r-muted); }
+#precos .cta:hover { background: var(--r-ink); color: #fff; }
+
+/* ---------- Dúvidas (cinza-claro) ---------- */
+#guia .questions p { color: var(--r-muted); }
+#guia .questions summary::after { color: var(--r-ink); }
+#guia .cta:hover { background: var(--r-ink); color: #fff; }
+
+/* foco visível no claro */
+:is(#prateleira, #como-e-feito, #guia, #colecao, #precos) :is(a, button, select, summary):focus-visible {
+  outline-color: var(--r-ink);
+}
+
+/* ---------- Ateliê: descrição no lugar dos passos (bloco de texto da ref) + passos numa linha ---------- */
+#como-e-feito .atelier-top { align-items: center; }
+.atelier-desc {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  padding-top: clamp(40px, 5vw, 70px);
+}
+.atelier-desc-mark {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(58px, 6vw, 78px);
+  height: auto;
+  color: var(--r-ink);
+}
+.atelier-desc-mark circle { fill: none; stroke: currentColor; stroke-width: 2.2; }
+.atelier-desc-mark circle.dot { fill: currentColor; stroke: none; }
+.atelier-desc-lead {
+  margin: 0;
+  color: var(--r-ink);
+  font: 700 clamp(16px, 1.45vw, 20px)/1.55 Archivo, sans-serif;
+  letter-spacing: -.005em;
+  text-wrap: pretty;
+}
+.atelier-desc-fine {
+  margin: 0;
+  color: var(--r-muted);
+  font-size: clamp(12px, .95vw, 13px);
+  line-height: 1.6;
+  max-width: 62ch;
+}
+.atelier-desc-crew {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--r-line);
+}
+.atelier-desc-faces { display: flex; flex: none; }
+.atelier-desc-faces img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--r-ink);
+}
+.atelier-desc-faces img + img { margin-left: -12px; }
+.atelier-desc-crew small { display: block; color: var(--r-muted); font-size: 12px; }
+.atelier-desc-crew b { font: 800 clamp(13px, 1.15vw, 16px)/1.25 Archivo, sans-serif; color: var(--r-ink); }
+.atelier-desc-strip {
+  display: inline-flex;
+  align-self: start;
+  justify-self: start;
+  margin-top: 6px;
+  border: 1.5px solid var(--r-ink);
+  color: var(--r-ink);
+}
+.atelier-desc-strip span {
+  display: grid;
+  place-items: center;
+  padding: 5px 10px;
+  font: 900 12px/1 var(--display);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.atelier-desc-strip span + span { border-left: 1.5px solid var(--r-ink); }
+.atelier-desc-strip .is-px { font-family: var(--mono); font-style: italic; }
+.atelier-desc-strip .is-fine {
+  justify-items: start;
+  gap: 2px;
+  font: 600 7.5px/1.2 var(--mono);
+  letter-spacing: .06em;
+  max-width: 140px;
+}
+.atelier-desc-strip .is-fine b { font: 900 10px/1 var(--display); letter-spacing: .04em; }
+
+/* os 4 passos lado a lado, sem escalonamento */
+#como-e-feito .atelier-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 26px);
+  padding: clamp(50px, 5vw, 64px) 0 0;
+}
+#como-e-feito .atelier-card { --ty: 0px; }
+#como-e-feito .atelier-card:nth-child(odd) { --ty: 0px; }
+
+@media (max-width: 900px) {
+  #como-e-feito .atelier-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 62px; }
+  .atelier-desc { max-width: none; }
+}
+@media (max-width: 560px) {
+  .atelier-desc-mark { width: 52px; }
+  .atelier-desc-strip .is-fine { display: none; }
+  #como-e-feito .atelier-cards { row-gap: 52px; }
+}
+
+#como-e-feito .atelier-more { align-self: flex-start; }
+
+/* ---------- 3 vídeos do processo abaixo da marca "Chaveiros Geek" (#prateleira), soltos ---------- */
+#prateleira .atelier-reels.is-prateleira {
+  max-width: 1220px;
+  margin: clamp(48px, 6vw, 90px) auto 0;
+  padding-block: clamp(14px, 2vw, 28px);
+}
+#prateleira .atelier-reel { box-shadow: 7px 8px 0 var(--reel-accent), 0 18px 34px rgb(0 0 0 / .16); }
+#prateleira .atelier-reel:hover { box-shadow: 10px 12px 0 var(--reel-accent), 0 24px 44px rgb(0 0 0 / .2); }
+@media (max-width: 900px) {
+  #prateleira .atelier-reels.is-prateleira { gap: 34px; }
+}
+
+
+/* ---------- Ateliê: tabela de tamanho e preço, compacta como a régua da ref "Yoo Family"
+   (plano-de-estatura.png): 3 modelos 3D giráveis (model-viewer) sobre a régua 0–1,4 ---------- */
+.size-chart {
+  --plot-h: clamp(210px, 21vw, 300px);
+  --axis-w: clamp(28px, 3vw, 40px);
+  --chart-line: #cfcfcf;
+  max-width: 760px;
+  margin: clamp(48px, 5vw, 80px) auto 0;
+  color: var(--r-ink);
+}
+.size-chart-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.size-chart-unit { color: #3a3a3a; font: 400 13px/1 Archivo, sans-serif; }
+.size-chart-hint { color: var(--r-muted); font: 700 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.size-chart-plot { position: relative; height: var(--plot-h); container-type: inline-size; }
+.size-chart-axis { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.size-chart-axis li {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--y) * 100% / 7);
+  transform: translateY(50%);
+  width: calc(var(--axis-w) - 8px);
+  text-align: right;
+  font: 500 10.5px/1 Archivo, sans-serif;
+  color: #3a3a3a;
+}
+.size-chart-axis li:first-child { visibility: hidden; }
+.size-chart-axis li::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  width: calc(100cqw - var(--axis-w));
+  border-top: 1px dashed var(--chart-line);
+}
+.size-chart-axis li:first-child::after { visibility: visible; border-top-style: solid; }
+.size-chart-items,
+.size-chart-specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0 0 0 var(--axis-w);
+  list-style: none;
+}
+.size-chart-items { position: absolute; inset: 0; grid-template-rows: 100%; align-items: end; }
+.size-chart-items li { height: calc(var(--h) / 1.4 * 100%); display: flex; justify-content: center; }
+.size-chart-model {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  --poster-color: transparent;
+  --progress-bar-color: transparent;
+  cursor: grab;
+  filter: drop-shadow(0 10px 10px rgb(0 0 0 / .14));
+}
+.size-chart-model:active { cursor: grabbing; }
+.size-chart-model img { display: block; height: 100%; width: auto; max-width: 100%; margin-inline: auto; object-fit: contain; object-position: bottom; }
+.size-chart-specs { margin-top: 12px; text-align: center; }
+.size-chart-specs li { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+.size-chart-letter {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--r-ink);
+  color: #fff;
+  font: 800 12px/1 var(--display);
+}
+.size-chart-name { font: 700 13px/1.2 Archivo, sans-serif; }
+.size-chart-specs strong { font: 800 15px/1 Archivo, sans-serif; color: var(--r-acid-dark); }
+@media (max-width: 560px) {
+  .size-chart { --plot-h: 190px; --axis-w: 24px; }
+  .size-chart-name { display: none; }
+}
+
+/* régua à esquerda + descrição à direita */
+.size-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  margin-top: clamp(48px, 5vw, 80px);
+}
+.size-spec .size-chart { max-width: none; margin: 0; }
+.size-desc { display: flex; flex-direction: column; gap: 14px; max-width: 520px; }
+.size-desc h3 {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--r-ink);
+  font: 800 clamp(28px, 3.2vw, 46px)/.94 var(--display);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.size-desc h3 em { color: var(--r-acid-dark); font-style: normal; }
+.size-desc-list { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--r-line); }
+.size-desc-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--r-line);
+}
+.size-desc-list b {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--r-ink);
+  color: #fff;
+  font: 800 12px/1 var(--display);
+}
+.size-desc-list span { color: var(--r-muted); font-size: 14px; line-height: 1.4; }
+.size-desc-list strong { font: 800 16px/1 Archivo, sans-serif; color: var(--r-ink); white-space: nowrap; }
+.size-desc .atelier-more { align-self: flex-start; margin-top: 4px; }
+@media (max-width: 900px) {
+  .size-spec { grid-template-columns: 1fr; }
+  .size-desc { max-width: none; }
+}
+
+/* ---------- Celular: cards em 2x2, mostruário com 4 por linha ---------- */
+@media (max-width: 560px) {
+  /* Mostruário: 4 colunas */
+  #colecao .specimens { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 6px; margin-top: 14px; }
+  #colecao .specimen { border-radius: 12px; }
+  #colecao .specimen img { inset: 6% 8% auto; width: 84%; height: 80%; }
+  #colecao .specimen span { max-width: 100%; padding: 0 3px; font-size: 9px; line-height: 1.1; }
+
+  /* Ateliê: 4 etapas em 2x2 */
+  #como-e-feito .atelier-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 10px; }
+  #como-e-feito .atelier-card p { font-size: 11.5px; }
+
+  /* Escolha seu player: universos em 2 por linha, sem degrau; fases em 2x2 */
+  #universos-jogo .arena-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 60px 10px; }
+  #universos-jogo .arena-cards li { transform: none !important; }
+  #universos-jogo .arena-level-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  #universos-jogo .arena-level p { font-size: 12px; }
+
+  /* textos e respiros */
+  :root { --r-pad: 56px; }
+  .size-desc-list span { font-size: 13px; }
+  .atelier-desc-lead { font-size: 15px; }
+}

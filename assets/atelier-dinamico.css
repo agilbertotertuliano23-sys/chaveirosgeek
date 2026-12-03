@@ -1,0 +1,555 @@
+/* Seção dinâmica Ateliê + Ilha (layout inspirado na referência arcade-pixel):
+   - Fundo escuro quadriculado com brilho violeta/lima e blocos de pixel flutuantes
+   - Esquerda: imagem grande da ilha com casa e cachoeira flutuando livre
+   - Direita: quadro de título + 4 cartões brancos escalonados com ícones 3D saltando para fora
+   - Meio: painel branco arredondado com 3 cenas do ateliê em movimento
+   - Fim: chamada 20/26 + caixinha de contas e coração montado cruzando a transição para baixo */
+
+.atelier-world {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(46% 36% at 92% 8%, rgb(123 60 255 / .46), transparent 68%),
+    radial-gradient(42% 38% at 10% 42%, rgb(123 60 255 / .28), transparent 70%),
+    radial-gradient(38% 30% at 86% 86%, rgb(192 239 81 / .16), transparent 68%),
+    linear-gradient(rgb(255 255 255 / .05) 1px, transparent 1px) 0 0 / 68px 68px,
+    linear-gradient(90deg, rgb(255 255 255 / .05) 1px, transparent 1px) 0 0 / 68px 68px,
+    #06050a;
+  color: #f6f4ff;
+  padding-block: clamp(56px, 6.5vw, 108px) clamp(28px, 4vw, 56px);
+  overflow: visible;
+}
+
+/* Blocos de pixel decorativos flutuando na grade (identidade da referência) */
+.atelier-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+.atelier-decor i {
+  position: absolute;
+  display: block;
+  width: var(--sz, 16px);
+  height: var(--sz, 16px);
+  background: var(--col, #ffffff);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--col, #ffffff) 50%, transparent);
+  opacity: var(--op, .88);
+  animation: at-pixel-float var(--dur, 5s) ease-in-out infinite alternate;
+  animation-delay: var(--del, 0s);
+}
+.atelier-decor i.is-spark {
+  background: transparent;
+  box-shadow: none;
+  color: var(--col, #c0ef51);
+  font: 800 var(--sz, 34px)/1 var(--mono);
+  display: grid;
+  place-items: center;
+}
+.atelier-decor i.is-spark::before {
+  content: "*";
+  text-shadow: 0 0 16px color-mix(in srgb, currentColor 70%, transparent);
+}
+@keyframes at-pixel-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-9px); }
+}
+
+.atelier-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1220px;
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(38px, 5vw, 72px);
+}
+
+/* ---------- Zona superior: Ilha à esquerda + Título e 4 cartões escalonados à direita ---------- */
+.atelier-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 60px);
+  align-items: center;
+}
+
+.atelier-island-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.atelier-island-col::before {
+  content: "";
+  position: absolute;
+  width: 78%;
+  height: 62%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 42% 45%, rgb(138 92 255 / .36), rgb(192 239 81 / .14) 55%, transparent 74%);
+  filter: blur(36px);
+  pointer-events: none;
+  z-index: 0;
+}
+.atelier-island-art {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 46px rgb(0 0 0 / .72));
+  animation: at-island-hover 6.2s ease-in-out infinite alternate;
+}
+@keyframes at-island-hover {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-14px); }
+}
+.atelier-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / .24);
+  background: rgb(255 255 255 / .04);
+}
+.atelier-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .32);
+}
+.atelier-dots span:nth-child(2) {
+  background: var(--acid);
+  box-shadow: 0 0 10px var(--acid);
+}
+.atelier-dots span:nth-child(3) {
+  background: #8c4dff;
+}
+
+/* Coluna direita: Caixa de boas-vindas + 4 cartões brancos com ícones 3D saltando */
+.atelier-steps-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 3vw, 40px);
+  min-width: 0;
+}
+
+.atelier-welcome {
+  position: relative;
+  align-self: flex-end;
+  padding: 16px 24px 18px;
+  border: 1px solid rgb(255 255 255 / .46);
+  background: rgb(14 11 24 / .72);
+  backdrop-filter: blur(6px);
+  max-width: 100%;
+}
+.atelier-welcome::after {
+  content: "";
+  position: absolute;
+  left: 22px;
+  bottom: -11px;
+  width: 14px;
+  height: 18px;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 62%, 44% 70%, 24% 100%);
+}
+.atelier-welcome-kicker {
+  display: block;
+  font: 700 12px/1.2 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #e9e4ff;
+  margin-bottom: 6px;
+}
+.atelier-welcome h2 {
+  margin: 0;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: .94;
+  letter-spacing: -.02em;
+  background: linear-gradient(90deg, #b5a7f0 0%, #c0ef51 58%, #f5ff9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.atelier-welcome h2 em {
+  color: var(--acid);
+}
+
+/* Grade 2x2 escalonada de cartões brancos (como os personagens da referência!) */
+.atelier-cards {
+  --card-stagger: clamp(22px, 3vw, 42px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(46px, 5vw, 68px) clamp(16px, 2.4vw, 28px);
+  list-style: none;
+  padding: clamp(28px, 3.6vw, 46px) 0 var(--card-stagger);
+  margin: 0;
+  perspective: 1000px;
+}
+.atelier-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --ty: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(58px, 6.4vw, 76px) 16px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #f5f2ff 100%);
+  color: #16131f;
+  box-shadow:
+    0 18px 38px rgb(0 0 0 / .46),
+    0 0 0 2px rgb(192 239 81 / .18),
+    0 10px 28px -10px rgb(123 60 255 / .42);
+  transform-style: preserve-3d;
+  transform: perspective(820px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .36s var(--ease-out), box-shadow .32s var(--ease-out);
+}
+/* Coluna da esquerda desce um pouco para recriar exatamente o escalonamento da referência */
+.atelier-card:nth-child(odd) {
+  --ty: var(--card-stagger);
+}
+html.js-anim .atelier-card {
+  opacity: 0;
+  transition:
+    opacity .58s var(--ease-out) var(--ac-d, 0ms),
+    transform .36s var(--ease-out),
+    box-shadow .32s var(--ease-out);
+}
+.atelier-card:nth-child(1) { --ac-d: 0ms; }
+.atelier-card:nth-child(2) { --ac-d: 90ms; }
+.atelier-card:nth-child(3) { --ac-d: 180ms; }
+.atelier-card:nth-child(4) { --ac-d: 270ms; }
+html.js-anim .atelier-cards.is-in .atelier-card {
+  opacity: 1;
+}
+.atelier-card:hover {
+  box-shadow:
+    0 24px 48px rgb(0 0 0 / .56),
+    0 0 0 2px var(--acid),
+    0 0 32px -4px rgb(192 239 81 / .45);
+  z-index: 3;
+}
+.atelier-card-icon {
+  position: absolute;
+  top: clamp(-58px, -5.8vw, -44px);
+  left: 50%;
+  transform: translateX(-50%) translateZ(34px);
+  width: clamp(98px, 10.5vw, 134px);
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 16px rgb(24 10 52 / .42));
+  transition: transform .38s var(--ease-out), filter .3s ease;
+}
+.atelier-card:hover .atelier-card-icon {
+  transform: translateX(-50%) translateY(-8px) translateZ(46px) scale(1.08);
+  filter: drop-shadow(0 20px 22px rgb(24 10 52 / .55));
+}
+.atelier-card-num {
+  display: inline-block;
+  padding: 2px 8px;
+  margin-bottom: 6px;
+  border-radius: 999px;
+  background: #ece6ff;
+  color: #5b2fc2;
+  font: 800 10px/1.3 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.atelier-card h3 {
+  margin: 0 0 6px;
+  font: 800 clamp(16px, 1.55vw, 21px)/1.08 Archivo, sans-serif;
+  letter-spacing: -.025em;
+  color: #14111c;
+}
+.atelier-card p {
+  margin: 0;
+  font-size: clamp(12px, 1vw, 13.5px);
+  line-height: 1.4;
+  color: #464057;
+  max-width: 24ch;
+}
+
+.atelier-more {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 22px;
+  border-radius: 6px;
+  background: #7c3aed;
+  color: #ffffff;
+  font: 800 12px/1 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 26px rgb(124 58 237 / .45);
+  transition: transform .24s var(--ease-out), background-color .2s ease, color .2s ease;
+}
+.atelier-more:hover {
+  background: var(--acid);
+  color: #120d1a;
+  transform: translateY(-2px);
+}
+
+/* ---------- Cards de vídeo de processo na identidade Chaveiros Geek (sem legendas/marcações) ---------- */
+.atelier-reels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  align-items: center;
+  padding-block: clamp(12px, 2vw, 28px);
+  perspective: 1100px;
+}
+.atelier-reel {
+  --reel-accent: var(--acid);
+  --rx: 0deg;
+  --ry: 0deg;
+  --ty: 0px;
+  position: relative;
+  border-radius: 22px;
+  padding: 8px;
+  background: #ffffff;
+  border: 2px solid rgb(255 255 255 / .92);
+  box-shadow:
+    7px 8px 0 var(--reel-accent),
+    0 24px 48px rgb(0 0 0 / .62);
+  aspect-ratio: 16 / 10;
+  overflow: visible;
+  transform-style: preserve-3d;
+  transform: perspective(900px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .38s var(--ease-out), box-shadow .32s var(--ease-out);
+}
+.atelier-reel::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1.5px solid color-mix(in srgb, var(--reel-accent) 78%, transparent);
+  border-radius: 28px;
+  pointer-events: none;
+  --corner: linear-gradient(#000, #000);
+  mask:
+    var(--corner) top left / 22% 28% no-repeat,
+    var(--corner) top right / 22% 28% no-repeat,
+    var(--corner) bottom left / 22% 28% no-repeat,
+    var(--corner) bottom right / 22% 28% no-repeat;
+  transition: inset .28s var(--ease-out), border-color .24s ease;
+}
+.atelier-reel:first-child {
+  --ty: 14px;
+}
+.atelier-reel.is-featured {
+  --ty: -12px;
+  aspect-ratio: 16 / 10.4;
+  z-index: 2;
+}
+.atelier-reel:last-child {
+  --ty: 18px;
+}
+.atelier-reel:hover {
+  box-shadow:
+    10px 12px 0 var(--reel-accent),
+    0 30px 60px rgb(0 0 0 / .72),
+    0 0 36px -6px color-mix(in srgb, var(--reel-accent) 55%, transparent);
+  z-index: 4;
+}
+.atelier-reel:hover::before {
+  inset: -12px;
+  border-color: var(--reel-accent);
+}
+.atelier-reel video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #ffffff;
+}
+.atelier-reel .px-sweep-cv {
+  border-radius: 20px;
+  overflow: hidden;
+  transform: translateZ(18px);
+}
+html.js-anim .atelier-reel {
+  opacity: 0;
+  transition:
+    opacity .62s var(--ease-out) var(--ar-d, 0ms),
+    transform .38s var(--ease-out),
+    box-shadow .32s var(--ease-out);
+}
+.atelier-reel:nth-child(1) { --ar-d: 0ms; }
+.atelier-reel:nth-child(2) { --ar-d: 110ms; }
+.atelier-reel:nth-child(3) { --ar-d: 220ms; }
+html.js-anim .atelier-reels.is-in .atelier-reel {
+  opacity: 1;
+}
+
+/* ---------- Zona inferior: 20/26 + Caixinha e coração montado cruzando para a próxima seção ---------- */
+.atelier-bridge {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+  padding-top: clamp(8px, 1.5vw, 20px);
+}
+.atelier-bridge-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.atelier-year {
+  display: inline-flex;
+  flex-direction: column;
+  font: 800 clamp(22px, 2.4vw, 32px)/.92 var(--mono);
+  color: rgb(255 255 255 / .82);
+  letter-spacing: .04em;
+}
+.atelier-join {
+  font: 800 clamp(32px, 4.4vw, 58px)/.92 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.02em;
+  background: linear-gradient(90deg, #b5a7f0 0%, #c0ef51 62%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.atelier-bridge-copy p {
+  max-width: 34ch;
+  color: #cfcbe0;
+  font-size: clamp(14px, 1.15vw, 16px);
+  line-height: 1.5;
+}
+.atelier-kit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--acid);
+  color: #14111c;
+  font: 800 13px/1 Archivo, sans-serif;
+  transition: transform .24s var(--ease-out), background-color .2s ease;
+}
+.atelier-kit-link:hover {
+  background: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Caixinha de contas + coração montado descendo sobre a borda inferior rumo às próximas seções */
+.atelier-kit-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: clamp(-115px, -8.5vw, -54px);
+  z-index: 6;
+}
+.atelier-kit-stage::before {
+  content: "";
+  position: absolute;
+  inset: 14% 8% 4%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgb(138 92 255 / .42), rgb(192 239 81 / .18) 54%, transparent 74%);
+  filter: blur(34px);
+  pointer-events: none;
+}
+.atelier-kit-link-img {
+  position: relative;
+  display: block;
+  width: min(100%, 600px);
+  transition: transform .42s var(--ease-out);
+}
+.atelier-kit-link-img:hover {
+  transform: translateY(-8px) rotate(-1.2deg) scale(1.02);
+}
+.atelier-kit-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter:
+    drop-shadow(0 28px 40px rgb(0 0 0 / .78))
+    drop-shadow(0 0 28px rgb(124 58 237 / .28));
+}
+
+/* Espaço confortável no topo do Lookbook abaixo para acolher a caixinha que invade a borda */
+.atelier-world + .px-seam + .lookbook,
+.atelier-world + .lookbook {
+  padding-top: clamp(72px, 7.5vw, 124px);
+  background: linear-gradient(180deg, #06050a 0%, #09090b 28%);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+  .atelier-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .atelier-welcome {
+    align-self: flex-start;
+  }
+  .atelier-island-art {
+    max-width: 460px;
+  }
+  .atelier-reels {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .atelier-reel,
+  .atelier-reel:first-child,
+  .atelier-reel.is-featured,
+  .atelier-reel:last-child {
+    --ty: 0px;
+  }
+  .atelier-bridge {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .atelier-kit-stage {
+    margin-bottom: clamp(-72px, -10vw, -36px);
+  }
+}
+@media (max-width: 560px) {
+  .atelier-cards {
+    --card-stagger: 16px;
+    gap: 44px 12px;
+  }
+  .atelier-card {
+    padding: 50px 10px 16px;
+    border-radius: 16px;
+  }
+  .atelier-card-icon {
+    width: 82px;
+    top: -38px;
+  }
+  .atelier-reel {
+    border-radius: 18px;
+    padding: 6px;
+    box-shadow: 5px 6px 0 var(--reel-accent), 0 16px 32px rgb(0 0 0 / .55);
+  }
+  .atelier-reel::before {
+    inset: -6px;
+    border-radius: 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atelier-decor i,
+  .atelier-island-art {
+    animation: none !important;
+  }
+  .atelier-card,
+  .atelier-card-icon,
+  .atelier-kit-link-img {
+    transition: none !important;
+  }
+}

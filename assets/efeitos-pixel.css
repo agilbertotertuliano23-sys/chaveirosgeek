@@ -1,0 +1,565 @@
+/* Identidade animada Chaveiros Geek (com cores por item + profundidade 3D):
+   - Faixas de transição em profundidade dupla entre seções
+   - Varredura de contas/pixels 5x5 em dupla camada com paleta extraída de cada chaveiro
+   - Cartões com inclinação 3D interativa, separação em Z (translateZ) e luz especular própria
+   - Animações de entrada das seções, títulos mascarados e micro-interações */
+
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-snap: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ---------- Pontinhos de pixel piscando no fundo (em 2 planos de profundidade) ---------- */
+.px-bits {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 900px;
+}
+.px-bits i {
+  position: absolute;
+  width: var(--z, 6px);
+  height: var(--z, 6px);
+  background: var(--c, var(--acid));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c, var(--acid)) 72%, transparent);
+  opacity: var(--op, .72);
+  filter: blur(var(--bl, 0px));
+  animation: px-blink var(--d, 2.2s) steps(2) infinite;
+  animation-delay: var(--dl, 0s);
+  animation-play-state: paused;
+}
+.is-px-live > .px-bits i,
+.display-layout.is-px-live > .px-bits i {
+  animation-play-state: running;
+}
+@keyframes px-blink {
+  50% { opacity: .14; transform: scale(.84); }
+}
+
+/* ---------- Camadas canvas de varredura e partículas 3D fluorescentes ---------- */
+.px-sweep-host {
+  position: relative;
+}
+.px-sweep-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: inherit;
+}
+.px-spark-stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* ---------- Faixas animadas de pixels entre seções (com piso em perspectiva 3D) ---------- */
+.px-seam {
+  position: relative;
+  height: clamp(32px, 4vw, 48px);
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  perspective: 420px;
+  background:
+    linear-gradient(90deg, transparent, rgb(255 255 255 / .045) 50%, transparent),
+    var(--seam-bg, #0d0a12);
+  border-block: 1px solid var(--seam-line, rgb(181 167 240 / .26));
+  box-shadow:
+    inset 0 8px 18px rgb(0 0 0 / .62),
+    inset 0 -8px 18px rgb(0 0 0 / .62);
+}
+.px-seam::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10% 0;
+  background:
+    repeating-linear-gradient(90deg, var(--seam-grid, rgb(255 255 255 / .08)) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(0deg, var(--seam-grid, rgb(255 255 255 / .08)) 0 1px, transparent 1px 12px);
+  transform: rotateX(58deg);
+  transform-origin: 50% 100%;
+  opacity: .75;
+  pointer-events: none;
+}
+.px-seam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(64% 130% at 50% 50%, var(--seam-glow, rgb(192 239 81 / .15)), transparent 72%);
+  pointer-events: none;
+}
+.px-seam[data-palette="arcade"] {
+  --seam-bg: #0c0914;
+  --seam-line: rgb(181 167 240 / .3);
+  --seam-grid: rgb(181 167 240 / .16);
+  --seam-glow: rgb(192 239 81 / .16);
+}
+.px-seam[data-palette="expositor"] {
+  --seam-bg: #110a07;
+  --seam-line: rgb(233 106 47 / .42);
+  --seam-grid: rgb(233 106 47 / .18);
+  --seam-glow: rgb(233 106 47 / .2);
+}
+.px-seam[data-palette="agua"] {
+  --seam-bg: #0d1624;
+  --seam-line: rgb(66 195 246 / .34);
+  --seam-grid: rgb(66 195 246 / .17);
+  --seam-glow: rgb(66 195 246 / .18);
+}
+.px-seam canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* ---------- Profundidade 3D e iluminação própria por item ---------- */
+.specimens,
+.shelf-row,
+.display-films,
+.player-films,
+.cover-stage {
+  perspective: 1100px;
+}
+
+.cover-stage .cover-piece,
+.player-film,
+.specimen,
+.shelf-item,
+.display-film,
+.lookbook,
+.world-print {
+  position: relative;
+}
+
+/* Cartões do Mostruário (.specimen): profundidade real em Z + cor única de cada chaveiro */
+.specimen {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --sx: 0px;
+  --sy: 12px;
+  --item-accent: var(--acid);
+  --item-accent2: var(--violet);
+  --item-glow: rgb(192 239 81 / .38);
+  transform-style: preserve-3d;
+  overflow: visible;
+  transition: transform .42s var(--ease-out), box-shadow .35s var(--ease-out);
+  will-change: transform;
+}
+.specimen::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--item-accent) 26%, transparent) 0%, color-mix(in srgb, var(--item-accent2) 10%, transparent) 44%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(4px);
+  transition: opacity .26s ease;
+  z-index: 0;
+}
+.specimen:is(:hover, :focus-visible, .is-tilting) {
+  transform: perspective(860px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+  box-shadow:
+    0 22px 38px rgb(0 0 0 / .56),
+    0 0 28px -6px var(--item-glow);
+}
+.specimen:is(:hover, :focus-visible, .is-tilting)::after {
+  opacity: 1;
+}
+.specimen:is(:hover, :focus-visible, .is-tilting)::before {
+  border-color: var(--item-accent);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--item-accent) 28%, transparent);
+}
+.specimen .px-sweep-cv {
+  border-radius: 22px;
+  overflow: hidden;
+  transform: translateZ(16px);
+}
+.specimen img {
+  z-index: 2;
+  transform-style: preserve-3d;
+  transition: transform .36s var(--ease-out), filter .3s ease;
+}
+.specimen:is(:hover, :focus-visible, .is-tilting) img {
+  transform: translate3d(calc(var(--sx) * -.45), -7px, 34px) scale(1.06);
+  filter:
+    drop-shadow(var(--sx) var(--sy) 14px rgb(0 0 0 / .68))
+    drop-shadow(0 0 14px var(--item-glow));
+}
+.specimen span {
+  z-index: 4;
+  transform: translate(-50%, 50%) translateZ(42px);
+  transition: color .2s ease, text-shadow .25s ease, transform .35s var(--ease-out);
+}
+.specimen:is(:hover, :focus-visible, .is-tilting) span {
+  color: var(--item-accent);
+  text-shadow: 0 2px 14px var(--item-glow);
+  transform: translate(-50%, 50%) translateZ(48px);
+}
+.specimen[aria-current="true"]::before {
+  border-color: var(--item-accent);
+}
+
+/* Prateleira (#prateleira .shelf-item): profundidade 3D e aura na cor do personagem */
+.shelf-item {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --item-accent: var(--orange);
+  --item-glow: rgb(255 151 103 / .4);
+  transform-style: preserve-3d;
+  transition: transform .42s var(--ease-out), box-shadow .32s var(--ease-out);
+  will-change: transform;
+}
+.shelf-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--item-accent) 30%, transparent), transparent 68%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  z-index: 1;
+}
+.shelf-item:is(:hover, :focus-visible, .is-tilting) {
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-8px);
+}
+.shelf-item:is(:hover, :focus-visible, .is-tilting)::after {
+  opacity: 1;
+}
+.shelf-item img {
+  position: relative;
+  z-index: 2;
+  transition: transform .36s var(--ease-out), filter .3s ease;
+}
+.shelf-item:is(:hover, :focus-visible, .is-tilting) img {
+  transform: translateZ(26px) scale(1.04);
+  filter: drop-shadow(0 14px 18px rgb(0 0 0 / .72)) drop-shadow(0 0 16px var(--item-glow));
+}
+
+/* Cartão em destaque na Capa (.cover-stage .cover-piece): profundidade e aura da peça ativa */
+.cover-stage .cover-piece {
+  --rx: 0deg;
+  --ry: 0deg;
+  --item-accent: var(--violet);
+  --item-glow: rgb(181 167 240 / .45);
+  transform-style: preserve-3d;
+  transition: transform .45s var(--ease-out), box-shadow .38s var(--ease-out);
+  box-shadow: 5px 6px 0 var(--item-accent), 0 18px 36px rgb(0 0 0 / .48);
+}
+.cover-stage .cover-piece:is(:hover, .is-tilting) {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
+  box-shadow: 8px 10px 0 var(--item-accent), 0 24px 48px rgb(0 0 0 / .58), 0 0 28px var(--item-glow);
+}
+.cover-stage .cover-piece .spot img {
+  transition: transform .42s var(--ease-out), filter .36s ease;
+}
+.cover-stage .cover-piece:is(:hover, .is-tilting) .spot img {
+  transform: translate(-50%, -50%) rotate(8deg) translateZ(28px) scale(1.05);
+  filter: drop-shadow(10px 16px 14px rgb(0 0 0 / .36)) drop-shadow(0 0 16px var(--item-glow));
+}
+.cover-stage .cover-piece .px-sweep-cv {
+  border-radius: 16px;
+  overflow: hidden;
+  transform: translateZ(20px);
+}
+
+/* Expositor View Display (#expositor): quadros de vista com profundidade 3D + brilho da peça */
+.display-board {
+  --item-accent: #e96a2f;
+  --item-accent2: #ffbe4d;
+  --item-glow: rgb(233 106 47 / .38);
+}
+.display-layout {
+  box-shadow:
+    0 30px 80px rgb(0 0 0 / .7),
+    0 0 56px -18px var(--item-glow);
+  transition: box-shadow .55s ease, opacity .75s var(--ease-out), transform .85s var(--ease-out);
+}
+.display-main-frame::before {
+  content: "";
+  position: absolute;
+  inset: 8% 10% 16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--item-accent) 26%, transparent), color-mix(in srgb, var(--item-accent2) 10%, transparent) 48%, transparent 72%);
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 0;
+  transition: background .55s ease;
+}
+.display-pedestal {
+  box-shadow:
+    inset 0 2px 10px color-mix(in srgb, var(--item-accent2) 34%, transparent),
+    0 12px 0 -4px #1d1917,
+    0 14px 0 -3px color-mix(in srgb, var(--item-accent) 48%, transparent),
+    0 26px 40px rgb(0 0 0 / .88),
+    0 0 32px -6px var(--item-glow);
+}
+.display-film {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  --ty: 0px;
+  transform-style: preserve-3d;
+  transform: perspective(760px) translateY(var(--ty)) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    opacity .56s var(--ease-out) var(--fd, 0ms),
+    transform .36s var(--ease-out),
+    border-color .22s ease,
+    box-shadow .28s ease;
+}
+.display-film:nth-child(even) {
+  --ty: var(--stagger);
+}
+.display-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, var(--item-accent) 30%, transparent), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity .22s ease;
+}
+.display-film:is(:hover, :focus-visible, .is-active, .is-tilting) {
+  border-color: var(--item-accent2);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--item-accent2) 60%, transparent),
+    0 18px 34px rgb(0 0 0 / .62),
+    0 0 24px -6px var(--item-glow);
+  z-index: 2;
+}
+.display-film:is(:hover, :focus-visible, .is-tilting)::after {
+  opacity: 1;
+}
+.display-film figcaption {
+  z-index: 6;
+  transform: translateZ(18px);
+}
+.display-film:is(:hover, :focus-visible, .is-active) figcaption {
+  background: var(--item-accent);
+  color: #fffaf5;
+}
+
+/* Cartões Player Film (.player-film) com inclinação 3D + brilho especular */
+.player-film {
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform .42s var(--ease-out), box-shadow .42s var(--ease-out);
+}
+.player-film:is(:hover, :focus-visible, .is-tilting) {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-5px);
+  box-shadow: 0 24px 48px rgb(0 0 0 / .5);
+}
+
+/* Botões CTA com reflexo diagonal animado */
+.cta,
+.look-link,
+.group-order {
+  position: relative;
+  overflow: hidden;
+  transition: transform .32s var(--ease-out), background-color .22s ease, color .22s ease, box-shadow .32s var(--ease-out);
+}
+.cta::after,
+.look-link::after,
+.group-order::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 15%, rgb(255 255 255 / .42) 50%, transparent 85%);
+  transform: skewX(-18deg);
+  transition: left .75s var(--ease-out);
+  pointer-events: none;
+}
+.cta:hover::after,
+.look-link:hover::after,
+.group-order:hover::after {
+  left: 145%;
+}
+.cta:hover,
+.look-link:hover,
+.group-order:hover {
+  transform: translateY(-2px);
+}
+.cover-copy .kicker::before {
+  animation: px-dot-pulse 2.4s var(--ease-out) infinite;
+}
+@keyframes px-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(192 239 81 / .45); }
+  55% { box-shadow: 0 0 0 7px rgb(192 239 81 / 0); }
+}
+
+/* Troca suave do nome no expositor quando muda o chaveiro */
+@keyframes px-tag-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(.97); }
+  100% { opacity: 1; transform: none; }
+}
+.is-tag-pop {
+  animation: px-tag-pop .42s var(--ease-out) both;
+}
+
+/* ---------- Sistema de animações de textos e seções (ativo só com js-anim) ---------- */
+html.js-anim .anim-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: .08em;
+  margin-bottom: -.08em;
+}
+html.js-anim .anim-word {
+  display: inline-block;
+  transform: translateY(112%);
+  opacity: 0;
+  transition:
+    transform .78s var(--ease-out) var(--wd, 0ms),
+    opacity .52s ease var(--wd, 0ms);
+  will-change: transform, opacity;
+}
+html.js-anim .is-in .anim-word,
+html.js-anim .anim-in .anim-word {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Blocos de seção, subtítulos, listas e quadros com entrada em profundidade */
+html.js-anim [data-anim] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition:
+    opacity .68s var(--ease-out) var(--ad, 0ms),
+    transform .82s var(--ease-out) var(--ad, 0ms);
+  will-change: transform, opacity;
+}
+html.js-anim [data-anim="scale"] {
+  transform: perspective(1000px) translate3d(0, 24px, -45px) scale(.96);
+}
+html.js-anim [data-anim="left"] {
+  transform: translate3d(-26px, 0, 0);
+}
+html.js-anim [data-anim="right"] {
+  transform: translate3d(26px, 0, 0);
+}
+html.js-anim [data-anim].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Entrada escalonada dos cartões do Mostruário com profundidade */
+@keyframes px-card-in {
+  from {
+    opacity: 0;
+    transform: perspective(860px) translate3d(0, 22px, -36px) rotateX(10deg) scale(.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+html.js-anim .specimen.is-wave-in {
+  animation: px-card-in .54s var(--ease-out) var(--cd, 0ms) both;
+}
+
+/* Entrada dos 6 quadros do expositor (preserva o deslocamento --ty das colunas pares!) */
+html.js-anim .display-film {
+  opacity: 0;
+}
+html.js-anim .display-layout.is-in .display-film {
+  opacity: 1;
+}
+
+/* Destaque da borda do expositor quando entra em tela */
+html.js-anim .display-layout {
+  opacity: 0;
+  transform: perspective(1100px) translate3d(0, 32px, -40px) rotateX(3deg);
+}
+html.js-anim .display-layout.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Faixa de etapas do Ateliê com micro-elevação */
+.craft-steps li {
+  transition: border-color .28s ease, transform .38s var(--ease-out), opacity .65s var(--ease-out);
+}
+.craft-steps li:hover {
+  border-color: var(--ink);
+}
+.craft-steps li:hover .craft-icon {
+  transform: scale(1.08) rotate(-3deg);
+}
+.craft-icon {
+  transition: transform .36s var(--ease-out);
+}
+
+/* Perguntas frequentes com transição suave */
+.questions summary {
+  transition: color .2s ease, padding-left .28s var(--ease-out);
+}
+.questions summary:hover {
+  color: var(--acid);
+  padding-left: 6px;
+}
+.questions details[open] p {
+  animation: px-faq-open .36s var(--ease-out) both;
+}
+@keyframes px-faq-open {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Acessibilidade: reduz movimento completamente ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .px-bits i,
+  .cover-copy .kicker::before,
+  .is-tag-pop,
+  .specimen.is-wave-in,
+  .questions details[open] p {
+    animation: none !important;
+  }
+  .px-seam canvas,
+  .px-spark-stage,
+  .px-sweep-cv {
+    display: none !important;
+  }
+  html.js-anim .anim-word,
+  html.js-anim [data-anim],
+  html.js-anim .display-layout,
+  html.js-anim .display-film,
+  .specimen,
+  .shelf-item,
+  .cover-stage .cover-piece,
+  .player-film {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .display-film:nth-child(even) {
+    transform: translateY(var(--stagger)) !important;
+  }
+}

@@ -1,14 +1,58 @@
 "use strict";
 
+const viewerScripts = new Map();
+function loadViewerScript(path) {
+  const url = new URL(path, document.baseURI).href;
+  if (!viewerScripts.has(url)) {
+    viewerScripts.set(url, new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = url;
+      script.onload = resolve;
+      script.onerror = () => {
+        viewerScripts.delete(url);
+        script.remove();
+        reject(new Error(url));
+      };
+      document.head.append(script);
+    }));
+  }
+  return viewerScripts.get(url);
+}
+
 const keychainViewer = (() => {
   const viewer = document.querySelector("#keychain-viewer");
   const poster = document.querySelector("#display-poster");
   const stage = viewer.parentElement;
-  const scripts = new Map();
   let version = 0;
   let objectUrl;
   let motionAllowed = false;
   let manipulated = false;
+  let frame = null;
+  const originalOrbit = viewer.getAttribute("camera-orbit");
+
+  let distanceCache = null;
+
+  function frameModel() {
+    if (!frame || manipulated || !stage.clientWidth || !stage.clientHeight) return;
+    const [width, height, depth] = frame.dimensoes;
+    const aspect = stage.clientWidth / stage.clientHeight;
+    // Allow room for the chain and the 14° initial turn in a 30° vertical field of view.
+    const halfHeight = Math.max(height + depth * .13, (width + depth * .25) / aspect) / 2;
+    const distance = halfHeight / (Math.tan(Math.PI / 12) * .90) + (depth + width * .25 + height * .13) / 2;
+    distanceCache = distance;
+    viewer.setAttribute("camera-target", frame.centro.map(value => value + "m").join(" "));
+    viewer.setAttribute("field-of-view", "30deg");
+    viewer.setAttribute("max-camera-orbit", "auto auto " + distance * 2 + "m");
+    viewer.setAttribute("camera-orbit", "14deg 83deg " + distance + "m");
+  }
+  if ("ResizeObserver" in window) new ResizeObserver(frameModel).observe(stage);
+
+  function setAngle(azimuth, polar) {
+    manipulated = true;
+    updateRotation();
+    const radius = distanceCache ? distanceCache + "m" : "104%";
+    viewer.setAttribute("camera-orbit", azimuth + "deg " + polar + "deg " + radius);
+  }
 
   function updateRotation() {
     viewer.toggleAttribute("auto-rotate", motionAllowed && !manipulated);
@@ -21,25 +65,11 @@ const keychainViewer = (() => {
     }, {passive: true});
   }
 
-  function loadScript(path) {
-    if (!scripts.has(path)) {
-      scripts.set(path, new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = path;
-        script.onload = resolve;
-        script.onerror = () => {
-          scripts.delete(path);
-          script.remove();
-          reject(new Error(path));
-        };
-        document.head.append(script);
-      }));
-    }
-    return scripts.get(path);
-  }
-
   viewer.addEventListener("load", () => {
-    if (viewer.loaded && viewer.hasAttribute("src")) stage.dataset.ready = "true";
+    if (viewer.loaded && viewer.hasAttribute("src")) {
+      if (!manipulated) viewer.jumpCameraToGoal();
+      stage.dataset.ready = "true";
+    }
   });
   viewer.addEventListener("error", () => { stage.dataset.ready = "false"; });
 
@@ -50,16 +80,26 @@ const keychainViewer = (() => {
     updateRotation();
     stage.dataset.ready = "false";
     viewer.removeAttribute("src");
+    frame = product.frame;
+    distanceCache = null;
+    if (frame) frameModel();
+    else {
+      viewer.removeAttribute("camera-target");
+      viewer.removeAttribute("field-of-view");
+      viewer.removeAttribute("max-camera-orbit");
+      viewer.setAttribute("camera-orbit", originalOrbit);
+    }
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = undefined;
-    poster.src = "assets/3d/filmes/" + id + "/giro.webp";
+    poster.src = product.image;
+    poster.alt = product.alt;
     viewer.alt = product.name + " em 3D";
     try {
-      await loadScript("assets/vendor/model-viewer-classic.min.js");
+      await loadViewerScript("assets/vendor/model-viewer-classic.min.js");
       if (request !== version) return;
-      let src = "assets/3d/" + id + ".glb";
-      if (location.protocol === "file:") {
-        await loadScript("assets/3d/offline.js");
+      let src = product.model;
+      if (location.protocol === "file:" && !product.layered) {
+        await loadViewerScript("assets/3d/offline.js");
         if (request !== version) return;
         const bytes = Uint8Array.from(atob(window.localKeychainModels[id]), c => c.charCodeAt(0));
         const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
@@ -73,5 +113,5 @@ const keychainViewer = (() => {
       if (request === version) stage.dataset.ready = "false";
     }
   }
-  return { select, animate(enabled) { motionAllowed = enabled; updateRotation(); } };
+  return { select, setAngle, animate(enabled) { motionAllowed = enabled; updateRotation(); } };
 })();

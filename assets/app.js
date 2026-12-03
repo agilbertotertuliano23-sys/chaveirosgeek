@@ -7,16 +7,22 @@ const descriptions = {
 };
 const products = new Map();
 for (const link of document.querySelectorAll("[data-product]")) {
-  const card = link.closest("article");
   const img = link.querySelector("img");
+  const model = link.dataset.model;
+  const filmDir = "assets/3d/filmes/" + link.dataset.product + "/";
+  const shots = Object.fromEntries(["frente", "direita", "esquerda", "verso", "topo", "base"].map(shot =>
+        [shot, { video: filmDir + shot + ".mp4", poster: filmDir + shot + ".webp" }]));
   products.set(link.dataset.product, {
     id: link.dataset.product,
-    name: link.dataset.name || card.querySelector("h3").textContent,
-    image: img.getAttribute("src"),
+    name: link.dataset.name,
+    image: link.dataset.image,
     alt: img.alt,
-    color: card ? (getComputedStyle(card).getPropertyValue("--stage").trim() || getComputedStyle(card).backgroundColor) : "#000",
-    family: card?.dataset.family,
-    pixel: link.classList.contains("pixel-model")
+    model: model || "assets/3d/" + link.dataset.product + ".glb",
+    layered: Boolean(model),
+    frame: link.dataset.frame ? JSON.parse(link.dataset.frame) : null,
+    shots,
+    family: link.dataset.family,
+    pixel: link.dataset.family === "Pixel Club"
   });
 }
 
@@ -58,8 +64,15 @@ function refresh() {
     const image = new Image();
     image.src = item.image;
     image.alt = "";
-    const label = document.createElement("strong");
+    const label = document.createElement("a");
+    label.href = "#" + id;
     label.textContent = item.name;
+    label.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      favorites.close();
+      selectProduct(id);
+    });
     const remove = document.createElement("button");
     remove.textContent = "Remover";
     remove.setAttribute("aria-label", "Remover " + item.name + " dos favoritos");
@@ -109,22 +122,23 @@ function showProduct(id) {
   } else {
     download.removeAttribute("href");
   }
-  detail.style.setProperty("--card", product.color);
   document.querySelector("#detail-name").textContent = product.name;
-  document.querySelector("#detail-desc").textContent = descriptions[id] || (product.family ? product.alt : product.alt + ", em contas de fusão com argola metálica.");
+  document.querySelector("#download-model").href = product.model;
+  document.querySelector("#detail-desc").textContent = descriptions[id] || window.keychainBios?.get(id) || (product.family ? product.alt : product.alt + ", em contas de fusão com argola metálica.");
   refresh();
   detail.showModal();
 }
 
-for (const link of document.querySelectorAll("[data-product]")) {
+for (const link of document.querySelectorAll("[data-product], a.scene-product")) {
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    selectProduct(link.dataset.product);
+    selectProduct(link.dataset.product || link.hash.slice(1));
   });
 }
 toggle.addEventListener("click", () => setSaved(selected, !saved.has(selected)));
-document.querySelector("#look-ghost").addEventListener("click", () => selectProduct("ghost-byte"));
+document.querySelector("#open-detail")?.addEventListener("click", () => showProduct(selected));
+document.querySelector("#look-ghost")?.addEventListener("click", () => selectProduct("ghost-byte"));
 const favoriteDetails = document.querySelector("#favorite-details");
 favoriteDetails.addEventListener("click", () => {
   favorites.close();
@@ -152,7 +166,7 @@ window.addEventListener("storage", event => {
 });
 const initialProduct = location.hash.slice(1);
 if (products.has(initialProduct)) selectProduct(initialProduct);
-else selectProduct("controle", false);
+else selectProduct("raposa", false);
 window.addEventListener("hashchange", () => {
   const id = location.hash.slice(1);
   if (products.has(id)) selectProduct(id);

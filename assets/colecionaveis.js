@@ -2,49 +2,29 @@
 
 (() => {
   const grid = document.querySelector("#drop-grid");
-  const editorial = grid.querySelector(".drop-editorial");
-  const expand = document.querySelector("#drop-toggle");
-  const featured = [
-    "panda", "robo", "visitante", "astronauta", "raposa", "fantasma", "controle", "dragao",
-    "gato", "cogumelo", "aventureiro", "fones", "guaxinim", "pocao", "guardiao", "estrela", "guitarra", "gema"
-  ];
-  const lineup = [...new Set([...featured, ...products.keys()])];
-  const extra = [];
-
-  function portrait(id) {
-    return "assets/retratos/" + id + ".webp";
-  }
-
-  for (const [index, id] of lineup.entries()) {
-    const product = products.get(id);
-    const link = document.createElement("a");
-    link.className = "drop-cell";
-    link.href = "#" + id;
-    link.dataset.exhibit = id;
-    link.setAttribute("aria-label", "Ver " + product.name + " em 3D");
-    const img = new Image();
-    img.src = portrait(id);
-    img.alt = "";
-    img.loading = "lazy";
-    img.decoding = "async";
-    const label = document.createElement("span");
-    label.textContent = product.name;
-    link.append(img, label);
-    if (index < 10) grid.insertBefore(link, editorial);
-    else grid.append(link);
-    if (index >= featured.length) {
-      link.hidden = true;
-      extra.push(link);
+  const entries = [...grid.querySelectorAll("[data-product]")];
+  const filter = document.querySelector("#category-select");
+  const count = document.querySelector("#catalog-count");
+  const categories = new Map([...filter.options].map(option => [option.value, []]));
+  for (const card of entries) {
+    for (const category of card.dataset.categories.split("|")) {
+      categories.get(category).push(card);
     }
   }
-  document.querySelector("#drop-total").textContent = products.size;
-  expand.addEventListener("click", () => {
-    const open = expand.getAttribute("aria-expanded") !== "true";
-    extra.forEach(link => { link.hidden = !open; });
-    expand.setAttribute("aria-expanded", String(open));
-    expand.textContent = open ? "Recolher mostruário" : "Ver os " + products.size + " modelos";
-    if (open) extra[0]?.focus({preventScroll: true});
-  });
+
+  function renderCatalog() {
+    const cards = categories.get(filter.value);
+    const selectedId = document.querySelector("#expositor").product?.id;
+    for (const card of cards) {
+      card.hidden = false;
+      if (card.dataset.product === selectedId) card.setAttribute("aria-current", "true");
+      else card.removeAttribute("aria-current");
+    }
+    grid.replaceChildren(...cards);
+    count.textContent = cards.length + (cards.length === 1 ? " modelo" : " modelos");
+  }
+  filter.addEventListener("change", renderCatalog);
+  renderCatalog();
 
   const bios = new Map([
     ["raposa", "O gorro azul cai sobre as orelhas, e a ponta branca da cauda aparece ao lado da jaqueta. As contas laranja dão à raposa sua silhueta de fliperama."],
@@ -59,26 +39,82 @@
     ["aventureiro", "O pompom vermelho arremata o gorro azul. O casaco cor de ferrugem e as botas escuras formam o uniforme de inverno do aventureiro."]
   ]);
   window.keychainBios = bios;
+
+  const palettes = new Map([
+    ["raposa", ["#f06c1f", "#1e63bf", "#f5eee3", "#1d2638"]],
+    ["panda", ["#f3f2ed", "#d89c28", "#202126", "#7a5320"]],
+    ["guaxinim", ["#439457", "#c6a56e", "#767b87", "#23252d"]],
+    ["astronauta", ["#3db4f2", "#eef1f8", "#8d7ae6", "#23253b"]],
+    ["visitante", ["#7ce8b4", "#703784", "#f5f6fb", "#251c38"]],
+    ["robo", ["#f08422", "#35d4e0", "#b6bcc8", "#232229"]],
+    ["dragao", ["#4eb85c", "#a7df7c", "#f3dfb1", "#203324"]],
+    ["gato", ["#6c47c2", "#f6cb46", "#2d2a3d", "#e4e3f2"]],
+    ["guardiao", ["#e24e3b", "#61a84f", "#f6ebd4", "#473226"]],
+    ["aventureiro", ["#266fc4", "#d94a38", "#b95628", "#22242d"]]
+  ]);
+
   const ids = [...bios.keys()];
   const rail = document.querySelector(".roster-rail");
   const portraitImage = document.querySelector("#roster-image");
   const name = document.querySelector("#roster-name");
   const family = document.querySelector("#roster-family");
-  const description = document.querySelector("#roster-description");
   const open = document.querySelector("#roster-open");
+  const codeEl = document.querySelector("#roster-code");
+  const indexEl = document.querySelector("#roster-index");
+  const searchIdEl = document.querySelector("#roster-search-id");
+  const stampMetaEl = document.querySelector("#roster-stamp-meta");
+  const traitsEl = document.querySelector("#roster-traits");
+  const swatchesEl = document.querySelector("#roster-swatches");
+  const favBtn = document.querySelector("#roster-fav");
+  const downloadLink = document.querySelector("#roster-download");
+  const saveAllBtn = document.querySelector("#roster-save-all");
+  const bagBtn = document.querySelector("#roster-bag-btn");
+  const bagCountEl = document.querySelector("#roster-bag-count");
+  const jump3dBtn = document.querySelector("#roster-jump-3d");
+  const globalCount = document.querySelector("#count");
+  const openFavoritesBtn = document.querySelector("#open-favorites");
+
   let current = 0;
+
+  function serialOf(index) {
+    return String(index + 1).padStart(4, "0");
+  }
+
+  function syncFavoriteUI() {
+    if (typeof saved === "undefined") return;
+    const id = ids[current];
+    const isSaved = saved.has(id);
+    if (favBtn) {
+      favBtn.setAttribute("aria-pressed", String(isSaved));
+      favBtn.textContent = isSaved ? "SALVO NOS FAVORITOS ✓" : "SALVAR NOS FAVORITOS";
+    }
+    if (bagCountEl) {
+      bagCountEl.textContent = String(saved.size);
+      bagCountEl.hidden = saved.size === 0;
+    }
+    if (saveAllBtn) {
+      const allSaved = ids.every(item => saved.has(item));
+      saveAllBtn.textContent = allSaved ? "✓ TODOS NOS FAVORITOS" : "+ SALVAR TODOS";
+    }
+  }
+
   const cards = ids.map((id, index) => {
+    const product = products.get(id);
     const button = document.createElement("button");
     button.type = "button";
     button.className = "roster-card";
-    button.setAttribute("aria-controls", "roster-image roster-name roster-description");
+    button.title = product.name;
+    button.setAttribute("aria-controls", "roster-image roster-name roster-code");
+    button.setAttribute("aria-label", product.name);
     const img = new Image();
     img.alt = "";
-    img.loading = "lazy";
-    img.src = portrait(id);
-    const label = document.createElement("span");
-    label.textContent = products.get(id).name;
-    button.append(img, label);
+    img.loading = index < 4 ? "eager" : "lazy";
+    img.src = "assets/palco/card/" + id + ".webp";
+    const idTag = document.createElement("span");
+    idTag.className = "roster-card-id";
+    idTag.setAttribute("aria-hidden", "true");
+    idTag.textContent = "#" + serialOf(index);
+    button.append(img, idTag);
     button.addEventListener("click", () => choose(index));
     button.addEventListener("focus", () => choose(index));
     button.addEventListener("pointerenter", event => {
@@ -92,20 +128,62 @@
     current = (index + ids.length) % ids.length;
     const id = ids[current];
     const product = products.get(id);
-    portraitImage.src = portrait(id);
+    const serial = serialOf(current);
+    const familyLabel = product.family || "Pixel Club";
+
+    portraitImage.src = "assets/palco/destaque/" + id + ".webp";
     portraitImage.alt = product.alt;
     name.textContent = product.name;
-    family.textContent = product.family || "Pixel Club";
-    description.textContent = bios.get(id);
-    open.dataset.exhibit = id;
+    family.textContent = familyLabel.toUpperCase();
+    open.setAttribute("aria-label", "Ver " + product.name + " em 3D");
     open.href = "#" + id;
+
+    if (codeEl) codeEl.textContent = "CG" + (current + 1);
+    if (indexEl) indexEl.textContent = serial;
+    if (searchIdEl) searchIdEl.textContent = "#" + serial;
+    if (stampMetaEl) stampMetaEl.textContent = "#" + serial + " · COLEÇÃO ARCADE";
+
+    if (traitsEl) {
+      const traitItems = [
+        familyLabel.toUpperCase(),
+        id.toUpperCase(),
+        "CONTAS 3D",
+        "CAMADA ÚNICA",
+        "ARGOLA INOX",
+        "FEITO À MÃO"
+      ];
+      traitsEl.replaceChildren(...traitItems.map(text => {
+        const li = document.createElement("li");
+        li.textContent = text;
+        return li;
+      }));
+    }
+
+    if (swatchesEl) {
+      const colors = palettes.get(id) || ["#ffffff", "#72ffe0", "#7c6bf8", "#161248"];
+      swatchesEl.replaceChildren(...colors.map(color => {
+        const swatch = document.createElement("span");
+        swatch.style.background = color;
+        return swatch;
+      }));
+    }
+
+    if (downloadLink) {
+      downloadLink.href = product.model;
+      downloadLink.download = id + ".glb";
+      downloadLink.setAttribute("aria-label", "Baixar modelo 3D de " + product.name);
+    }
+
     cards.forEach((button, i) => button.setAttribute("aria-pressed", String(current === i)));
+    syncFavoriteUI();
+
     if (reveal) {
       const selected = cards[current];
       const left = selected.offsetLeft - (rail.clientWidth - selected.offsetWidth) / 2;
-      rail.scrollTo({left, behavior: "instant"});
+      rail.scrollTo({left, behavior: "smooth"});
     }
   }
+
   for (const button of document.querySelectorAll("[data-roster-step]")) {
     button.addEventListener("click", () => choose(current + Number(button.dataset.rosterStep), true));
   }
@@ -116,14 +194,42 @@
     choose(steps[event.key], true);
     cards[current].focus({preventScroll: true});
   });
-  choose(0);
 
-  for (const section of [grid, document.querySelector("#fichas")]) {
-    section.addEventListener("click", event => {
-      const link = event.target.closest("a[data-exhibit]");
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      selectProduct(link.dataset.exhibit);
+  open.addEventListener("click", event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    selectProduct(ids[current]);
+  });
+
+  if (jump3dBtn) {
+    jump3dBtn.addEventListener("click", () => selectProduct(ids[current]));
+  }
+
+  if (favBtn) {
+    favBtn.addEventListener("click", () => {
+      if (typeof setSaved !== "function" || typeof saved === "undefined") return;
+      const id = ids[current];
+      setSaved(id, !saved.has(id));
+      syncFavoriteUI();
     });
   }
+
+  if (saveAllBtn) {
+    saveAllBtn.addEventListener("click", () => {
+      if (typeof setSaved !== "function" || typeof saved === "undefined") return;
+      const allSaved = ids.every(item => saved.has(item));
+      for (const id of ids) setSaved(id, !allSaved);
+      syncFavoriteUI();
+    });
+  }
+
+  if (bagBtn && openFavoritesBtn) {
+    bagBtn.addEventListener("click", () => openFavoritesBtn.click());
+  }
+
+  if (globalCount) {
+    new MutationObserver(syncFavoriteUI).observe(globalCount, {childList: true, characterData: true, subtree: true});
+  }
+
+  choose(0);
 })();

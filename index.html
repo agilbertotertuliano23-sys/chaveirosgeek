@@ -9,25 +9,34 @@
   <meta name="description" content="Conheça os chaveiros da coleção Arcade e salve os seus modelos favoritos.">
   <title>Chaveiros Geek · Coleção Arcade</title>
   <link rel="icon" href="assets/ghost.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css?v=1130c">
-  <link rel="stylesheet" href="assets/personagens.css?v=1130c">
-  <link rel="stylesheet" href="assets/expositor.css?v=1130c">
-  <link rel="stylesheet" href="assets/colecionaveis.css?v=1130c">
-  <link rel="stylesheet" href="assets/info.css?v=1130c">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
-  <link rel="stylesheet" href="assets/pixel-ui.css?v=1130c">
-  <link rel="stylesheet" href="assets/divertido.css?v=1130c">
-  <link rel="stylesheet" href="assets/polish.css?v=1130c">
-  <script src="assets/visor-3d.js?v=1130c" defer></script>
-  <script src="assets/expositor.js?v=1130c" defer></script>
-  <script src="assets/personagens.js?v=1130c" defer></script>
-  <script src="assets/app.js?v=1130c" defer></script>
-  <script src="assets/colecionaveis.js?v=1130c" defer></script>
-  <script src="assets/info.js?v=1130c" defer></script>
-  <script src="assets/expositor-preco.js?v=1130c" defer></script>
-  <script src="assets/pixel-ui.js?v=1130c" defer></script>
+  <link rel="stylesheet" href="assets/atelier.css?v=viewdisplay1">
+  <link rel="stylesheet" href="assets/cenas.css?v=6">
+  <link rel="stylesheet" href="assets/categorias.css?v=icones2">
+  <link rel="stylesheet" href="assets/videos-colecao.css?v=universos10">
+  <link rel="stylesheet" href="assets/prateleira.css?v=2">
+  <link rel="stylesheet" href="assets/cenas-produto.css?v=recortes">
+  <link rel="stylesheet" href="assets/efeitos-pixel.css?v=2">
+  <link rel="stylesheet" href="assets/atelier-dinamico.css?v=cards1">
+  <link rel="stylesheet" href="assets/palco-personagens.css?v=meebits1">
+  <link rel="stylesheet" href="assets/sessoes.css?v=arena2">
+  <link rel="stylesheet" href="assets/expositor-ficha.css?v=ficha2">
+  <link rel="stylesheet" href="assets/ritmo-secoes.css?v=9">
+  <script src="assets/selecao/catalogo.js?v=icones1" defer></script>
+  <script src="assets/mostruario-camadas.js?v=simples1" defer></script>
+  <script src="assets/visor-3d.js?v=viewdisplay1" defer></script>
+  <script src="assets/expositor.js?v=viewdisplay1" defer></script>
+  <script src="assets/app.js?v=viewdisplay2" defer></script>
+  <script src="assets/colecionaveis.js?v=meebits1" defer></script>
+  <script src="assets/capas-pixel.js?v=dl1" defer></script>
+  <script src="assets/brilho-pixel.js?v=icones2" defer></script>
+  <script src="assets/carrossel.js?v=icones2" defer></script>
+  <script src="assets/categorias.js?v=icones2" defer></script>
+  <script src="assets/info.js?v=1201" defer></script>
+  <script src="assets/expositor-preco.js?v=prancha2" defer></script>
+  <script src="assets/efeitos-pixel.js?v=cards1" defer></script>
+  <script src="assets/hero-jogos/reproducao.js?v=palco1" defer></script>
+  <script src="assets/sessoes.js?v=tabela1" defer></script>
+  <script src="assets/expositor-ficha.js?v=ficha1" defer></script>
 </head>
 <body>
   <a class="skip" href="#colecao">Pular para a coleção</a>
@@ -54,448 +63,460 @@
     <symbol id="i-star" viewBox="0 0 16 16"><path d="M7 1h2v3h1v2h5v2h-2v1h-1v2h1v3h-2v-1h-1v-1H6v1H5v1H3v-3h1V9H3V8H1V6h5V4h1z"/></symbol>
   </svg>
   <div class="wrap">
-    <header class="top">
-      <a class="brand chrome-brand" href="#inicio" aria-label="Chaveiros Geek, início"><span>Chaveiros</span><img src="assets/geek-cromado.webp" alt="" width="1000" height="248"></a>
-      <nav aria-label="Navegação principal"><a href="#colecao">Coleção</a><a href="#como-e-feito">Como é feito</a><a href="#precos">Preços</a><a href="#guia">Dúvidas</a></nav>
-      <button class="favorites" id="open-favorites"><svg class="icon"><use href="#heart"/></svg><span>Favoritos</span><b id="count">0</b></button>
+    <header class="top inset">
+      <a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a>
+      <nav aria-label="Navegação principal"><a href="#colecao">Mostruário</a><a href="#como-e-feito">Ateliê</a><a href="#precos">Preços</a><a href="#guia">Dúvidas</a></nav>
+      <button class="favorites" id="open-favorites"><svg class="icon"><use href="#heart"></use></svg><span>Favoritos</span><b id="count">0</b></button>
     </header>
     <main id="inicio">
-      <section class="hero hero-fun" aria-labelledby="hero-title">
-        <div class="fun-pixels" aria-hidden="true"><i style="--x:6%;--y:18%;--d:0s"></i><i style="--x:44%;--y:9%;--d:.6s"></i><i style="--x:52%;--y:78%;--d:1.2s"></i><i style="--x:91%;--y:14%;--d:.3s"></i><i style="--x:96%;--y:62%;--d:1.6s"></i><i style="--x:30%;--y:92%;--d:.9s"></i><i style="--x:70%;--y:46%;--d:2s" class="lime"></i><i style="--x:12%;--y:70%;--d:1.4s" class="lime"></i></div>
-        <div class="hero-copy">
-          <span class="fun-go" aria-hidden="true">GO!</span>
-          <span class="eyebrow hero-label"><span class="light"></span>Coleção Arcade</span>
-          <h1 id="hero-title">Nostalgia<br><em>de bolso.</em></h1>
-          <p>Chaveiros de pixel art montados conta por conta. Leve um pedaço do seu jogo favorito com você.</p>
-          <div class="hero-actions"><a class="cta" href="#mostruario">Explorar coleção <svg class="icon"><use href="#arrow"/></svg></a><a class="dark-button" href="#precos">Ver preços</a></div>
-        </div>
-        <div class="hero-stage">
-          <p class="fun-welcome" aria-hidden="true">Bem-vindo à<br><b>Coleção Arcade</b></p>
-          <video class="fun-video hero-controller" src="assets/divertido/controle.webm" poster="assets/divertido/controle-poster.webp" muted loop playsinline preload="auto" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
-          <img class="hero-items" src="assets/divertido/itens.webp" alt="" width="1100" height="651" aria-hidden="true">
-          <div class="hero-cards" aria-label="Personagens em destaque">
-            <a class="hero-card" href="#raposa" style="--r:-6deg"><img src="assets/retratos/raposa.webp" alt="" width="200" height="200"><span>Raposa</span></a>
-            <a class="hero-card" href="#panda" style="--r:4deg"><img src="assets/retratos/panda.webp" alt="" width="200" height="200"><span>Panda</span></a>
-            <a class="hero-card" href="#robo" style="--r:-3deg"><img src="assets/retratos/robo.webp" alt="" width="200" height="200"><span>Robô</span></a>
-          </div>
-        </div>
+      <section class="cinema-hero" id="fichas" aria-label="Dez universos de jogos">
+        <video id="hero-gameplay" src="assets/hero-jogos/dez-universos.mp4?v=palco1" poster="assets/hero-jogos/dez-universos.webp?v=palco1" width="854" height="480" muted loop playsinline controls preload="none" aria-label="Montagem de 24 segundos com dez universos de jogos, de FEZ a LEGO Batman"></video>
+        <div class="cinema-links"><div><output id="cinema-game" aria-live="off">FEZ</output><a href="#elenco">Escolher personagem ↓</a></div><a href="assets/hero-jogos/creditos.html">Créditos do vídeo</a></div>
       </section>
-      <div class="seals" role="region" aria-label="Diferenciais">
-        <div class="seals-track">
-          <ul>
-            <li><svg class="info-icon"><use href="#i-hand"/></svg>Feito à mão</li>
-            <li><svg class="info-icon"><use href="#i-bead"/></svg>Conta por conta</li>
-            <li><svg class="info-icon"><use href="#i-grid"/></svg>Pixel art de verdade</li>
-            <li><svg class="info-icon"><use href="#i-ring"/></svg>Argola de metal</li>
-            <li><svg class="info-icon"><use href="#i-palette"/></svg>Cores vivas</li>
-            <li><svg class="info-icon"><use href="#i-gift"/></svg>Presente geek</li>
-            <li><svg class="info-icon"><use href="#i-check"/></svg>Encomendas abertas</li>
-          </ul>
-          <ul aria-hidden="true">
-            <li><svg class="info-icon"><use href="#i-hand"/></svg>Feito à mão</li>
-            <li><svg class="info-icon"><use href="#i-bead"/></svg>Conta por conta</li>
-            <li><svg class="info-icon"><use href="#i-grid"/></svg>Pixel art de verdade</li>
-            <li><svg class="info-icon"><use href="#i-ring"/></svg>Argola de metal</li>
-            <li><svg class="info-icon"><use href="#i-palette"/></svg>Cores vivas</li>
-            <li><svg class="info-icon"><use href="#i-gift"/></svg>Presente geek</li>
-            <li><svg class="info-icon"><use href="#i-check"/></svg>Encomendas abertas</li>
-          </ul>
+      <section class="atelier-world inset" id="como-e-feito" aria-labelledby="craft-title">
+        <div class="atelier-decor" aria-hidden="true">
+          <i style="left:6%;top:5%;--sz:12px;--col:#c0ef51;--dur:4.4s"></i>
+          <i style="left:36%;top:8%;--sz:22px;--col:#ffffff;--dur:5.6s;--del:-1.2s"></i>
+          <i style="right:14%;top:6%;--sz:14px;--col:#b5a7f0;--dur:4.8s;--del:-2s"></i>
+          <i style="left:41%;top:31%;--sz:18px;--col:#ffffff;--dur:5.2s;--del:-.8s"></i>
+          <i class="is-spark" style="right:8%;top:36%;--sz:34px;--col:#c0ef51;--dur:4.1s"></i>
+          <i style="left:8%;top:55%;--sz:14px;--col:#ffffff;--dur:6s;--del:-1.7s"></i>
+          <i class="is-spark" style="left:46%;top:52%;--sz:28px;--col:#c0ef51;--dur:4.9s;--del:-2.2s"></i>
+          <i style="right:5%;top:64%;--sz:18px;--col:#8c4dff;--dur:5.5s;--del:-1.1s"></i>
+          <i style="left:38%;bottom:16%;--sz:20px;--col:#ffffff;--dur:4.6s;--del:-.5s"></i>
+          <i class="is-spark" style="right:18%;bottom:12%;--sz:32px;--col:#b5a7f0;--dur:5.2s;--del:-1.8s"></i>
         </div>
-      </div>
-      <section class="drop-poster" id="mostruario" aria-labelledby="drop-title">
-        <header class="drop-header"><h2 id="drop-title">Mostruário</h2><span>Chaveiros de contas</span></header>
-        <div class="drop-grid" id="drop-grid">
-          <div class="drop-editorial">
-            <img src="assets/geek-cromado.webp" alt="Geek" width="1000" height="248" loading="lazy">
-            <p>Uma coleção de <strong id="drop-total">38</strong> modelos. Escolha uma peça para ver o desenho, girar o chaveiro e olhar de perto cada conta.</p>
-          </div>
-        </div>
-        <button class="drop-toggle" type="button" id="drop-toggle" aria-expanded="false" aria-controls="drop-grid">Ver os 38 modelos</button>
-      </section>
-      <div class="product-registry" hidden>
-        <button type="button" class="pixel-model" data-product="fantasma" data-name="Fantasma" aria-label="Selecionar Fantasma" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/fantasma.webp" alt="Fantasma branco de língua vermelha" width="303" height="470" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="gema" data-name="Gema" aria-label="Selecionar Gema" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/gema.webp" alt="Gema oval verde-esmeralda" width="520" height="1000" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="aventureiro" data-name="Aventureiro" aria-label="Selecionar Aventureiro" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/aventureiro.webp" alt="Aventureiro de gorro azul e casaco marrom" width="517" height="1000" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="esfera" data-name="Esfera" aria-label="Selecionar Esfera" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/esfera.webp" alt="Esfera vermelha e branca com botão central" width="268" height="469" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="cogumelo" data-name="Cogumelo" aria-label="Selecionar Cogumelo" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/cogumelo.webp" alt="Cogumelo vermelho de pintas brancas" width="881" height="1000" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="estrela" data-name="Estrela" aria-label="Selecionar Estrela" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/estrela.webp" alt="Estrela dourada com dois olhos pretos" width="885" height="1000" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="pocao" data-name="Poção" aria-label="Selecionar Poção" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/pocao.webp" alt="Frasco azul com poção roxa e rolha" width="671" height="1000" loading="lazy">             </button>
-        <button type="button" class="pixel-model" data-product="coracao" data-name="Coração" aria-label="Selecionar Coração" aria-controls="expositor" aria-pressed="false">               <img src="assets/pixel-club/coracao.webp" alt="Coração vermelho de oito bits" width="913" height="1000" loading="lazy">             </button>
-        <a href="#pocket-player" class="product-link" data-name="Pocket Player" aria-controls="expositor" data-product="pocket-player"><img loading="lazy" src="assets/pocket-player.webp" width="512" height="1024" alt="Miniconsole translúcido verde-lima com um coração na tela"></a>
-        <a href="#ghost-byte" class="product-link" data-name="Ghost Byte" aria-controls="expositor" data-product="ghost-byte"><img loading="lazy" src="assets/ghost-byte.webp" width="512" height="1024" alt="Fantasma roxo com olhos quadrados de pixel"></a>
-        <a href="#cherry-combo" class="product-link" data-name="Cherry Combo" aria-controls="expositor" data-product="cherry-combo"><img loading="lazy" src="assets/cherry-combo.webp" width="512" height="1024" alt="Par de cerejas vermelhas em pixel art"></a>
-      </div>
-      <div class="character-gallery" id="personagens">
-        <section class="category-picker" aria-labelledby="category-title">
-          <div class="category-header">
-            <div><h2 id="category-title">Categorias <em>em pixel</em></h2><p>Escolha uma categoria para explorar os chaveiros.</p></div>
-            <label class="category-select">Categoria
-              <select id="category-select">
-                <option value="games">Games</option>
-                <option value="animais">Animais</option>
-                <option value="espaco">Espaço</option>
-                <option value="fantasia">Fantasia</option>
-                <option value="natureza">Natureza</option>
-                <option value="musica">Música</option>
-                <option value="esportes">Esportes</option>
-                <option value="doces">Doces</option>
-                <option value="viagem">Viagem</option>
-              </select>
-            </label>
-          </div>
-          <div class="character-wheel" role="group" aria-label="Categorias de chaveiros">
-            <button class="wheel-arrow" type="button" data-step="-1" aria-label="Categoria anterior">«</button>
-            <div class="wheel-faces">
-              <button class="wheel-face" type="button" data-category="games" aria-label="Games" aria-controls="demo-grid" aria-pressed="true"><img src="assets/categorias/games.webp" alt="Controle de videogame roxo" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="animais" aria-label="Animais" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/animais.webp" alt="Raposa laranja" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="espaco" aria-label="Espaço" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/espaco.webp" alt="Astronauta de traje branco" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="fantasia" aria-label="Fantasia" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/fantasia.webp" alt="Dragão verde" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="natureza" aria-label="Natureza" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/natureza.webp" alt="Folha de costela-de-adão" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="musica" aria-label="Música" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/musica.webp" alt="Fones de ouvido roxos" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="esportes" aria-label="Esportes" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/esportes.webp" alt="Bola de basquete" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="doces" aria-label="Doces" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/doces.webp" alt="Casquinha de sorvete rosa" width="468" height="468" loading="lazy"></button>
-              <button class="wheel-face" type="button" data-category="viagem" aria-label="Viagem" aria-controls="demo-grid" aria-pressed="false"><img src="assets/categorias/viagem.webp" alt="Mala turquesa" width="468" height="468" loading="lazy"></button>
+        <div class="atelier-inner">
+          <div class="atelier-top">
+            <div class="atelier-island-col">
+              <video class="atelier-island-art" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/ilha-poster.webp" data-src="assets/sessoes/ilha.webm" width="960" height="996" aria-label="Ilha de blocos suspensa nas nuvens, com casa de telhado azul, jardim e cachoeira turquesa caindo."></video>
+              <div class="atelier-dots" aria-hidden="true"><span></span><span></span><span></span></div>
             </div>
-            <button class="wheel-arrow" type="button" data-step="1" aria-label="Próxima categoria">»</button>
+            <div class="atelier-steps-col">
+              <div class="atelier-welcome">
+                <span class="atelier-welcome-kicker">Ateliê Chaveiros Geek</span>
+                <h2 id="craft-title">Como nasce um <em>chaveiro.</em></h2>
+              </div>
+              <div class="atelier-desc">
+                <svg class="atelier-desc-mark" viewBox="0 0 120 120" aria-hidden="true"><path d="M8 26V8h18M94 8h18v18M112 94v18H94M26 112H8V94" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="60" cy="42" r="18"/><circle cx="42" cy="62" r="18"/><circle cx="78" cy="62" r="18"/><circle cx="60" cy="80" r="18"/><circle cx="60" cy="61" r="3.5" class="dot"/></svg>
+                <p class="atelier-desc-lead">Cada Chaveiro Geek nasce de um desenho em pixel e vira peça de verdade conta por conta: montado à mão sobre a base de pinos, fundido com calor e finalizado com corrente e argola de metal, pronto para ir no bolso, na mochila ou na chave de casa.</p>
+                <p class="atelier-desc-fine">Pixel art feita à mão com contas de fusão. Personagens da coleção ou sob encomenda, nos tamanhos pequeno, médio e grande. Cada peça é única: pequenas variações de cor e brilho fazem parte do processo artesanal.</p>
+                <div class="atelier-desc-crew">
+                  <span class="atelier-desc-faces" aria-hidden="true"><img src="assets/sessoes/p-heroi.webp" alt="" width="44" height="44" loading="lazy"><img src="assets/sessoes/p-gato.webp" alt="" width="44" height="44" loading="lazy"><img src="assets/sessoes/p-agua-viva.webp" alt="" width="44" height="44" loading="lazy"></span>
+                  <span><small>Ateliê Chaveiros Geek:</small><b>Desenho / Montagem / Fusão / Acabamento</b></span>
+                </div>
+                <div class="atelier-desc-strip" aria-hidden="true"><span>Chaveiros</span><span>GEEK</span><span class="is-px">PIXEL</span><span class="is-fine"><b>FEITO À MÃO</b>contas de fusão · argola inox · 2026</span></div>
+              </div>
+              <a class="atelier-more" href="#precos">Escolher tamanho <span aria-hidden="true">→</span></a>
+            </div>
           </div>
-          <p class="wheel-name" aria-live="polite"></p>
-        </section>
-        <section class="character-demos" aria-labelledby="demo-title">
-          <h2 id="demo-title">Chaveiros em <em>destaque</em></h2>
-          <div class="demo-grid" id="demo-grid">
-            <article class="demo-card" data-family="Games" style="--stage: #fdaa82">
-              <a class="demo-link" href="#controle" data-product="controle" aria-controls="expositor">
-                <span class="demo-family">Games</span>
-                <img src="assets/modelos/controle.webp" alt="Controle roxo com direcional e quatro botões coloridos." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Controle retrô</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Games" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#fliperama" data-product="fliperama" aria-controls="expositor">
-                <span class="demo-family">Games</span>
-                <img src="assets/modelos/fliperama.webp" alt="Gabinete de fliperama vermelho e amarelo com tela azul." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Mini fliperama</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Games" style="--stage: #8cfcec">
-              <a class="demo-link" href="#joystick" data-product="joystick" aria-controls="expositor">
-                <span class="demo-family">Games</span>
-                <img src="assets/modelos/joystick.webp" alt="Alavanca com esfera vermelha sobre uma base preta." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Joystick clássico</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Natureza" style="--stage: #fdaa82">
-              <a class="demo-link" href="#folha" data-product="folha" aria-controls="expositor">
-                <span class="demo-family">Natureza</span>
-                <img src="assets/modelos/folha.webp" alt="Folha tropical de contas verdes com nervuras claras." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Costela-de-adão</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Natureza" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#girassol" data-product="girassol" aria-controls="expositor">
-                <span class="demo-family">Natureza</span>
-                <img src="assets/modelos/girassol.webp" alt="Flor de pétalas amarelas e miolo castanho." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Girassol</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Natureza" style="--stage: #8cfcec">
-              <a class="demo-link" href="#cacto" data-product="cacto" aria-controls="expositor">
-                <span class="demo-family">Natureza</span>
-                <img src="assets/modelos/cacto.webp" alt="Cacto verde com dois braços em um vaso de terracota." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Cacto de bolso</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Música" style="--stage: #fdaa82">
-              <a class="demo-link" href="#fones" data-product="fones" aria-controls="expositor">
-                <span class="demo-family">Música</span>
-                <img src="assets/modelos/fones.webp" alt="Fones de ouvido com arco e conchas roxas." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Fones violeta</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Música" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#guitarra" data-product="guitarra" aria-controls="expositor">
-                <span class="demo-family">Música</span>
-                <img src="assets/modelos/guitarra.webp" alt="Guitarra vermelha com escudo branco e braço dourado." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Guitarra cereja</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Música" style="--stage: #8cfcec">
-              <a class="demo-link" href="#vinil" data-product="vinil" aria-controls="expositor">
-                <span class="demo-family">Música</span>
-                <img src="assets/modelos/vinil.webp" alt="Disco preto com selo central turquesa." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Disco de vinil</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Esportes" style="--stage: #fdaa82">
-              <a class="demo-link" href="#basquete" data-product="basquete" aria-controls="expositor">
-                <span class="demo-family">Esportes</span>
-                <img src="assets/modelos/basquete.webp" alt="Bola laranja com linhas curvas em contas escuras." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Bola de basquete</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Esportes" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#raquete" data-product="raquete" aria-controls="expositor">
-                <span class="demo-family">Esportes</span>
-                <img src="assets/modelos/raquete.webp" alt="Raquete verde com cordas amarelas." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Raquete de tênis</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Esportes" style="--stage: #8cfcec">
-              <a class="demo-link" href="#skate" data-product="skate" aria-controls="expositor">
-                <span class="demo-family">Esportes</span>
-                <img src="assets/modelos/skate.webp" alt="Skate vermelho com rodas azuis." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Skate de rua</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Doces" style="--stage: #fdaa82">
-              <a class="demo-link" href="#sorvete" data-product="sorvete" aria-controls="expositor">
-                <span class="demo-family">Doces</span>
-                <img src="assets/modelos/sorvete.webp" alt="Casquinha dourada com sorvete de morango." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Sorvete de morango</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Doces" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#cupcake" data-product="cupcake" aria-controls="expositor">
-                <span class="demo-family">Doces</span>
-                <img src="assets/modelos/cupcake.webp" alt="Bolinho lilás com cobertura rosa." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Cupcake lilás</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Doces" style="--stage: #8cfcec">
-              <a class="demo-link" href="#pirulito" data-product="pirulito" aria-controls="expositor">
-                <span class="demo-family">Doces</span>
-                <img src="assets/modelos/pirulito.webp" alt="Pirulito redondo em espiral amarela e rosa." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Pirulito espiral</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Viagem" style="--stage: #fdaa82">
-              <a class="demo-link" href="#mala" data-product="mala" aria-controls="expositor">
-                <span class="demo-family">Viagem</span>
-                <img src="assets/modelos/mala.webp" alt="Malinha turquesa com alça e rodinhas." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Mala de bordo</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Viagem" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#aviao" data-product="aviao" aria-controls="expositor">
-                <span class="demo-family">Viagem</span>
-                <img src="assets/modelos/aviao.webp" alt="Avião de contas brancas e azuis." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Avião de passeio</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Viagem" style="--stage: #8cfcec">
-              <a class="demo-link" href="#bussola" data-product="bussola" aria-controls="expositor">
-                <span class="demo-family">Viagem</span>
-                <img src="assets/modelos/bussola.webp" alt="Bússola azul com aro dourado e ponteiro vermelho." width="418" height="418" loading="lazy">
-                <div class="demo-caption"><h3>Bússola</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Animais" style="--stage: #fdaa82">
-              <a class="demo-link" href="#panda" data-product="panda" aria-controls="expositor">
-                <span class="demo-family">Animais</span>
-                <img src="assets/personagens/panda.webp" alt="Panda de capuz mostarda, com orelhas pretas e contorno de pixels." width="453" height="959" loading="lazy">
-                <div class="demo-caption"><h3>Panda de moletom</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Animais" style="--stage: #9aa5fb">
-              <a class="demo-link" href="#raposa" data-product="raposa" aria-controls="expositor">
-                <span class="demo-family">Animais</span>
-                <img src="assets/personagens/raposa.webp" alt="Raposa laranja de gorro azul e jaqueta escura." width="440" height="958" loading="lazy">
-                <div class="demo-caption"><h3>Raposa de gorro</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Animais" style="--stage: #8cfcec">
-              <a class="demo-link" href="#guaxinim" data-product="guaxinim" aria-controls="expositor">
-                <span class="demo-family">Animais</span>
-                <img src="assets/personagens/guaxinim.webp" alt="Guaxinim de chapéu verde com a cauda listrada à mostra." width="483" height="952" loading="lazy">
-                <div class="demo-caption"><h3>Guaxinim de boné</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Espaço" style="--stage: #c0a5fc">
-              <a class="demo-link" href="#astronauta" data-product="astronauta" aria-controls="expositor">
-                <span class="demo-family">Espaço</span>
-                <img src="assets/personagens/astronauta.webp" alt="Viajante de traje branco e viseira azul-escura." width="424" height="972" loading="lazy">
-                <div class="demo-caption"><h3>Astronauta lunar</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Espaço" style="--stage: #fd99a6">
-              <a class="demo-link" href="#visitante" data-product="visitante" aria-controls="expositor">
-                <span class="demo-family">Espaço</span>
-                <img src="assets/personagens/visitante.webp" alt="Criatura verde de três olhos em um macacão roxo." width="466" height="968" loading="lazy">
-                <div class="demo-caption"><h3>Visitante de órbita</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Espaço" style="--stage: #8fd0fc">
-              <a class="demo-link" href="#robo" data-product="robo" aria-controls="expositor">
-                <span class="demo-family">Espaço</span>
-                <img src="assets/personagens/robo.webp" alt="Robô alaranjado com dois olhos azuis no visor." width="420" height="972" loading="lazy">
-                <div class="demo-caption"><h3>Robô de cobre</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Fantasia" style="--stage: #fdb591">
-              <a class="demo-link" href="#dragao" data-product="dragao" aria-controls="expositor">
-                <span class="demo-family">Fantasia</span>
-                <img src="assets/personagens/dragao.webp" alt="Pequeno dragão verde com chifres claros e cauda curva." width="488" height="973" loading="lazy">
-                <div class="demo-caption"><h3>Dragão de jade</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Fantasia" style="--stage: #fddd7b">
-              <a class="demo-link" href="#gato" data-product="gato" aria-controls="expositor">
-                <span class="demo-family">Fantasia</span>
-                <img src="assets/personagens/gato.webp" alt="Gato escuro com chapéu violeta e uma estrela dourada." width="468" height="978" loading="lazy">
-                <div class="demo-caption"><h3>Gato das estrelas</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
-            <article class="demo-card" data-family="Fantasia" style="--stage: #e5bffc">
-              <a class="demo-link" href="#guardiao" data-product="guardiao" aria-controls="expositor">
-                <span class="demo-family">Fantasia</span>
-                <img src="assets/personagens/guardiao.webp" alt="Criatura do bosque com capa verde e chapéu de cogumelo." width="479" height="978" loading="lazy">
-                <div class="demo-caption"><h3>Guardião do bosque</h3><span class="demo-open">Ver modelo <span aria-hidden="true">↗</span></span></div>
-              </a>
-            </article>
+
+          <ol class="atelier-cards">
+                <li class="atelier-card">
+                  <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/desenho-poster.webp" data-src="assets/sessoes/desenho.webm" aria-hidden="true"></video>
+                  <span class="atelier-card-num">Etapa 01</span>
+                  <h3>Desenho em pixel</h3>
+                  <p>Planejado quadradinho por quadradinho, com a paleta de cores certa.</p>
+                </li>
+                <li class="atelier-card">
+                  <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/montagem-poster.webp" data-src="assets/sessoes/montagem.webm" aria-hidden="true"></video>
+                  <span class="atelier-card-num">Etapa 02</span>
+                  <h3>Montagem</h3>
+                  <p>As contas são encaixadas uma a uma na base, seguindo o desenho.</p>
+                </li>
+                <li class="atelier-card">
+                  <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/fusao-poster.webp" data-src="assets/sessoes/fusao.webm" aria-hidden="true"></video>
+                  <span class="atelier-card-num">Etapa 03</span>
+                  <h3>Fusão</h3>
+                  <p>Com calor, as contas se unem e viram uma peça só, firme e leve.</p>
+                </li>
+                <li class="atelier-card">
+                  <video class="atelier-card-icon" data-alfa muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/acabamento-poster.webp" data-src="assets/sessoes/acabamento.webm" aria-hidden="true"></video>
+                  <span class="atelier-card-num">Etapa 04</span>
+                  <h3>Acabamento</h3>
+                  <p>A peça ganha a corrente e a argola de metal, pronta pro bolso.</p>
+                </li>
+              </ol>
+
+          <div class="size-spec">
+            <div class="size-chart" role="group" aria-label="Tamanho e preço dos chaveiros">
+              <div class="size-chart-head">
+                <span class="size-chart-unit">Unidade: variável</span>
+                <span class="size-chart-hint" aria-hidden="true">↻ arraste para girar</span>
+              </div>
+              <div class="size-chart-plot">
+                <ol class="size-chart-axis" aria-hidden="true"><li style="--y:0">0</li><li style="--y:1">0,2</li><li style="--y:2">0,4</li><li style="--y:3">0,6</li><li style="--y:4">0,8</li><li style="--y:5">1,0</li><li style="--y:6">1,2</li><li style="--y:7">1,4</li></ol>
+                <ul class="size-chart-items">
+                  <li style="--h:.7"><model-viewer class="size-chart-model" data-src="assets/3d/coracao.glb" camera-orbit="0deg 86deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0" alt="Chaveiro Coração, tamanho pequeno, em 3D: arraste para girar"><img slot="poster" src="assets/tabela/p-frente.webp" alt="" width="398" height="620" loading="lazy" decoding="async"></model-viewer></li>
+                  <li style="--h:1"><model-viewer class="size-chart-model" data-src="assets/3d/raposa.glb" camera-orbit="-34deg 80deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0" alt="Chaveiro Raposa de gorro, tamanho médio, em 3D: arraste para girar"><img slot="poster" src="assets/tabela/m-inclinado.webp" alt="" width="266" height="620" loading="lazy" decoding="async"></model-viewer></li>
+                  <li style="--h:1.3"><model-viewer class="size-chart-model" data-src="assets/3d/dragao.glb" camera-orbit="-68deg 86deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 160deg auto" camera-controls disable-zoom disable-pan touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0" alt="Chaveiro Dragão de jade, tamanho grande, em 3D: arraste para girar"><img slot="poster" src="assets/tabela/g-lado.webp" alt="" width="131" height="620" loading="lazy" decoding="async"></model-viewer></li>
+                </ul>
+              </div>
+              <ul class="size-chart-specs">
+                <li><b class="size-chart-letter">P</b><span class="size-chart-name">Pequeno</span><strong>R$ 7,00</strong></li>
+                <li><b class="size-chart-letter">M</b><span class="size-chart-name">Médio</span><strong>R$ 15,00</strong></li>
+                <li><b class="size-chart-letter">G</b><span class="size-chart-name">Grande</span><strong>R$ 22,00</strong></li>
+              </ul>
+            </div>
+            <div class="size-desc">
+              <h3>Tamanho e <em>preço.</em></h3>
+              <p class="atelier-desc-lead">O tamanho acompanha a quantidade de contas: quanto mais detalhe e cor o personagem tem, maior a peça. Gire os modelos ao lado para ver cada um de frente, inclinado e de lado.</p>
+              <ul class="size-desc-list">
+                <li><b>P</b><span>Ícones simples, de poucas cores, como o coração.</span><strong>R$ 7,00</strong></li>
+                <li><b>M</b><span>Personagens da coleção, como a raposa de gorro.</span><strong>R$ 15,00</strong></li>
+                <li><b>G</b><span>Peças com mais detalhe e cor, como o dragão de jade.</span><strong>R$ 22,00</strong></li>
+              </ul>
+              <p class="atelier-desc-fine">Todos saem com corrente e argola de metal. Pagamento, prazo e entrega são combinados na encomenda.</p>
+              <a class="atelier-more" href="#precos">Montar meu pedido <span aria-hidden="true">→</span></a>
+            </div>
           </div>
-        </section>
-      </div>
-      <section class="info-block" id="como-e-feito" aria-labelledby="craft-title">
-        <div class="info-head">
-          <div><span class="eyebrow"><svg class="pixel"><use href="#spark"/></svg>O produto</span><h2 id="craft-title">Como nasce um <em>chaveiro.</em></h2></div>
-          <p>Cada peça é montada à mão com contas de fusão, uma por uma, do desenho em pixel até a argola.</p>
+
+
         </div>
-        <ol class="craft-steps">
-          <li><span class="badge"><svg class="info-icon"><use href="#i-grid"/></svg></span><h3>Desenho em pixel</h3><p>O personagem é planejado quadradinho por quadradinho, com a paleta de cores certa.</p></li>
-          <li><span class="badge"><svg class="info-icon"><use href="#i-bead"/></svg></span><h3>Montagem</h3><p>As contas são encaixadas uma a uma na base, seguindo o desenho.</p></li>
-          <li><span class="badge"><svg class="info-icon"><use href="#i-flame"/></svg></span><h3>Fusão</h3><p>Com calor, as contas se unem e viram uma peça só, firme e leve.</p></li>
-          <li><span class="badge"><svg class="info-icon"><use href="#i-ring"/></svg></span><h3>Acabamento</h3><p>A peça ganha a corrente e a argola de metal e fica pronta para o seu chaveiro.</p></li>
-        </ol>
-        <dl class="specs">
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-bead"/></svg><dt>Material</dt><dd>Contas de fusão</dd></div>
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-ring"/></svg><dt>Argola</dt><dd>Metal com corrente</dd></div>
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-ruler"/></svg><dt>Tamanhos</dt><dd>Pequeno, médio e grande</dd></div>
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-hand"/></svg><dt>Produção</dt><dd>Artesanal, sob encomenda</dd></div>
-        </dl>
       </section>
-      <section class="display-board" id="expositor" aria-labelledby="display-title" tabindex="-1">
-        <header class="display-heading">
-          <span class="display-tag">Expositor</span>
-          <span id="display-family">Games</span>
-        </header>
-        <h2 id="display-title">Controle retrô</h2>
+      <section class="character-gallery inset" id="elenco" aria-labelledby="gallery-title">
+        <div class="character-spread">
+          <figure class="character-print">
+            <div class="character-portrait">
+              <img id="roster-image" src="assets/palco/destaque/raposa.webp" alt="Raposa laranja de gorro azul e jaqueta escura." width="760" height="960" decoding="async">
+              <div class="print-hud" aria-hidden="true">
+                <div class="print-brand">
+                  <div class="print-loading"><span>CARREGANDO...</span></div>
+                  <div class="print-code" id="roster-code">CG1</div>
+                  <div class="print-serial"><span id="roster-index">0001</span><small>/ 0010</small></div>
+                </div>
+                <div class="print-specs">
+                  <ul class="print-traits" id="roster-traits">
+                    <li>ANIMAIS</li>
+                    <li>ARCADE</li>
+                    <li>CONTAS 3D</li>
+                    <li>CAMADA ÚNICA</li>
+                    <li>ARGOLA INOX</li>
+                    <li>FEITO À MÃO</li>
+                  </ul>
+                  <div class="print-swatches" id="roster-swatches">
+                    <span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="print-stamp">
+                    <span class="print-stamp-meta" id="roster-stamp-meta">#0001 · COLEÇÃO ARCADE</span>
+                    <span class="print-stamp-mark">GEEK<br>CLUB</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption class="character-actions">
+              <div class="action-primary">
+                <div class="action-meta">
+                  <div class="action-caption">
+                    <small id="roster-family">ANIMAIS</small>
+                    <span id="roster-name">Raposa de gorro</span>
+                  </div>
+                  <a id="roster-open" class="action-expand" href="#raposa" aria-label="Ver Raposa de gorro em 3D" title="Abrir no expositor 3D">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg>
+                  </a>
+                </div>
+                <button type="button" id="roster-fav" class="action-fav" aria-pressed="false">SALVAR NOS FAVORITOS</button>
+              </div>
+              <a id="roster-download" class="action-download" href="assets/3d/raposa.glb" download="raposa.glb" aria-label="Baixar modelo 3D de Raposa de gorro">
+                <span class="action-dl-copy"><strong>BAIXAR 3D</strong><small id="roster-filesize">GLB · 3D</small></span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>
+              </a>
+            </figcaption>
+          </figure>
+          <div class="character-browser">
+            <div class="browser-topbar">
+              <button type="button" id="roster-bag-btn" class="browser-icon-btn" aria-label="Abrir lista de favoritos">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1.2 12H7.2L6 7Zm3 0a3 3 0 0 1 6 0"/></svg>
+                <b id="roster-bag-count" hidden>0</b>
+              </button>
+              <div class="browser-wallet">
+                <span class="wallet-id">
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" stroke="none" d="M2 2h4v4H2zm8 0h4v4h-4zM6 6h4v4H6zM2 10h4v4H2zm8 0h4v4h-4z"/></svg>
+                  <span>0XARCADE193</span>
+                </span>
+                <button type="button" id="roster-jump-3d" class="wallet-out" aria-label="Inspecionar personagem no expositor 3D" title="Ver no expositor 3D">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l4 4-4 4M4 12h10"/></svg>
+                </button>
+              </div>
+              <a class="browser-close" href="#colecao" aria-label="Ir para o mostruário completo" title="Ver mostruário completo">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+              </a>
+            </div>
+            <div class="character-intro">
+              <p class="intro-stats"><span>10 PERSONAGENS</span><b>·</b><span>193 MODELOS</span><b>·</b><span>3D</span></p>
+              <h1 id="gallery-title">ARCADE<br><em>DE BOLSO</em></h1>
+              <p class="intro-copy">Escolha um personagem e salve o chaveiro nos seus favoritos. Cada pixel é uma conta feita à mão na argola.</p>
+            </div>
+            <div class="character-selector">
+              <div class="character-toolbar">
+                <div class="toolbar-links">
+                  <button type="button" id="roster-save-all">+ SALVAR TODOS</button>
+                  <a href="#colecao">↓ VER MOSTRUÁRIO</a>
+                </div>
+                <div class="toolbar-search">
+                  <span class="search-label">BUSCAR:</span>
+                  <output id="roster-search-id">#0001</output>
+                  <div class="casting-nav">
+                    <button type="button" data-roster-step="-1" aria-label="Personagem anterior">←</button>
+                    <button type="button" data-roster-step="1" aria-label="Próximo personagem">→</button>
+                  </div>
+                </div>
+              </div>
+              <div class="roster-rail" role="group" aria-label="Escolher personagem"></div>
+            </div>
+          </div>
+        </div>
+        <div class="character-meta" aria-label="Ficha da coleção">
+          <div><small>SEÇÃO</small><strong>ELENCO EM 3D</strong></div>
+          <div><small>COLEÇÃO</small><strong>CHAVEIROS GEEK + ARCADE</strong></div>
+          <div><small>MODELO</small><strong>CAMADA SIMPLES</strong></div>
+        </div>
+      </section>
+      <section class="shelf inset" id="prateleira" aria-label="Chaveiros Geek, oito personagens na prateleira">
+        <div class="shelf-rows">
+          <div class="shelf-row">
+            <a class="shelf-item" href="#raposa" aria-label="Ver Raposa de gorro em 3D"><img src="assets/personagens/raposa.webp" alt="" width="440" height="958" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#robo" aria-label="Ver Robô de cobre em 3D"><img src="assets/personagens/robo.webp" alt="" width="420" height="972" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#visitante" aria-label="Ver Visitante de órbita em 3D"><img src="assets/personagens/visitante.webp" alt="" width="466" height="968" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#panda" aria-label="Ver Panda de moletom em 3D"><img src="assets/personagens/panda.webp" alt="" width="453" height="959" loading="lazy" decoding="async"></a>
+          </div>
+          <div class="shelf-row">
+            <a class="shelf-item" href="#dragao" aria-label="Ver Dragão de jade em 3D"><img src="assets/personagens/dragao.webp" alt="" width="488" height="973" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#astronauta" aria-label="Ver Astronauta lunar em 3D"><img src="assets/personagens/astronauta.webp" alt="" width="424" height="972" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#gato" aria-label="Ver Gato das estrelas em 3D"><img src="assets/personagens/gato.webp" alt="" width="468" height="978" loading="lazy" decoding="async"></a>
+            <a class="shelf-item" href="#guardiao" aria-label="Ver Guardião do bosque em 3D"><img src="assets/personagens/guardiao.webp" alt="" width="479" height="978" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+        <div class="shelf-brand">
+          <div class="shelf-word"><b>Chaveiros</b><img src="assets/geek-cromado.webp" alt="Geek" width="1000" height="248" loading="lazy" decoding="async"></div>
+          <div class="shelf-mark" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 16V6M30 34h40a10 10 0 0 1 10 10v30a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10Z"/><rect class="eye" x="34" y="48" width="8" height="18" rx="4"/><rect class="eye" x="58" y="48" width="8" height="18" rx="4"/></svg></div>
+        </div>
+        <p class="shelf-foot"><span>Feito à mão</span><span aria-hidden="true">×</span><span>Conta por conta</span></p>
+        <div class="atelier-reels is-prateleira" role="group" aria-label="Processo de criação em vídeo">
+          <div class="atelier-reel" style="--reel-accent:#c0ef51">
+            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-01-montagem.webp" data-src="assets/processo-branco/processo-01-montagem.mp4" aria-label="Montagem conta por conta"></video>
+          </div>
+          <div class="atelier-reel is-featured" style="--reel-accent:#7b3cff">
+            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-02-fusao.webp" data-src="assets/processo-branco/processo-02-fusao.mp4" aria-label="Fusão e acabamento das contas"></video>
+          </div>
+          <div class="atelier-reel" style="--reel-accent:#ff9767">
+            <video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/processo-branco/processo-03-argola.webp" data-src="assets/processo-branco/processo-03-argola.mp4" aria-label="Encaixe da corrente e argola metálica"></video>
+          </div>
+        </div>
+      </section>
+      <section class="catalog inset" id="colecao" aria-labelledby="drop-title">
+        <div class="catalog-head" id="mostruario"><div><h2 id="drop-title">Mostruário<span>.</span></h2></div>
+        <img class="catalog-duo" src="assets/recortes/dupla-ghost-byte-cherry-combo-600.png" srcset="assets/recortes/dupla-ghost-byte-cherry-combo-600.png 600w, assets/recortes/dupla-ghost-byte-cherry-combo.png 1448w" sizes="(max-width: 600px) 34vw, 320px" width="1448" height="1086" alt="Chaveiros Ghost Byte e Cherry Combo sobrepostos, com argolas prateadas." loading="lazy" decoding="async">
+        <label id="personagens" for="category-select">Categoria<select id="category-select">
+          <option value="originais">Originais</option>
+          <optgroup label="Tópicos"><option value="paisagem">Paisagem</option><option value="itens">Itens</option><option value="diversidade">Diversidade</option></optgroup>
+          <optgroup label="Universos"><option value="Pokémon">Pokémon</option><option value="South Park">South Park</option><option value="Sonic">Sonic</option><option value="Sanrio">Sanrio</option><option value="Dragon Ball">Dragon Ball</option><option value="Ben 10">Ben 10</option><option value="Tartarugas Ninja">Tartarugas Ninja</option><option value="Scooby-Doo">Scooby-Doo</option><option value="Terror">Terror</option><option value="Animes &amp; Games">Animes &amp; Games</option></optgroup>
+        </select></label></div>
+        <div class="specimens" id="drop-grid">
+          <a class="specimen" href="#raposa" data-product="raposa" data-name="Raposa de gorro" data-family="Animais" data-image="assets/personagens/raposa.webp"><img src="assets/retratos/raposa.webp" alt="Raposa laranja de gorro azul e jaqueta escura." width="220" height="220" loading="lazy"><span>Raposa de gorro</span></a>
+          <a class="specimen" href="#robo" data-product="robo" data-name="Robô de cobre" data-family="Espaço" data-image="assets/personagens/robo.webp"><img src="assets/retratos/robo.webp" alt="Robô alaranjado com dois olhos azuis no visor." width="220" height="220" loading="lazy"><span>Robô de cobre</span></a>
+          <a class="specimen" href="#visitante" data-product="visitante" data-name="Visitante de órbita" data-family="Espaço" data-image="assets/personagens/visitante.webp"><img src="assets/retratos/visitante.webp" alt="Criatura verde de três olhos em um macacão roxo." width="220" height="220" loading="lazy"><span>Visitante de órbita</span></a>
+          <a class="specimen" href="#panda" data-product="panda" data-name="Panda de moletom" data-family="Animais" data-image="assets/personagens/panda.webp"><img src="assets/retratos/panda.webp" alt="Panda de capuz mostarda, com orelhas pretas e contorno de pixels." width="220" height="220" loading="lazy"><span>Panda de moletom</span></a>
+          <a class="specimen" href="#cogumelo" data-product="cogumelo" data-name="Cogumelo" data-family="Pixel Club" data-image="assets/pixel-club/cogumelo.webp"><img src="assets/retratos/cogumelo.webp" alt="Cogumelo vermelho de pintas brancas" width="220" height="220" loading="lazy"><span>Cogumelo</span></a>
+          <a class="specimen" href="#controle" data-product="controle" data-name="Controle retrô" data-family="Games" data-image="assets/modelos/controle.webp"><img src="assets/retratos/controle.webp" alt="Controle roxo com direcional e quatro botões coloridos." width="220" height="220" loading="lazy"><span>Controle retrô</span></a>
+          <a class="specimen" href="#dragao" data-product="dragao" data-name="Dragão de jade" data-family="Fantasia" data-image="assets/personagens/dragao.webp"><img src="assets/retratos/dragao.webp" alt="Pequeno dragão verde com chifres claros e cauda curva." width="220" height="220" loading="lazy"><span>Dragão de jade</span></a>
+          <a class="specimen" href="#astronauta" data-product="astronauta" data-name="Astronauta lunar" data-family="Espaço" data-image="assets/personagens/astronauta.webp"><img src="assets/retratos/astronauta.webp" alt="Viajante de traje branco e viseira azul-escura." width="220" height="220" loading="lazy"><span>Astronauta lunar</span></a>
+          <a class="specimen" href="#fantasma" data-product="fantasma" data-name="Fantasma" data-family="Pixel Club" data-image="assets/pixel-club/fantasma.webp"><img src="assets/retratos/fantasma.webp" alt="Fantasma branco de língua vermelha" width="220" height="220" loading="lazy"><span>Fantasma</span></a>
+          <a class="specimen" href="#gema" data-product="gema" data-name="Gema" data-family="Pixel Club" data-image="assets/pixel-club/gema.webp"><img src="assets/retratos/gema.webp" alt="Gema oval verde-esmeralda" width="220" height="220" loading="lazy"><span>Gema</span></a>
+          <a class="specimen" href="#aventureiro" data-product="aventureiro" data-name="Aventureiro" data-family="Pixel Club" data-image="assets/pixel-club/aventureiro.webp"><img src="assets/retratos/aventureiro.webp" alt="Aventureiro de gorro azul e casaco marrom" width="220" height="220" loading="lazy"><span>Aventureiro</span></a>
+          <a class="specimen" href="#esfera" data-product="esfera" data-name="Esfera" data-family="Pixel Club" data-image="assets/pixel-club/esfera.webp"><img src="assets/retratos/esfera.webp" alt="Esfera vermelha e branca com botão central" width="220" height="220" loading="lazy"><span>Esfera</span></a>
+          <a class="specimen" href="#estrela" data-product="estrela" data-name="Estrela" data-family="Pixel Club" data-image="assets/pixel-club/estrela.webp"><img src="assets/retratos/estrela.webp" alt="Estrela dourada com dois olhos pretos" width="220" height="220" loading="lazy"><span>Estrela</span></a>
+          <a class="specimen" href="#pocao" data-product="pocao" data-name="Poção" data-family="Pixel Club" data-image="assets/pixel-club/pocao.webp"><img src="assets/retratos/pocao.webp" alt="Frasco azul com poção roxa e rolha" width="220" height="220" loading="lazy"><span>Poção</span></a>
+          <a class="specimen" href="#coracao" data-product="coracao" data-name="Coração" data-family="Pixel Club" data-image="assets/pixel-club/coracao.webp"><img src="assets/retratos/coracao.webp" alt="Coração vermelho de oito bits" width="220" height="220" loading="lazy"><span>Coração</span></a>
+          <a class="specimen" href="#pocket-player" data-product="pocket-player" data-name="Pocket Player" data-family="Arcade" data-image="assets/pocket-player.webp"><img src="assets/retratos/pocket-player.webp" alt="Miniconsole translúcido verde-lima com um coração na tela" width="220" height="220" loading="lazy"><span>Pocket Player</span></a>
+          <a class="specimen" href="#ghost-byte" data-product="ghost-byte" data-name="Ghost Byte" data-family="Arcade" data-image="assets/ghost-byte.webp"><img src="assets/retratos/ghost-byte.webp" alt="Fantasma roxo com olhos quadrados de pixel" width="220" height="220" loading="lazy"><span>Ghost Byte</span></a>
+          <a class="specimen" href="#cherry-combo" data-product="cherry-combo" data-name="Cherry Combo" data-family="Arcade" data-image="assets/cherry-combo.webp"><img src="assets/retratos/cherry-combo.webp" alt="Par de cerejas vermelhas em pixel art" width="220" height="220" loading="lazy"><span>Cherry Combo</span></a>
+          <a class="specimen" href="#fliperama" data-product="fliperama" data-name="Mini fliperama" data-family="Games" data-image="assets/modelos/fliperama.webp"><img src="assets/retratos/fliperama.webp" alt="Gabinete de fliperama vermelho e amarelo com tela azul." width="220" height="220" loading="lazy"><span>Mini fliperama</span></a>
+          <a class="specimen" href="#joystick" data-product="joystick" data-name="Joystick clássico" data-family="Games" data-image="assets/modelos/joystick.webp"><img src="assets/retratos/joystick.webp" alt="Alavanca com esfera vermelha sobre uma base preta." width="220" height="220" loading="lazy"><span>Joystick clássico</span></a>
+          <a class="specimen" href="#folha" data-product="folha" data-name="Costela-de-adão" data-family="Natureza" data-image="assets/modelos/folha.webp"><img src="assets/retratos/folha.webp" alt="Folha tropical de contas verdes com nervuras claras." width="220" height="220" loading="lazy"><span>Costela-de-adão</span></a>
+          <a class="specimen" href="#girassol" data-product="girassol" data-name="Girassol" data-family="Natureza" data-image="assets/modelos/girassol.webp"><img src="assets/retratos/girassol.webp" alt="Flor de pétalas amarelas e miolo castanho." width="220" height="220" loading="lazy"><span>Girassol</span></a>
+          <a class="specimen" href="#cacto" data-product="cacto" data-name="Cacto de bolso" data-family="Natureza" data-image="assets/modelos/cacto.webp"><img src="assets/retratos/cacto.webp" alt="Cacto verde com dois braços em um vaso de terracota." width="220" height="220" loading="lazy"><span>Cacto de bolso</span></a>
+          <a class="specimen" href="#fones" data-product="fones" data-name="Fones violeta" data-family="Música" data-image="assets/modelos/fones.webp"><img src="assets/retratos/fones.webp" alt="Fones de ouvido com arco e conchas roxas." width="220" height="220" loading="lazy"><span>Fones violeta</span></a>
+          <a class="specimen" href="#guitarra" data-product="guitarra" data-name="Guitarra cereja" data-family="Música" data-image="assets/modelos/guitarra.webp"><img src="assets/retratos/guitarra.webp" alt="Guitarra vermelha com escudo branco e braço dourado." width="220" height="220" loading="lazy"><span>Guitarra cereja</span></a>
+          <a class="specimen" href="#vinil" data-product="vinil" data-name="Disco de vinil" data-family="Música" data-image="assets/modelos/vinil.webp"><img src="assets/retratos/vinil.webp" alt="Disco preto com selo central turquesa." width="220" height="220" loading="lazy"><span>Disco de vinil</span></a>
+          <a class="specimen" href="#basquete" data-product="basquete" data-name="Bola de basquete" data-family="Esportes" data-image="assets/modelos/basquete.webp"><img src="assets/retratos/basquete.webp" alt="Bola laranja com linhas curvas em contas escuras." width="220" height="220" loading="lazy"><span>Bola de basquete</span></a>
+          <a class="specimen" href="#raquete" data-product="raquete" data-name="Raquete de tênis" data-family="Esportes" data-image="assets/modelos/raquete.webp"><img src="assets/retratos/raquete.webp" alt="Raquete verde com cordas amarelas." width="220" height="220" loading="lazy"><span>Raquete de tênis</span></a>
+          <a class="specimen" href="#skate" data-product="skate" data-name="Skate de rua" data-family="Esportes" data-image="assets/modelos/skate.webp"><img src="assets/retratos/skate.webp" alt="Skate vermelho com rodas azuis." width="220" height="220" loading="lazy"><span>Skate de rua</span></a>
+          <a class="specimen" href="#sorvete" data-product="sorvete" data-name="Sorvete de morango" data-family="Doces" data-image="assets/modelos/sorvete.webp"><img src="assets/retratos/sorvete.webp" alt="Casquinha dourada com sorvete de morango." width="220" height="220" loading="lazy"><span>Sorvete de morango</span></a>
+          <a class="specimen" href="#cupcake" data-product="cupcake" data-name="Cupcake lilás" data-family="Doces" data-image="assets/modelos/cupcake.webp"><img src="assets/retratos/cupcake.webp" alt="Bolinho lilás com cobertura rosa." width="220" height="220" loading="lazy"><span>Cupcake lilás</span></a>
+          <a class="specimen" href="#pirulito" data-product="pirulito" data-name="Pirulito espiral" data-family="Doces" data-image="assets/modelos/pirulito.webp"><img src="assets/retratos/pirulito.webp" alt="Pirulito redondo em espiral amarela e rosa." width="220" height="220" loading="lazy"><span>Pirulito espiral</span></a>
+          <a class="specimen" href="#mala" data-product="mala" data-name="Mala de bordo" data-family="Viagem" data-image="assets/modelos/mala.webp"><img src="assets/retratos/mala.webp" alt="Malinha turquesa com alça e rodinhas." width="220" height="220" loading="lazy"><span>Mala de bordo</span></a>
+          <a class="specimen" href="#aviao" data-product="aviao" data-name="Avião de passeio" data-family="Viagem" data-image="assets/modelos/aviao.webp"><img src="assets/retratos/aviao.webp" alt="Avião de contas brancas e azuis." width="220" height="220" loading="lazy"><span>Avião de passeio</span></a>
+          <a class="specimen" href="#bussola" data-product="bussola" data-name="Bússola" data-family="Viagem" data-image="assets/modelos/bussola.webp"><img src="assets/retratos/bussola.webp" alt="Bússola azul com aro dourado e ponteiro vermelho." width="220" height="220" loading="lazy"><span>Bússola</span></a>
+          <a class="specimen" href="#guaxinim" data-product="guaxinim" data-name="Guaxinim de boné" data-family="Animais" data-image="assets/personagens/guaxinim.webp"><img src="assets/retratos/guaxinim.webp" alt="Guaxinim de chapéu verde com a cauda listrada à mostra." width="220" height="220" loading="lazy"><span>Guaxinim de boné</span></a>
+          <a class="specimen" href="#gato" data-product="gato" data-name="Gato das estrelas" data-family="Fantasia" data-image="assets/personagens/gato.webp"><img src="assets/retratos/gato.webp" alt="Gato escuro com chapéu violeta e uma estrela dourada." width="220" height="220" loading="lazy"><span>Gato das estrelas</span></a>
+          <a class="specimen" href="#guardiao" data-product="guardiao" data-name="Guardião do bosque" data-family="Fantasia" data-image="assets/personagens/guardiao.webp"><img src="assets/retratos/guardiao.webp" alt="Criatura do bosque com capa verde e chapéu de cogumelo." width="220" height="220" loading="lazy"><span>Guardião do bosque</span></a>
+        </div>
+        <div class="catalog-foot"><span id="catalog-count" aria-live="polite"></span></div>
+      </section>
+      <section class="display-board inset is-ficha" id="expositor" aria-labelledby="display-title" tabindex="-1">
         <div class="display-layout">
-          <div class="display-main-frame">
-            <img id="display-poster" src="assets/3d/filmes/controle/giro.webp" alt="" width="512" height="288">
-            <model-viewer id="keychain-viewer" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0.22" camera-orbit="14deg 83deg 104%" rotation-per-second="12deg" auto-rotate-delay="500" alt="Controle retrô em 3D"></model-viewer>
-            <span class="display-gesture">Arraste para girar · Role ou pince para aproximar</span>
+          <div class="display-tags">
+            <h2 id="display-title" class="display-badge-main">Raposa de gorro</h2>
+            <span class="display-badge-sub">View display</span>
           </div>
-          <div class="display-films" role="group" aria-label="Variações animadas do chaveiro">
-            <figure class="display-film">
-              <video data-shot="giro" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="512" height="288" poster="assets/3d/filmes/controle/giro.webp" aria-label="Giro completo"></video>
-              <figcaption>Giro completo</figcaption>
-            </figure>
-            <figure class="display-film">
-              <video data-shot="contas" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/controle/contas.webp" aria-label="Textura das contas"></video>
-              <figcaption>Textura das contas</figcaption>
-            </figure>
-            <figure class="display-film">
-              <video data-shot="argola" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/controle/argola.webp" aria-label="Reflexos da argola"></video>
-              <figcaption>Reflexos da argola</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="display-buy">
-          <div class="display-about">
-            <span class="display-label">Descrição</span>
-            <p id="display-desc"></p>
-            <ul class="display-facts">
-              <li><svg class="info-icon" aria-hidden="true"><use href="#i-bead"/></svg>Contas de fusão</li>
-              <li><svg class="info-icon" aria-hidden="true"><use href="#i-ring"/></svg>Argola de metal</li>
-              <li><svg class="info-icon" aria-hidden="true"><use href="#i-hand"/></svg>Feito à mão</li>
-            </ul>
-          </div>
-          <div class="display-price">
-            <span class="display-label" id="size-label">Tamanho</span>
-            <div class="size-chips" role="radiogroup" aria-labelledby="size-label">
-              <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Pequeno" data-price="R$ 7,00"><b>P</b><span>R$ 7</span></button>
-              <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Médio" data-price="R$ 15,00"><b>M</b><span>R$ 15</span></button>
-              <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Grande" data-price="R$ 22,00"><b>G</b><span>R$ 22</span></button>
+          <div class="display-hero-col">
+            <div class="display-main-frame">
+              <div class="ficha-panel" aria-hidden="true"></div>
+              <span class="ficha-vtag" id="ficha-vtag" aria-hidden="true">Animais</span>
+              <span class="ficha-code" id="ficha-code" aria-hidden="true">Nº 01</span>
+              <div class="ficha-rail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b>2026</b></div>
+              <div class="display-pedestal" aria-hidden="true"></div>
+              <img id="display-poster" src="assets/personagens/raposa.webp" alt="" width="440" height="958">
+              <model-viewer id="keychain-viewer" camera-controls touch-action="pan-y" interaction-prompt="none" environment-image="neutral" shadow-intensity="0.22" camera-orbit="14deg 83deg 104%" rotation-per-second="12deg" auto-rotate-delay="500" alt="Raposa de gorro em 3D"></model-viewer>
+              <p class="ficha-fine" id="display-desc">O gorro azul cai sobre as orelhas, e a ponta branca da cauda aparece ao lado da jaqueta. As contas laranja dão à raposa sua silhueta de fliperama.</p>
             </div>
-            <p class="display-total"><small id="display-size">Médio</small><b id="display-price" aria-live="polite">R$ 15,00</b></p>
-            <a class="cta" id="display-order" href="#precos">Encomendar <svg class="icon"><use href="#arrow"/></svg></a>
+            <div class="display-info">
+              <div class="display-stamp" aria-hidden="true"><span>20</span><span>26</span></div>
+              <div class="display-ribbon">
+                <span class="display-rule" aria-hidden="true"></span>
+                <div class="ficha-lockup">Chaveiros <em>Geek</em> <p id="display-family">Animais</p></div>
+                <span class="ficha-caption">Contas de fusão · © 2026 · Feito à mão</span>
+                <span class="ficha-pills" aria-hidden="true"><i></i><i></i><i></i></span>
+                <button class="display-detail-btn" id="open-detail" type="button">Detalhes e favoritos ↗</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="display-ribbon" aria-hidden="true"><b>20<br>26</b><span>Chaveiros Geek · Vista do chaveiro</span></div>
-      </section>
-      <section class="collection" id="colecao" aria-labelledby="collection-title">
-        <div class="section-head"><div><span class="eyebrow"><svg class="pixel"><use href="#spark"/></svg>Os colecionáveis</span><h2 id="collection-title">Escolha seu <em>player.</em></h2></div><span class="series">ESCOLHA UMA SÉRIE <span>/</span> 3 CARDS</span></div>
-        <div class="player-grid">
-          <a class="player-card player-big" href="#folha">
-            <img class="player-asset tree-img" src="assets/divertido/arvore.webp" alt="" width="775" height="900" loading="lazy">
-            <span class="bead-drop" style="--x:22%;--d:0s" aria-hidden="true"></span><span class="bead-drop lilac" style="--x:30%;--d:1.4s" aria-hidden="true"></span><span class="bead-drop" style="--x:16%;--d:2.6s" aria-hidden="true"></span>
-            <div class="player-copy"><span class="eyebrow">Série natureza</span><h3>Conta por conta.</h3><span class="player-text">Folha, girassol e cacto: centenas de contas encaixadas à mão até virar uma peça só.</span><span class="player-go">Ver em 3D <svg class="icon"><use href="#arrow"/></svg></span></div>
-          </a>
-          <a class="player-card player-console" href="#fliperama">
-            <video class="fun-video player-asset" src="assets/divertido/portatil.webm" poster="assets/divertido/portatil-poster.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
-            <div class="player-copy"><span class="eyebrow">Série games</span><h3>Fliperama de bolso</h3><span class="player-go">Ver em 3D <svg class="icon"><use href="#arrow"/></svg></span></div>
-          </a>
-          <a class="player-card player-pad" href="#controle">
-            <video class="fun-video player-asset" src="assets/divertido/controle.webm" poster="assets/divertido/controle-poster.webp" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>
-            <div class="player-copy"><span class="eyebrow">Série games</span><h3>Controle retrô</h3><span class="player-go">Ver em 3D <svg class="icon"><use href="#arrow"/></svg></span></div>
-          </a>
-        </div>
-      </section>
-      <section class="roster" id="fichas" aria-labelledby="roster-title">
-        <div class="roster-portrait">
-          <img id="roster-image" src="assets/retratos/raposa.webp" alt="Raposa laranja de gorro azul" loading="lazy">
-          <div class="roster-id"><span id="roster-family">Animais</span><h3 id="roster-name">Raposa de gorro</h3></div>
-          <a class="roster-open" id="roster-open" href="#raposa" data-exhibit="raposa">Ver chaveiro em 3D <svg class="icon"><use href="#diagonal"/></svg></a>
-        </div>
-        <div class="roster-side">
-          <div class="roster-heading">
-            <h2 id="roster-title">Ficha de <em>personagem</em></h2>
-            <p id="roster-description">O gorro azul cai sobre as orelhas, e a ponta branca da cauda aparece ao lado da jaqueta. As contas laranja dão à raposa sua silhueta de fliperama.</p>
+          <div class="ficha-views">
+          <div class="ficha-views-head"><strong>【 Seis vistas 】</strong><span>View display · 6 ângulos</span></div>
+          <div class="display-films" role="group" aria-label="Seis pontos de vista animados do chaveiro">
+            <figure class="display-film" data-view="0 85" tabindex="0" role="button" aria-label="Girar 3D para vista frontal">
+              <video data-shot="frente" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/frente.webp" aria-label="Vista frontal"></video>
+              <figcaption>Frente</figcaption>
+            </figure>
+            <figure class="display-film" data-view="-58 82" tabindex="0" role="button" aria-label="Girar 3D para ângulo direito">
+              <video data-shot="direita" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/direita.webp" aria-label="Ângulo direito"></video>
+              <figcaption>Direita</figcaption>
+            </figure>
+            <figure class="display-film" data-view="58 82" tabindex="0" role="button" aria-label="Girar 3D para ângulo esquerdo">
+              <video data-shot="esquerda" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/esquerda.webp" aria-label="Ângulo esquerdo"></video>
+              <figcaption>Esquerda</figcaption>
+            </figure>
+            <figure class="display-film" data-view="180 85" tabindex="0" role="button" aria-label="Girar 3D para vista traseira">
+              <video data-shot="verso" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/verso.webp" aria-label="Vista traseira"></video>
+              <figcaption>Verso</figcaption>
+            </figure>
+            <figure class="display-film" data-view="18 32" tabindex="0" role="button" aria-label="Girar 3D para vista superior">
+              <video data-shot="topo" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/topo.webp" aria-label="Vista superior"></video>
+              <figcaption>Topo</figcaption>
+            </figure>
+            <figure class="display-film" data-view="-22 138" tabindex="0" role="button" aria-label="Girar 3D para vista inferior">
+              <video data-shot="base" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" tabindex="-1" width="320" height="320" poster="assets/3d/filmes/raposa/base.webp" aria-label="Vista inferior"></video>
+              <figcaption>Base</figcaption>
+            </figure>
           </div>
-          <div class="roster-nav">
-            <span>Personagens da coleção</span>
-            <div><button type="button" data-roster-step="-1" aria-label="Personagem anterior">←</button><button type="button" data-roster-step="1" aria-label="Próximo personagem">→</button></div>
+          <p class="ficha-views-fine">Cada chaveiro é montado conta por conta sobre a base de pinos, fundido com calor e finalizado com argola de metal. Gire o modelo em 3D ou toque numa vista para ver de perto.</p>
           </div>
-          <div class="roster-rail" role="group" aria-label="Escolher personagem"></div>
+          <button class="display-emblem" type="button" aria-label="Abrir detalhes do chaveiro selecionado">
+            <svg viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="currentColor" d="M12 4h16v4h5v5h4v23h-7v-4h-6v4h-8v-4h-6v4H3V13h4V8h5z"/>
+              <path fill="#e96a2f" d="M11 15h6v8h-6zm12 0h6v8h-6z"/>
+            </svg>
+          </button>
         </div>
       </section>
-      <section class="lookbook" aria-labelledby="lookbook-title">
-        <img src="assets/ghost-mochila.webp" loading="lazy" alt="Ghost Byte preso ao zíper de uma mochila preta" width="1400" height="933">
-        <div><span class="eyebrow"><span class="light"></span>Ghost Byte</span><h2 id="lookbook-title">Do fliperama<br><em>pra mochila.</em></h2><button class="look-link" id="look-ghost">Ver o chaveiro <svg class="icon"><use href="#diagonal"/></svg></button></div>
+      <section class="arena inset" id="universos-jogo" aria-labelledby="arena-title">
+        <div class="atelier-decor" aria-hidden="true">
+          <i style="left:4%;top:4%;--sz:14px;--col:#c0ef51;--dur:4.6s"></i>
+          <i style="right:9%;top:3%;--sz:20px;--col:#ffffff;--dur:5.4s;--del:-1.4s"></i>
+          <i class="is-spark" style="left:44%;top:20%;--sz:26px;--col:#c0ef51;--dur:4.2s;--del:-.6s"></i>
+          <i style="left:3%;top:46%;--sz:18px;--col:#8c4dff;--dur:5.8s;--del:-2s"></i>
+          <i style="right:4%;top:58%;--sz:14px;--col:#ffffff;--dur:4.9s;--del:-1s"></i>
+          <i class="is-spark" style="left:12%;bottom:10%;--sz:30px;--col:#b5a7f0;--dur:5.1s;--del:-1.6s"></i>
+          <i style="right:30%;bottom:4%;--sz:16px;--col:#c0ef51;--dur:4.4s;--del:-.3s"></i>
+        </div>
+        <div class="arena-inner">
+
+          <div class="arena-select">
+            <div class="arena-stage">
+              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/chaveiros-poster.webp" data-src="assets/sessoes/chaveiros.webm" width="720" height="834" aria-label="Argola com quatro chaveiros de contas balançando"></video>
+            </div>
+            <div>
+              <div class="arena-select-head">
+                <div>
+                  <h2 id="arena-title">Escolha seu player.</h2>
+                </div>
+                <p>Do herói de masmorra ao fantasminha do fliperama: escolha o universo do seu personagem e veja em que tamanho ele sai em contas.</p>
+              </div>
+              <ul class="arena-cards">
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-heroi.webp" alt="" width="347" height="360" loading="lazy" decoding="async"><strong>Aventura</strong><span>Heróis, espadas e masmorras</span><em>Encomendar</em></a></li>
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-puff.webp" alt="" width="360" height="296" loading="lazy" decoding="async"><strong>Fofura</strong><span>Bolinhas redondas e fofas</span><em>Encomendar</em></a></li>
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-cacadora.webp" alt="" width="360" height="360" loading="lazy" decoding="async"><strong>Sci-fi</strong><span>Armaduras, naves e canhões</span><em>Encomendar</em></a></li>
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-gelo.webp" alt="" width="291" height="360" loading="lazy" decoding="async"><strong>Clássicos 8-bit</strong><span>Sprites direto do cartucho</span><em>Encomendar</em></a></li>
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-cupido.webp" alt="" width="263" height="360" loading="lazy" decoding="async"><strong>Mitologia</strong><span>Asas, arcos e criaturas lendárias</span><em>Encomendar</em></a></li>
+                <li><a class="arena-card" href="#precos"><img src="assets/sessoes/p-balao.webp" alt="" width="304" height="360" loading="lazy" decoding="async"><strong>Arcade</strong><span>Fantasmas, frutas e fliperama</span><em>Encomendar</em></a></li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="arena-coins" aria-hidden="true"><i></i><i></i><i></i><b></b></p>
+
+          <div class="arena-levels">
+            <img class="arena-peek is-left" src="assets/sessoes/p-gato.webp" alt="" width="249" height="360" loading="lazy" decoding="async">
+            <img class="arena-peek is-right" src="assets/sessoes/p-agua-viva.webp" alt="" width="360" height="297" loading="lazy" decoding="async">
+            <div class="arena-levels-head">
+              <div>
+                <h2>Suba de <em>nível</em>.</h2>
+              </div>
+            </div>
+            <ol class="arena-level-list">
+              <li class="arena-level is-on">
+                <span class="arena-level-lv">Lv 1</span>
+                <img src="assets/sessoes/p-boxe.webp" alt="" width="360" height="333" loading="lazy" decoding="async">
+                <h3>Um personagem</h3>
+                <p>Um modelo da coleção, no tamanho P, M ou G. O jeito mais rápido de começar.</p>
+                <span class="arena-level-check" aria-hidden="true">✓</span>
+              </li>
+              <li class="arena-level">
+                <span class="arena-level-lv">Lv 2</span>
+                <img src="assets/sessoes/p-puff.webp" alt="" width="360" height="296" loading="lazy" decoding="async">
+                <h3>Argola combo</h3>
+                <p>Vários personagens na mesma argola, para montar o seu próprio time.</p>
+              </li>
+              <li class="arena-level">
+                <span class="arena-level-lv">Lv 3</span>
+                <img src="assets/sessoes/p-heroi.webp" alt="" width="347" height="360" loading="lazy" decoding="async">
+                <h3>Sob encomenda</h3>
+                <p>Mande a imagem de qualquer personagem: a gente redesenha em pixel e monta só para você.</p>
+              </li>
+            </ol>
+            <div class="arena-level-cta"><a class="arena-btn" href="#precos">Ver tamanhos <span aria-hidden="true">→</span></a></div>
+          </div>
+
+          <div class="arena-join">
+            <div class="arena-join-copy">
+              <strong>Entre no jogo!</strong>
+              <p>Do cartucho para o bolso. Você escolhe o personagem e o tamanho; a gente monta à mão, conta por conta, pronto para a mochila, o estojo ou a chave de casa.</p>
+              <div class="arena-join-actions">
+                <a class="arena-btn" href="#precos">Ver preços <span aria-hidden="true">→</span></a>
+                <a class="arena-btn is-ghost" href="#colecao">Ver mostruário</a>
+              </div>
+            </div>
+            <div class="arena-console">
+              <video class="arena-video" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="assets/sessoes/console-poster.webp" data-src="assets/sessoes/console.webm" width="900" height="898" aria-label="Console portátil aberto ao meio com fases de plataforma e moedas girando entre as metades"></video>
+            </div>
+          </div>
+
+        </div>
       </section>
-      <section class="info-block" id="prova-social" aria-labelledby="proof-title">
+      <section class="price-section inset" id="precos" aria-labelledby="price-title">
         <div class="info-head">
-          <div><span class="eyebrow"><svg class="pixel"><use href="#spark"/></svg>Quem já tem</span><h2 id="proof-title">Vai no molho de <em>chaves.</em></h2></div>
-          <p>Chaveiros que viram assunto na mochila, no estojo e na chave de casa.</p>
-        </div>
-        <div class="proof-stats">
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-grid"/></svg><b>38</b><span>modelos no<br>mostruário</span></div>
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-palette"/></svg><b>9</b><span>categorias, de games<br>a natureza</span></div>
-          <div><svg class="info-icon" aria-hidden="true"><use href="#i-hand"/></svg><b>100%</b><span>feito à mão,<br>conta por conta</span></div>
-        </div>
-        <!-- Depoimentos de EXEMPLO: troque pelos textos e nomes reais dos clientes e apague o selo "exemplo". -->
-        <div class="reviews">
-          <article class="review"><span class="example">exemplo</span><div class="stars" aria-label="5 de 5 estrelas"><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg></div><h3>Virou xodó da mochila</h3><p>Escreva aqui o depoimento real de um cliente sobre o chaveiro que ele recebeu.</p><footer><span class="avatar">A</span><span><b>Nome do cliente</b><br>Chaveiro da raposa</span></footer></article>
-          <article class="review"><span class="example">exemplo</span><div class="stars" aria-label="5 de 5 estrelas"><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg></div><h3>Presente certeiro</h3><p>Escreva aqui o depoimento real de quem comprou para dar de presente.</p><footer><span class="avatar">B</span><span><b>Nome do cliente</b><br>Chaveiro do coração</span></footer></article>
-          <article class="review"><span class="example">exemplo</span><div class="stars" aria-label="5 de 5 estrelas"><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg><svg class="info-icon solid"><use href="#i-star"/></svg></div><h3>Encomenda personalizada</h3><p>Escreva aqui o depoimento real de quem pediu um personagem sob medida.</p><footer><span class="avatar">C</span><span><b>Nome do cliente</b><br>Personagem sob encomenda</span></footer></article>
-        </div>
-        <div class="share"><p><svg class="info-icon" aria-hidden="true"><use href="#i-camera"/></svg>Recebeu o seu? Poste uma foto e marque a gente.</p><a class="dark-button" href="#guia">Ver dúvidas <svg class="icon"><use href="#arrow"/></svg></a></div>
-      </section>
-      <section class="info-block" id="precos" aria-labelledby="price-title">
-        <div class="info-head">
-          <div><span class="eyebrow"><svg class="pixel"><use href="#spark"/></svg>Preços</span><h2 id="price-title">Escolha o <em>tamanho.</em></h2></div>
+          <div><h2 id="price-title">Escolha o <em>tamanho.</em></h2></div>
           <p>O preço depende do tamanho da peça. Toque em um tamanho para montar seu pedido.</p>
         </div>
         <div class="pricing">
           <div class="price-board">
-            <img class="price-trophy" src="assets/divertido/trofeu.webp" alt="" width="479" height="600" loading="lazy" aria-hidden="true">
             <h3><svg class="info-icon" aria-hidden="true"><use href="#i-tag"/></svg>Tabela de preços</h3>
             <ul class="price-list">
               <li><button type="button" class="price-row" data-size="Pequeno" data-price="R$ 7,00" aria-pressed="false"><svg class="info-icon solid" aria-hidden="true"><use href="#i-star"/></svg><span class="price-name"><b>Pequeno</b><small>Ícones simples, poucas cores</small></span><span class="price-tag">R$ 7,00</span></button></li>
               <li><button type="button" class="price-row" data-size="Médio" data-price="R$ 15,00" aria-pressed="false"><svg class="info-icon solid" aria-hidden="true"><use href="#i-star"/></svg><span class="price-name"><b>Médio</b><small>Personagens da coleção</small></span><span class="price-tag">R$ 15,00</span></button></li>
               <li><button type="button" class="price-row" data-size="Grande" data-price="R$ 22,00" aria-pressed="false"><svg class="info-icon solid" aria-hidden="true"><use href="#i-star"/></svg><span class="price-name"><b>Grande</b><small>Peças com mais detalhe e cor</small></span><span class="price-tag">R$ 22,00</span></button></li>
             </ul>
-            <p class="price-note"><svg class="info-icon" aria-hidden="true"><use href="#i-check"/></svg>Encomendas disponíveis!</p>
           </div>
           <div class="order">
             <h3>Como encomendar</h3>
@@ -509,8 +530,13 @@
           </div>
         </div>
       </section>
-      <section class="guide" id="guia" aria-labelledby="guide-title">
-        <div><span class="eyebrow"><svg class="pixel"><use href="#spark"/></svg>Dúvidas frequentes</span><h2 id="guide-title">Antes de dar <em>play.</em></h2></div>
+      <section class="guide inset" id="guia" aria-labelledby="guide-title">
+        <div><h2 id="guide-title">Antes de dar <em>play.</em></h2>
+          <a class="scene-product product-still" href="#pocket-player" aria-label="Ver o Pocket Player em 3D">
+            <img src="assets/recortes/pocket-player-argola-600.png" srcset="assets/recortes/pocket-player-argola-600.png 600w, assets/recortes/pocket-player-argola.png 1774w" sizes="(max-width: 560px) 90vw, 38vw" width="1774" height="887" alt="Chaveiro Pocket Player verde translúcido inclinado, com a corrente e a argola estendidas." loading="lazy" decoding="async">
+            <span>Ver em 3D ↗</span>
+          </a>
+        </div>
         <div class="questions">
           <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-tag"/></svg>Posso comprar os chaveiros?</span></summary><p>Sim, por encomenda. Escolha o modelo e o tamanho na tabela de preços e combine com a gente pagamento, prazo e entrega.</p></details>
           <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-ruler"/></svg>Qual a diferença entre os tamanhos?</span></summary><p>O tamanho acompanha a quantidade de contas: ícones simples saem no pequeno, os personagens no médio e as peças com mais detalhe e cor no grande.</p></details>
@@ -518,12 +544,11 @@
           <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-clock"/></svg>Quanto tempo leva?</span></summary><p>Cada peça é montada à mão, então o prazo é combinado na encomenda, de acordo com o modelo e a quantidade.</p></details>
           <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-sun"/></svg>Como cuidar do chaveiro?</span></summary><p>Evite deixar a peça no sol forte ou perto de calor, como dentro do carro: as contas são de plástico e podem entortar. Para limpar, use um pano úmido.</p></details>
           <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-grid"/></svg>De onde vêm os desenhos?</span></summary><p>Dos games, do fliperama e de personagens criados para a coleção, todos desenhados em pixel antes de virar contas.</p></details>
-          <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-hand"/></svg>Como montar minha lista de favoritos?</span></summary><p>Escolha um modelo na coleção. Em “Favoritos”, abra os detalhes dessa peça e toque em “Salvar nos favoritos”. Sua lista fica salva neste navegador.</p></details>
+          <details><summary><span><svg class="info-icon" aria-hidden="true"><use href="#i-hand"/></svg>Como montar minha lista de favoritos?</span></summary><p>Abra um modelo no mostruário e toque em “Detalhes e favoritos” e em “Salvar nos favoritos”. Sua lista fica salva neste navegador.</p></details>
         </div>
       </section>
-      <section class="closing"><img class="closing-figures" src="assets/divertido/bonecos.webp" alt="Raposa, panda e robô em contas de fusão" width="900" height="470" loading="lazy"><h2>Qual vai no seu <em>chaveiro?</em></h2><button class="dark-button" id="review-favorites">Ver meus favoritos <svg class="icon"><use href="#heart"/></svg></button></section>
     </main>
-    <footer><a class="brand chrome-brand" href="#inicio" aria-label="Chaveiros Geek, início"><span>Chaveiros</span><img src="assets/geek-cromado.webp" alt="" width="1000" height="248" loading="lazy"></a><a href="#inicio">Voltar ao topo ↑</a></footer>
+    <footer class="bottom inset"><a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a><a href="#inicio">Voltar ao topo ↑</a></footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="detail-name">
     <button class="dismiss" aria-label="Fechar detalhes"><svg class="icon"><use href="#close"/></svg></button>
@@ -532,8 +557,19 @@
       <div class="detail-copy">
         <span class="eyebrow" id="detail-collection">Coleção Arcade</span>
         <h2 id="detail-name"></h2><p id="detail-desc"></p>
+        <div class="display-price">
+          <span class="display-label" id="size-label">Tamanho</span>
+          <div class="size-chips" role="radiogroup" aria-labelledby="size-label">
+            <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Pequeno" data-price="R$ 7,00"><b>P</b><span>R$ 7</span></button>
+            <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Médio" data-price="R$ 15,00"><b>M</b><span>R$ 15</span></button>
+            <button type="button" class="size-chip" role="radio" aria-checked="false" data-size="Grande" data-price="R$ 22,00"><b>G</b><span>R$ 22</span></button>
+          </div>
+          <p class="display-total"><small id="display-size">Médio</small><b id="display-price" aria-live="polite">R$ 15,00</b></p>
+          <a class="cta" id="display-order" href="#precos">Encomendar <svg class="icon"><use href="#arrow"/></svg></a>
+        </div>
         <button class="cta" id="toggle-favorite"><svg class="icon"><use href="#heart"/></svg><span></span></button>
         <a id="download-png" download hidden>Baixar PNG</a>
+        <a id="download-model" download>Baixar modelo 3D (.glb)</a>
       </div>
     </div>
   </dialog>
