@@ -45,7 +45,7 @@
     const pedir = document.createElement("a");
     pedir.className = "universe-order";
     pedir.href = "#precos";
-    pedir.innerHTML = `Encomendar ${u.nome} <span aria-hidden="true">↗</span>`;
+    pedir.textContent = `Encomendar ${u.nome}`; // sem seta de texto: no celular ela vira emoji
     painel.append(titulo, texto, grade, pedir);
     painel.style.setProperty("--c", u.cor);
     requestAnimationFrame(() => painel.classList.add("is-in"));

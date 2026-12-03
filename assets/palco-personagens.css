@@ -201,7 +201,7 @@
 /* Barra inferior split (dark navy + branco) */
 .character-actions {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(112px, 31%);
+  grid-template-columns: minmax(0, 1fr); /* a 2ª coluna era o "Baixar 3D", que saiu da página */
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .action-primary {

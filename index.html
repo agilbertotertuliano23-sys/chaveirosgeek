@@ -17,21 +17,21 @@
   <link rel="stylesheet" href="assets/cenas-produto.css?v=recortes">
   <link rel="stylesheet" href="assets/efeitos-pixel.css?v=4">
   <link rel="stylesheet" href="assets/atelier-dinamico.css?v=ilha2">
-  <link rel="stylesheet" href="assets/palco-personagens.css?v=meebits1">
+  <link rel="stylesheet" href="assets/palco-personagens.css?v=semglb1">
   <link rel="stylesheet" href="assets/sessoes.css?v=semhalo1">
-  <link rel="stylesheet" href="assets/expositor-ficha.css?v=sobre4">
+  <link rel="stylesheet" href="assets/expositor-ficha.css?v=celular2">
   <link rel="stylesheet" href="assets/ritmo-secoes.css?v=2col1">
   <link rel="stylesheet" href="assets/ascii.css?v=1">
   <link rel="stylesheet" href="assets/mostruario-ascii.css?v=6">
   <link rel="stylesheet" href="assets/mostruario-quebras.css?v=3">
   <link rel="stylesheet" href="assets/processo.css?v=13">
   <link rel="stylesheet" href="assets/rodape-ascii.css?v=4">
-  <link rel="stylesheet" href="assets/botoes.css?v=1">
+  <link rel="stylesheet" href="assets/botoes.css?v=seta1">
   <script src="assets/selecao/catalogo.js?v=icones1" defer></script>
   <script src="assets/mostruario-camadas.js?v=simples1" defer></script>
   <script src="assets/visor-3d.js?v=leve1" defer></script>
   <script src="assets/expositor.js?v=viewdisplay1" defer></script>
-  <script src="assets/app.js?v=viewdisplay2" defer></script>
+  <script src="assets/app.js?v=semglb1" defer></script>
   <script src="assets/colecionaveis.js?v=leve2" defer></script>
   <script src="assets/capas-pixel.js?v=dl1" defer></script>
   <script src="assets/brilho-pixel.js?v=icones2" defer></script>
@@ -39,7 +39,7 @@
   <script src="assets/categorias.js?v=sembanner1" defer></script>
   <script src="assets/info.js?v=1201" defer></script>
   <script src="assets/expositor-preco.js?v=prancha2" defer></script>
-  <script src="assets/efeitos-pixel.js?v=cards2" defer></script>
+  <script src="assets/efeitos-pixel.js?v=semEmoji1" defer></script>
   <script src="assets/hero-jogos/reproducao.js?v=pausa1" defer></script>
   <script src="assets/alfa-safari.js?v=5" defer></script>
   <script src="assets/posteres.js?v=1" defer></script>
@@ -85,7 +85,7 @@
     <main id="inicio">
       <section class="cinema-hero" id="fichas" aria-label="Dez universos de jogos">
         <video id="hero-gameplay" src="assets/hero-jogos/dez-universos.mp4?v=leve1" poster="assets/hero-jogos/dez-universos.webp?v=palco1" width="854" height="480" muted loop playsinline controls preload="none" aria-label="Montagem de 24 segundos com dez universos de jogos, de FEZ a LEGO Batman"></video>
-        <div class="cinema-links"><div><output id="cinema-game" aria-live="off">FEZ</output><a href="#elenco">Escolher personagem ↓</a></div><a href="assets/hero-jogos/creditos.html">Créditos do vídeo</a></div>
+        <div class="cinema-links"><div><output id="cinema-game" aria-live="off">FEZ</output><a href="#elenco">Escolher personagem <svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg></a></div><a href="assets/hero-jogos/creditos.html">Créditos do vídeo</a></div>
       </section>
       <section class="atelier-world inset" id="como-e-feito" aria-labelledby="craft-title">
         <div class="atelier-decor" aria-hidden="true">
@@ -118,7 +118,7 @@
                 </div>
                 <div class="atelier-desc-strip" aria-hidden="true"><span>Chaveiros</span><span>GEEK</span><span class="is-px">PIXEL</span><span class="is-fine"><b>FEITO À MÃO</b>contas de fusão · argola inox · 2026</span></div>
               </div>
-              <a class="atelier-more" href="#precos">Escolher tamanho <span aria-hidden="true">→</span></a>
+              <a class="atelier-more" href="#precos">Escolher tamanho</a>
             </div>
           </div>
 
@@ -153,7 +153,7 @@
             <div class="size-chart" role="group" aria-label="Tamanho e preço dos chaveiros">
               <div class="size-chart-head">
                 <h3 class="size-chart-title">Tamanho e <em>preço.</em></h3>
-                <span class="size-chart-hint" aria-hidden="true">↻ arraste para girar</span>
+                <span class="size-chart-hint" aria-hidden="true"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg> arraste para girar</span>
               </div>
               <div class="size-chart-plot">
                 <ol class="size-chart-axis" aria-hidden="true"><li style="--y:0">0</li><li style="--y:1">0,2</li><li style="--y:2">0,4</li><li style="--y:3">0,6</li><li style="--y:4">0,8</li><li style="--y:5">1,0</li><li style="--y:6">1,2</li><li style="--y:7">1,4</li></ol>
@@ -178,7 +178,7 @@
                 <li><b>G</b><span>Peças com mais detalhe e cor, como o dragão de jade.</span><strong>R$ 22,00</strong></li>
               </ul>
               <p class="atelier-desc-fine">Todos saem com corrente e argola de metal. Pagamento, prazo e entrega são combinados na encomenda.</p>
-              <a class="atelier-more" href="#precos">Montar meu pedido <span aria-hidden="true">→</span></a>
+              <a class="atelier-more" href="#precos">Montar meu pedido</a>
             </div>
           </div>
 
@@ -228,10 +228,6 @@
                 </div>
                 <button type="button" id="roster-fav" class="action-fav" aria-pressed="false">SALVAR NOS FAVORITOS</button>
               </div>
-              <a id="roster-download" class="action-download" href="assets/3d/raposa.glb" download="raposa.glb" aria-label="Baixar modelo 3D de Raposa de gorro">
-                <span class="action-dl-copy"><strong>BAIXAR 3D</strong><small id="roster-filesize">GLB · 3D</small></span>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19h14"/></svg>
-              </a>
             </figcaption>
           </figure>
           <div class="character-browser">
@@ -262,14 +258,14 @@
               <div class="character-toolbar">
                 <div class="toolbar-links">
                   <button type="button" id="roster-save-all">+ SALVAR TODOS</button>
-                  <a href="#colecao">↓ VER MOSTRUÁRIO</a>
+                  <a href="#colecao"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5"/></svg> VER MOSTRUÁRIO</a>
                 </div>
                 <div class="toolbar-search">
                   <span class="search-label">BUSCAR:</span>
                   <output id="roster-search-id">#0001</output>
                   <div class="casting-nav">
-                    <button type="button" data-roster-step="-1" aria-label="Personagem anterior">←</button>
-                    <button type="button" data-roster-step="1" aria-label="Próximo personagem">→</button>
+                    <button type="button" data-roster-step="-1" aria-label="Personagem anterior"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M14 8H3M7.5 3.5 3 8l4.5 4.5"/></svg></button>
+                    <button type="button" data-roster-step="1" aria-label="Próximo personagem"><svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M8.5 3.5 13 8l-4.5 4.5"/></svg></button>
                   </div>
                 </div>
               </div>
@@ -326,7 +322,7 @@
           </div>
           <footer class="processo-base">
             <ol class="processo-trilha" aria-hidden="true"><li><i></i><span>Montagem</span></li><li><i></i><span>Fusão</span></li><li><i></i><span>Argola</span></li><li><i></i><span>Coleção</span></li></ol>
-            <a class="processo-ir" href="#colecao">Ver o Mostruário <span aria-hidden="true">→</span></a>
+            <a class="processo-ir" href="#colecao">Ver o Mostruário</a>
           </footer>
         </div>
       </section>
@@ -402,7 +398,7 @@
               <div class="display-ribbon">
                 <span class="display-rule" aria-hidden="true"></span>
                 <div class="ficha-lockup">Chaveiros <em>Geek</em> <p id="display-family">Animais</p></div>
-                <button class="display-detail-btn" id="open-detail" type="button">Detalhes e favoritos ↗</button>
+                <button class="display-detail-btn" id="open-detail" type="button">Detalhes e favoritos</button>
               </div>
             </div>
           </div>
@@ -500,7 +496,7 @@
               <strong>Entre no jogo!</strong>
               <p>Do cartucho para o bolso. Você escolhe o personagem e o tamanho; a gente monta à mão, conta por conta, pronto para a mochila, o estojo ou a chave de casa.</p>
               <div class="arena-join-actions">
-                <a class="arena-btn" href="#precos">Ver preços <span aria-hidden="true">→</span></a>
+                <a class="arena-btn" href="#precos">Ver preços</a>
               </div>
             </div>
             <div class="arena-console">
@@ -540,7 +536,7 @@
         <div><h2 id="guide-title">Antes de dar <em>play.</em></h2>
           <a class="scene-product product-still" href="#pocket-player" aria-label="Ver o Pocket Player em 3D">
             <img src="assets/recortes/pocket-player-argola-600.png" srcset="assets/recortes/pocket-player-argola-600.png 600w, assets/recortes/pocket-player-argola.png 1774w" sizes="(max-width: 560px) 90vw, 38vw" width="1774" height="887" alt="Chaveiro Pocket Player verde translúcido inclinado, com a corrente e a argola estendidas." loading="lazy" decoding="async">
-            <span>Ver em 3D ↗</span>
+            <span>Ver em 3D</span>
           </a>
         </div>
         <div class="questions">
@@ -554,7 +550,7 @@
         </div>
       </section>
     </main>
-    <footer class="bottom inset rodape-fase"><div class="rodape-cena" aria-hidden="true"><video data-ascii="assets/ascii/rodape.mp4?v=campo2" data-poster="assets/ascii/rodape.webp?v=campo2" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="2900" height="432" tabindex="-1"></video></div><a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a><a href="#inicio">Voltar ao topo ↑</a></footer>
+    <footer class="bottom inset rodape-fase"><div class="rodape-cena" aria-hidden="true"><video data-ascii="assets/ascii/rodape.mp4?v=campo2" data-poster="assets/ascii/rodape.webp?v=campo2" muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" width="2900" height="432" tabindex="-1"></video></div><a aria-label="Chaveiros Geek, início" class="brand chrome-brand" href="#inicio"><span>Chaveiros</span><img alt="" height="248" src="assets/geek-cromado.webp" width="1000"/></a><a href="#inicio">Voltar ao topo <svg class="seta" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 14V3M3.5 7.5 8 3l4.5 4.5"/></svg></a></footer>
   </div>
   <dialog id="detail-dialog" aria-labelledby="detail-name">
     <button class="dismiss" aria-label="Fechar detalhes"><svg class="icon"><use href="#close"/></svg></button>
@@ -575,7 +571,6 @@
         </div>
         <button class="cta" id="toggle-favorite"><svg class="icon"><use href="#heart"/></svg><span></span></button>
         <a id="download-png" download hidden>Baixar PNG</a>
-        <a id="download-model" download>Baixar modelo 3D (.glb)</a>
       </div>
     </div>
   </dialog>

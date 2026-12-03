@@ -180,6 +180,9 @@
   height: auto;
   z-index: 2;
 }
+/* a imagem de reserva (até o 3D carregar) precisa de tamanho explícito: numa <img>, width/height auto valem o
+   tamanho natural do arquivo (440x958) e ela vazava do quadro por cima da descrição */
+.display-board.is-ficha #display-poster { width: 78%; height: 84%; object-fit: contain; }
 
 /* ---------- assinatura da marca (legenda) ---------- */
 .display-board.is-ficha .display-info {
@@ -436,8 +439,32 @@
 }
 @media (max-width: 560px) {
   .ficha-sobre-barras { display: none; }
+  /* descrição no celular: logo abaixo do modelo (antes das seis vistas) e em texto de leitura, não em
+     maiúsculas miúdas justificadas (no celular virava um bloco denso) */
+  .ficha-sobre { order: -1; margin: 4px 0 26px; padding: 0 0 22px; border-top: 0; border-bottom: 1px solid rgb(255 255 255 / .14); gap: 14px; }
+  .ficha-sobre-marca { align-items: flex-start; }
+  .ficha-sobre-marca b { font-size: 18px; line-height: 1.1; }
+  .ficha-sobre-marca p span { white-space: normal; font-size: 10.5px; line-height: 1.35; }
+  .ficha-sobre-pilula { flex: none; margin-top: 2px; padding-left: 18px; }
+  .ficha-sobre-pilula i { width: 11px; height: 11px; }
+  .display-board.is-ficha .ficha-sobre-texto {
+    color: rgb(255 255 255 / .62);
+    font: 400 14.5px/1.6 Archivo, Arial, sans-serif;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    hyphens: manual;
+  }
+  .display-board.is-ficha .ficha-sobre-texto #display-desc { color: #fff; font-weight: 500; }
+  .ficha-precos-titulo { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .ficha-precos-titulo span { letter-spacing: .02em; text-transform: none; font-size: 12px; font-stretch: 100%; }
+  .ficha-precos ul { gap: 8px; }
+  .ficha-precos li { gap: 8px 6px; padding: 11px 10px; }
+  .ficha-precos li span { font-size: 9.5px; letter-spacing: .03em; }
+  .ficha-precos li strong { font-size: 18px; }
   .display-board.is-ficha #keychain-viewer,
-  .display-board.is-ficha #display-poster { left: 14%; }
+  .display-board.is-ficha #display-poster { left: 14%; width: 86%; }
   .ficha-vtag { top: 18%; }
 }
 

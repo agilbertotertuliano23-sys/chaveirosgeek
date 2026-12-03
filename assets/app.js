@@ -123,7 +123,8 @@ function showProduct(id) {
     download.removeAttribute("href");
   }
   document.querySelector("#detail-name").textContent = product.name;
-  document.querySelector("#download-model").href = product.model;
+  const baixarModelo = document.querySelector("#download-model"); // o botão de baixar o .glb saiu da página
+  if (baixarModelo) baixarModelo.href = product.model;
   document.querySelector("#detail-desc").textContent = descriptions[id] || window.keychainBios?.get(id) || (product.family ? product.alt : product.alt + ", em contas de fusão com argola metálica.");
   refresh();
   detail.showModal();

@@ -1166,7 +1166,7 @@
     walk(heading);
   }
 
-  const DECODE_CHARS = "▫▪✦·+×01";
+  const DECODE_CHARS = "#%+×·:01"; // sem ▪ ▫: no celular viram quadradinhos de emoji
   function decodeLabel(el) {
     if (!el || el.dataset.decoded) return;
     const textNodes = [...el.childNodes].filter(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim().length > 1);

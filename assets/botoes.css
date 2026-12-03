@@ -212,3 +212,17 @@
   .bt:is(#bt-peso, .bt) .bt-conta { animation: none; opacity: 1; }
   .bt:is(#bt-peso, .bt) .bt-ico::after { display: none; }
 }
+
+/* Setas desenhadas (SVG) no lugar dos caracteres ← → ↑ ↓ ↻ ↗: no celular eles apareciam como ícones de emoji */
+svg.seta {
+  display: inline-block;
+  width: .95em;
+  height: .95em;
+  vertical-align: -.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: square;
+  flex: none;
+}
+button > svg.seta:only-child { width: 1.1em; height: 1.1em; vertical-align: middle; }
